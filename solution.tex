@@ -1,0 +1,1140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={Nonadditivity of the unassisted classical capacity of quantum channels},pdfsubject={Quantum Shannon theory},pdfkeywords={classical capacity, Holevo information, quantum channels, Weyl operators, list recovery}}
+\title{Nonadditivity of the unassisted classical capacity\\ of quantum channels}
+\author{}
+\date{}
+% The title block also accepts a conventional author or date when supplied.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\@title\par}%
+    \ifx\@author\@empty\else\vskip 1em{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\fi
+    \ifx\@date\@empty\else\vskip .5em{\@date\par}\fi
+  \end{center}\vskip .7em}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two finite-dimensional quantum channels for which a single joint use has Holevo
+information strictly greater than the sum of their unassisted classical capacities. The separate
+capacities allow entangled codewords across arbitrarily many uses. Both channels apply random
+Weyl displacements. The first reports a set of retained coordinates, and the second reports a
+list of possible displacements at each coordinate. These flags give an exact rate for a joint
+ensemble of maximally entangled states. A bound on Weyl coefficients, uniform in the number of
+uses, reduces the converse to ruling out equality in an entropy estimate. Equality would produce
+a quantum register of small entropy that can verify many linear functions of a classical word. A
+list-recovery bound for the underlying random alternating form rules out such a register. The
+construction gives a positive-probability family in finite dimension.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+Consider a sender using two independent quantum channels in parallel to transmit a classical
+message. Separate codes achieve the sum of the individual capacities. The sender can also
+prepare each signal jointly across the two inputs, and the receiver can measure both outputs
+together. We ask whether joint encoding can outperform the separate rates even when each
+separate code can use its own channel arbitrarily many times.
+
+For a finite-dimensional channel \(\mathcal N\), let \(\chi(\mathcal N)\) be its maximum one-use
+Holevo information. In bits, this is
+\[
+ \chi(\mathcal N)=\max_{\{q_x,\rho_x\}}
+ \left\{S_{\rm bit}\!\left(\sum_x q_x\mathcal N(\rho_x)\right)
+              -\sum_x q_x S_{\rm bit}\bigl(\mathcal N(\rho_x)\bigr)\right\},
+ \qquad S_{\rm bit}(\rho)=-\Tr(\rho\log_2\rho).
+\]
+The classical coding theorem of Holevo and Schumacher--Westmoreland gives the unassisted capacity as
+\begin{equation}\label{eq:hsw}
+ C(\mathcal N)=\sup_{n\ge1}\frac{1}{n}\chi(\mathcal N^{\otimes n}).
+\end{equation}
+Here the optimization at length \(n\) includes every ensemble of states on the \(n\) inputs, and
+the receiver may measure all outputs collectively \cite{holevo,hsw}.
+
+\begin{theorem}\label{thm:main}
+There exist finite-dimensional quantum channels \(\mathcal P\) and \(\mathcal Q\) such that
+\[
+ \chi(\mathcal P\otimes\mathcal Q)>C(\mathcal P)+C(\mathcal Q).
+\]
+In particular, \(C(\mathcal P\otimes\mathcal Q)>C(\mathcal P)+C(\mathcal Q)\).
+\end{theorem}
+
+Shor related additivity of the one-use Holevo information to additivity of minimum output
+entropy and entanglement of formation \cite{shor}. Hastings gave a counterexample to one-use
+additivity \cite{hastings}. The supremum in \eqref{eq:hsw} introduces a further comparison. Even
+a strict gain over \(\chi(\mathcal P)+\chi(\mathcal Q)\) could be offset by improved codes for
+repeated uses of the separate channels. Collins and Youn established nonadditivity of
+regularized minimum output entropy in an infinite-dimensional commuting-operator model~\cite{collins-youn}.
+Kalantar and Shobeiri gave further examples in that model~\cite{kalantar-shobeiri}.
+In their work on permutation channels, Lovitz and Wu explicitly ask whether \(C\) is additive
+in finite dimensions~\cite[Sec.~1.3, Eq.~(36)]{lovitz-wu}.
+Theorem~\ref{thm:main} gives a finite-dimensional pair in the ordinary tensor-product model.
+See also~\cite{tang-et-al} for the classical capacity of the qubit amplitude damping channel
+and~\cite{beigi-tomamichel,cheng-tomamichel} for exponential strong converses at the
+unassisted classical capacity.
+
+\paragraph{Proof overview.}
+The channels use conjugate Weyl representations of a finite vector space. On a maximally
+entangled input, their two displacements appear as a single classical difference. The flags make
+it possible to compute the entropy of this difference exactly. The separate-channel analysis
+starts from a bound on a weighted sum of squared Weyl coefficients. A norm estimate for one
+alternating form extends to every tensor power, so the form can be chosen once when the channels
+are defined.
+
+The resulting upper bounds for the separate channels initially sum to the joint rate in the
+limit of large input dimension. The strict inequality comes from examining what it would mean
+for the first channel to approach its bound. Such inputs would yield a classical word \(W\) and
+a quantum register \(Z\) on two copies of a retained subsystem. The marginal entropies give an
+upper bound of one nat per coordinate on the information \(Z\) carries about \(W\). On the other
+hand, tests derived from the same inputs verify proposed values of many linear functions of
+\(W\). A list-recovery estimate shows that these tests require more than seven nats per
+coordinate. This contradiction gives a uniform shortfall on the first channel and hence a strict
+separation for a finite pair.
+
+\paragraph{Conventions.}
+The theorem and \eqref{eq:hsw} use bits. Throughout the proof, \(S=(\ln2)S_{\rm bit}\), \(C_{\rm
+e}=(\ln2)C\), and \(\chi_{\rm e}=(\ln2)\chi\) are in nats. We use \(H\) for Shannon entropy and
+\(I\) for mutual information, also in nats. The relative entropy is
+\(D(\rho\Vert\sigma)=\Tr[\rho(\ln\rho-\ln\sigma)]\) if \(\supp\rho\subseteq\supp\sigma\), and
+\(+\infty\) otherwise. Inverses of density operators are taken on their supports. We use the
+data-processing inequality for relative entropy under completely positive trace-preserving maps
+\cite{lindblad}. The Hilbert--Schmidt norm is \(\|A\|_2=(\Tr A^*A)^{1/2}\). For a positive
+integer \(r\) we write \([r]=\{1,\ldots,r\}\). In sums of coordinate sets, \(T+U\) means \(T\cup
+U\) and \(T+i\) means \(T\cup\{i\}\).
+
+\section{Flagged Weyl channels and their joint encoding}
+\label{sec:channels}
+
+Fix a prime \(p\) with \(L=\ln p\ge10^8\). Set \(h=\lfloor\sqrt p\rfloor\),
+\(k=p-1\), and
+\[
+ K=\frac{p}{h},\qquad \theta=\ln K,\qquad
+ u=\frac{p-h}{h(p-1)},\qquad
+ \lambda=\frac{u(1+ku)}{1+ku^2}
+        =\frac{p-h}{p+h^2-2h}.
+\]
+Thus \(K=1+ku\). Since \(0.999\sqrt p\le h\le\sqrt p\), these parameters
+satisfy \(0.49\le\lambda\le0.51\) and \(ku^2<1.03\).
+
+For an even integer \(m\), let \(J\) be a nonsingular alternating
+form on \(V=\F_p^m\), expressed in the coordinate basis. Let \(\F_p^T\subseteq V\) denote the
+subspace of vectors supported
+on \(T\subseteq[m]\). On a Hilbert space of dimension \(d_0=p^{m/2}\)
+take Weyl operators satisfying
+\[
+ W_vW_w=e_p(J(v,w)/2)W_{v+w},\qquad
+ W_v^*=W_{-v},\qquad
+ \Tr W_v=d_0\mathbf{1}_{v=0},\qquad e_p(a)=e^{2\pi i a/p}.
+\]
+These operators are obtained from the cyclic shifts and modulations
+in a symplectic basis of \(V\). For \(y\in V\), let \(V_y=W_{v(y)}\),
+where \(J(v(y),w)=y\cdot w\) for every \(w\). Conjugation by \(V_y\)
+thus multiplies \(W_w\) by \(e_p(y\cdot w)\).
+
+The two channels use independent classical randomness. Each includes
+the specified classical flag in its output.
+\begin{itemize}
+\item In \(\mathcal P\), choose a mask \(T\subseteq[m]\) by retaining
+each coordinate independently with probability \(\lambda\). Report
+\(T\) and apply \(V_y\) for \(y\) uniform on \(\F_p^{T^c}\).
+\item In \(\mathcal Q\), choose independently for each \(i\in[m]\)
+a uniform \(h\)-element subset \(H_i\subset\F_p\). Report
+\((H_1,\ldots,H_m)\) and apply \(\overline{V_y}\), where
+\(y\) is uniform on \(\prod_i H_i\). Complex conjugation is taken
+in a fixed orthonormal basis.
+\end{itemize}
+Conditional on \(T\), the first channel is the trace-preserving
+conditional expectation \(E_T\) onto the algebra
+\(\mathcal A_T=\operatorname{span}\{W_v:v\in\F_p^T\}\). Indeed
+\(E_T W_v=\mathbf1_{\{\supp v\subseteq T\}}W_v\) by character
+orthogonality. In particular \(E_T E_{T'}=E_{T\cap T'}\), and
+\(E_T(AXB)=A(E_T X)B\) for \(A,B\in\mathcal A_T\).
+
+\begin{proposition}[Bell ensemble]\label{prop:bell}
+For every nonsingular form,
+\begin{equation}\label{eq:bell}
+       \chi_{\rm e}(\mathcal P\otimes\mathcal Q)\ge m\lambda\theta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(\Phi=d_0^{-1/2}\sum_j |j\rangle\otimes |j\rangle\) in the
+basis used for conjugation. The vectors \((V_a\otimes I)\Phi\),
+\(a\in V\), form an orthonormal basis by Weyl trace orthogonality.
+On the vector labelled \(a\), displacements \(V_y,\overline{V_z}\)
+give the label \(a+y-z\), up to a phase on the vector. Given both
+flags, the coordinates of \(y-z\) are independent. Each is uniform
+on \(h\) values on \(T\) and on \(p\) values on \(T^c\). The
+conditional output entropy for each input vector is therefore
+\(|T|\ln h+(m-|T|)\ln p\). The uniform ensemble over \(a\) has
+conditional mean \(I/d_0^2\). Its Holevo information is the mean
+of \(|T|\ln(p/h)\), which is \(m\lambda\theta\).
+\end{proof}
+
+\section{A Weyl moment estimate uniform in the number of uses}
+\label{sec:moment}
+
+A \emph{block} consists of the \(m\) coordinates of one use of a channel.
+For \(n\) uses write \(N=mn\) and \(D=d_0^n=p^{N/2}\). The form on
+\(\F_p^N\) is the direct sum of \(n\) copies of the same \(J\). For
+\(v=(v^{(1)},\ldots,v^{(n)})\) write
+\(W_v=\bigotimes_{j=1}^n W_{v^{(j)}}\), and let \(\wt v\) count the
+nonzero scalar coordinates of \(v\). We use \(\mathcal A_T,E_T\) also
+for coordinate sets \(T\subseteq[N]\). Subscripts on deterministic asymptotic bounds
+indicate fixed parameters on which their constants or rates of
+convergence may depend.
+
+\begin{lemma}[Uniform Weyl moment bound]\label{lem:radial}
+At fixed \(p\) there are deterministic \(\eta_m\to0\) and events of
+probability tending to one for a uniform alternating \(m\times m\)
+matrix \(J\) such that, on these events, every nonsingular \(J\)
+satisfies
+\begin{equation}\label{eq:radial}
+   \sum_{v\in\F_p^N} z^{\wt v}|\Tr(\rho W_v)|^2
+       \le e^{\eta_m N}(1+kz^2)^{N/2}
+\end{equation}
+simultaneously for \(n\ge1\), all density operators \(\rho\) on the
+\(n\) uses, and \(0\le z\le1\).
+\end{lemma}
+\begin{proof}
+For one block form the Hermitian operator
+\(B_z=\sum_{v\in V}z^{\wt v}W_v\otimes W_{-v}\). After regrouping
+the tensor factors, the left side of \eqref{eq:radial} is the
+expectation of \(B_z^{\otimes n}\) in \(\rho\otimes\rho\). Thus
+a bound on \(\|B_z\|\) gives all blocklengths at once. The doubled
+operators have Weyl form \(2J\). Their sum has norm bounded by the
+norm of the same sum \(\widetilde B_z\) in the twisted left regular
+representation on \(\ell^2(V)\). In fact, for any unitary projective
+representation \(U_x\) with the prescribed multiplier, the isometry
+\(\xi\mapsto (p^{-m/2}U_x^*\xi)_{x\in V}\) intertwines \(U\) with
+a direct sum of copies of the twisted left regular representation.
+The latter representation is defined for singular \(J\) as well.
+
+Write \(\tau=p^{-m}\Tr\) for the normalized regular trace and consider
+\(\mathbb E_J\tau(\widetilde B_z^{\,2b})\). A word in this expansion
+has columns \(x_1,\ldots,x_{2b}\in V\). Its trace vanishes unless
+\(\sum_s x_s=0\). The rows of the \(m\times 2b\) word matrix
+therefore belong to \(H=\{a\in\F_p^{2b}:\sum_s a_s=0\}\).
+On a closed word the Weyl phase is \(e_p(\sum_{s<t}J(x_s,x_t))\).
+For rows \(a,c\), the coefficient of their corresponding upper
+triangular entry of \(J\) in the exponent is
+\[
+             \Lambda(a,c)=\sum_{s<t}(a_s c_t-c_s a_t).
+\]
+Those entries are independent uniform field elements. Averaging kills
+every word whose rows do not span a totally isotropic subspace of
+\((H,\Lambda)\). There are at most \(p^{O(b^2)}\) candidate row spaces,
+as is seen by counting ordered bases.
+
+Fix such a subspace \(M_0\) of dimension \(r\). For a subset \(A\)
+of \(j>0\) time positions the restriction of \(\Lambda\) to the
+zero-sum vectors supported there has radical of dimension one for even
+\(j\) and zero for odd \(j\). To see this, order those positions and
+write \(a_1,\ldots,a_j\) for their entries. On zero-sum vectors the
+coefficient of the \(t\)-th component of the second argument is
+\(2\sum_{s<t}a_s+a_t\). These coefficients are constant on the
+radical, so consecutive entries of \(a\) alternate in sign. The zero-sum constraint
+gives precisely the stated dimensions. If the radical dimension is
+\(r_A\), an isotropic subspace of this \((j-1)\)-dimensional space
+has dimension at most \((j-1+r_A)/2\). It follows that
+\(\dim(M_0\cap\F_p^A)\le\lfloor |A|/2\rfloor\), including \(A=\varnothing\).
+
+The column matroid of a generator matrix for \(M_0\) has two disjoint
+bases. Indeed the matroid union criterion \cite{edmonds} is
+\(2(r-\operatorname{rank}A^c)\le |A|\) for all \(A\), and here
+\(r-\operatorname{rank}A^c=\dim(M_0\cap\F_p^A)\).
+If \(I_1,I_2\) are the two bases, the coordinates on either one
+parametrize \(M_0\) bijectively. Put \(g(0)=1\) and \(g(a)=z\)
+for \(a\ne0\). Dropping the factors outside the bases and applying
+Cauchy--Schwarz gives
+\[
+ \sum_{a\in M_0}\prod_s g(a_s)
+   \le \prod_{j=1}^2
+       \left(\sum_{a\in M_0}\prod_{s\in I_j} g(a_s)^2\right)^{1/2}
+   =(1+kz^2)^r\le (1+kz^2)^b.
+\]
+All surviving coefficients are nonnegative. Summing over \(m\)
+rows chosen independently from \(M_0\), then over possible \(M_0\),
+bounds the expected normalized trace by
+\(p^{O(b^2)}(1+kz^2)^{bm}\).
+
+Now take \(b=\lfloor m^{1/4}\rfloor\). Since
+\(\|\widetilde B_z\|^{2b}\le p^m\tau(\widetilde B_z^{\,2b})\),
+the probability that its norm exceeds
+\(e^{m^{7/8}}(1+kz^2)^{m/2}\) is at most
+\(p^{m+O(b^2)}e^{-2b m^{7/8}}\).
+The bound survives a union over a grid of mesh \(1/m\) in
+\([0,1]\). At all other \(z\), bound the left side of
+\eqref{eq:radial} by its value at the next grid point. The
+function \(\ln(1+kz^2)\) is Lipschitz on \([0,1]\), so this
+proves \eqref{eq:radial} with
+\(\eta_m=m^{-1/8}+O_p(m^{-1})\). Complex conjugation of \(\rho\)
+gives the same bound for the conjugate Weyls.
+\end{proof}
+
+Two further conditions will be imposed on \(J\). The first is a
+uniform \(O_p(\sqrt m)\) bound on the nullity of its principal
+submatrices. For an \(s\times s\) principal submatrix, the probability
+that a specified \(j\)-plane lies in its radical is
+\(p^{-j(s-j)-j(j-1)/2}\). This follows by taking a basis extending
+that plane and counting the entries which must vanish. The number
+of such planes is at most \(C_p p^{j(s-j)}\) by the Gaussian binomial
+formula. A union bound over the \(2^m\) coordinate subsets proves the
+claim with probability tending to one, taking \(j\) to be a sufficiently
+large constant times \(\sqrt m\). The second condition is the
+list-recovery property for disjoint sets of coordinates proved in
+Section~\ref{sec:parities}, also with probability tending to one.
+
+We call a nonsingular form satisfying these three conditions an
+\emph{admissible form}. Admissible forms have probability bounded away from zero
+as even \(m\to\infty\). Indeed each nonzero vector is in the radical
+of \(J\) with probability \(p^{-(m-1)}\). The expected number of
+radical lines is consequently
+\((p^m-1)p^{-(m-1)}/(p-1)\). An alternating matrix of even size has
+even nullity, so a singular matrix has at least \(p+1\) radical
+lines. Its singularity probability is at most \(p/[(p-1)(p+1)]\).
+Intersecting nonsingularity with the three high-probability conditions
+proves the assertion.
+
+\section{Individual capacities and conditions for equality}
+\label{sec:contact}
+
+Fix an admissible form, a blocklength \(n\), and an input state \(\rho\).
+For each \(S\subseteq[N]\), define
+\[
+ \sigma_S=E_S\rho,\qquad f(S)=\ln D-S(\sigma_S),\qquad
+ F_S=D\Tr(\sigma_S^2)
+     =\sum_{\supp v\subseteq S}|\Tr(\rho W_v)|^2 .
+\]
+The last identity is Parseval's formula for the orthogonal Weyl basis.
+Jensen's inequality for the eigenvalues of \(\sigma_S\) gives
+\(f(S)\le\ln F_S\). Let \(P_v\) be the product measure on masks with
+inclusion probability \(v\), and put \(a(v)=N^{-1}\mathbb E_{P_v}f(S)\).
+By covariance under Weyl displacements,
+\(\chi_{\rm e}(\mathcal P^{\otimes n})=N\sup_\rho a(\lambda)\).
+Indeed the output entropy for the ensemble mean is at most \(\ln D\)
+conditional on any mask. The uniform Weyl orbit of a state \(\rho\)
+has tracial conditional mean and the same conditional output
+entropy \(S(\sigma_S)\) for every orbit member. The flag entropy
+cancels from the Holevo difference.
+
+\begin{proposition}[Bounds on the two separate capacities]
+\label{prop:separate}
+On an admissible form,
+\begin{equation}\label{eq:q-upper}
+  \frac{C_{\rm e}(\mathcal Q)}m\le U_2+\eta_m,\qquad
+                        U_2=\tfrac12\ln(1+ku^2).
+\end{equation}
+For every \(0<v<1\), \(a(v)\le U(v)+\eta_m\), where
+\[
+ U(v)=\inf_{0<w<1}
+ \left[D_{\rm B}(v\Vert w)+\tfrac12\ln(1+kw^2)\right],
+ \qquad
+ D_{\rm B}(v\Vert w)=v\ln(v/w)+(1-v)\ln[(1-v)/(1-w)].
+\]
+In particular \(C_{\rm e}(\mathcal P)/m\le U(\lambda)+\eta_m\).
+The function \(U\) satisfies
+\begin{equation}\label{eq:contact}
+    U(\lambda)+U_2=\lambda\theta,\qquad U'(\lambda)=\theta,
+    \qquad 0<U''(v)<13\quad(0.4\le v\le0.6).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a uniform \(h\)-subset \(H\) and any \(a\ne0\),
+\[
+ \mathbb E_H\left|\frac1h\sum_{y\in H} e_p(ay)\right|^2
+ =\frac{h-h(h-1)/(p-1)}{h^2}=u .
+\]
+The off-diagonal terms average to \(-1/(p-1)\) because the difference
+of two uniformly chosen distinct points is uniform on
+\(\F_p\setminus\{0\}\). Independence of the lists and Parseval's
+formula therefore identify the expected conditional normalized
+purity on channel \(\mathcal Q^{\otimes n}\) with the left side of
+\eqref{eq:radial} at \(z=u\), using conjugate Weyls. The conditional
+entropy deficit is at most the logarithm of this normalized purity
+before averaging. Jensen's inequality and \eqref{eq:radial} now bound
+the expected deficit for every input by \(N(U_2+\eta_m)\). This also
+bounds the Holevo information, proving \eqref{eq:q-upper}.
+
+For the first channel, applying Jensen's inequality after changing
+from \(P_v\) to \(P_w\) gives
+\[
+ N a(v)\le\mathbb E_{P_v}\ln F_S
+ \le N D_{\rm B}(v\Vert w)+\ln\mathbb E_{P_w}F_S .
+\]
+The expectation of \(F_S\) is the left side of \eqref{eq:radial}
+at \(z=w\), which gives the asserted upper bound. Differentiation
+in \(w\) characterizes the unique minimizer by
+\(v=w(1+kw)/(1+kw^2)\). The right side increases strictly from zero
+to one, and the objective diverges at each endpoint for \(0<v<1\).
+Differentiating in \(v\) at this minimizer gives \(U'(v)=\ln(1+kw)\).
+At \(v=\lambda\) the minimizer is \(w=u\), and
+\(D_{\rm B}(\lambda\Vert u)=\lambda\ln K-\ln(1+ku^2)\).
+A second differentiation yields
+\[
+ U''(v)=\frac{k(1+kw^2)^2}{(1+kw)(1+2kw-kw^2)} .
+\]
+On the stated interval, \(kw^2=(v-w)/(1-v)\le1.5\), hence
+\(w<0.01\) and \(kw^2\ge0.5\). The denominator is at least
+\((kw)^2\), giving \(U''(v)\le(2.5)^2/0.5<13\).
+\end{proof}
+
+In view of \eqref{eq:bell} and \eqref{eq:contact}, it suffices to
+prove a strict asymptotic shortfall from \(U(\lambda)\) for
+\(\mathcal P\). Suppose, to the contrary, that there are admissible forms
+of increasing even sizes \(m\) and states at blocklengths \(n=n_m\)
+such that \(a(\lambda)\to U(\lambda)\). All limits below refer to
+this sequence at fixed \(p\). In particular \(n_m\) may grow
+arbitrarily. We derive two consequences for the mask dependence of
+the state.
+
+First, \(f\) is supermodular. For \(i\notin T\), trace preservation
+and the bimodule property give
+\[
+ f(T+i)-f(T)=D(\sigma_{T+i}\Vert\sigma_T).
+\]
+Indeed \(E_T(\sigma_{T+i})=\sigma_T\), so the expectations of
+\(\ln\sigma_T\) agree, with the logarithm restricted to its support.
+For \(T\subseteq T'\) and \(i\notin T'\), data processing by \(E_{T+i}\)
+shows that this increment is at most \(f(T'+i)-f(T')\). It is at most
+\(\ln p\), since erasing \(i\) averages \(p\) unitary conjugates.
+The product-measure expectation \(a(v)\) is convex because differentiating
+twice expresses \(Na''(v)\) as a sum over ordered pairs of distinct
+coordinates of the expected second differences of \(f\).
+At \(\lambda\), the two secants of \(a\) with fixed widths on either
+side bound \(a'(\lambda)\). Using \(a\le U+\eta_m\) and
+\(a(\lambda)\to U(\lambda)\), then taking the widths to zero, gives
+\(a'(\lambda)\to U'(\lambda)=\theta\). Differentiating the
+product-measure expectation once gives
+\begin{equation}\label{eq:slope}
+ \frac1N\mathbb E_{T\sim P_\lambda}\sum_{i\notin T}
+       [f(T+i)-f(T)]=(1-\lambda)a'(\lambda)
+                    =(1-\lambda)\theta+o_p(1).
+\end{equation}
+
+Second, each mask \(T\) can be enlarged to a coordinate set
+\(T^\sharp\) whose restricted form is nonsingular. We call this set the completed core. To do so in
+one block, let \(R\) be the radical of the old coordinate subspace.
+Since \(J\) is nonsingular, the pairings with the outside coordinate
+vectors span \(R^*\). Choose \(\dim R\) of these vectors giving a
+basis, using a fixed order to resolve choices. After splitting off
+a nondegenerate complement of \(R\) in the old subspace, the
+remaining form pairs \(R\) invertibly with the newly adjoined
+directions. The enlarged restriction is therefore nonsingular.
+Doing this in each block gives
+\(|T^\sharp\setminus T|=O_p(N/\sqrt m)\), uniformly over masks.
+
+Taking symplectic bases of \(\F_p^{T^\sharp}\) and its symplectic
+orthogonal splits the physical space into a retained factor \(M\)
+of dimension \(p^{|T^\sharp|/2}\) and a residual factor of dimension
+\(d=D/p^{|T^\sharp|/2}\). In these factors
+\(\mathcal A_{T^\sharp}=\mathcal B(M)\otimes I_d\) and
+\(\sigma_{T^\sharp}=\beta\otimes I_d/d\) for a density operator
+\(\beta\) on \(M\). Project each remaining coordinate vector onto
+the symplectic orthogonal along \(\F_p^{T^\sharp}\). These projected
+vectors form a basis of the orthogonal. Their pairings are the
+Schur complement of the retained principal submatrix in each block.
+Let \(\widehat W_w\) denote the residual Weyl with label \(w\) in this
+projected basis. A coordinate vector and its projection differ by a core
+vector. Since the algebra already contains the full core factor, for
+\(S\subseteq (T^\sharp)^c\) we have
+\[
+  \mathcal A_{T^\sharp+S}=\mathcal B(M)\otimes
+       \operatorname{span}\{\widehat W_w:w\in\F_p^S\}.
+\]
+Since \(f(T^\sharp)\ge f(T)\) and
+\(\mathbb E|T^\sharp|=\lambda N+o_p(N)\), we obtain
+\begin{equation}\label{eq:memory}
+ \frac{2\mathbb E S(\beta)}N
+ =\frac{\mathbb E|T^\sharp|}N L
+       -\frac{2\mathbb E f(T^\sharp)}N
+ \le \lambda\ln(h^2/p)+\ln(1+ku^2)+o_p(1)
+ \le \ln(2.03)+o_p(1).
+\end{equation}
+Here we used \eqref{eq:contact}, \(h^2\le p\) and \(ku^2<1.03\).
+In particular \(\limsup_m 2\mathbb E S(\beta)/N\le1\).
+
+\section{Conditional tests from saturation of the entropy bound}\label{sec:local}
+
+Assume \(a(\lambda)\to U(\lambda)\) along the sequence in
+Section~\ref{sec:contact}. Throughout this section \(p\) is fixed.
+For \(T\sim P_\lambda\), write \(T_0=T^\sharp\), \(b=\sigma_{T_0}\), and
+\(\gamma_i=\sigma_{T_0+i}\) for \(i\notin T_0\). For a quantity
+\(X_i(T)\), use the average
+\[
+  \langle X\rangle=\frac1N\,\mathbb E_T\sum_{i\notin T_0}X_i(T).
+\]
+Its total mass \(\langle 1\rangle\) tends to \(1-\lambda\).
+Since \(b\) is the average of \(p\) unitary conjugates of \(\gamma_i\),
+including \(\gamma_i\) itself, we have \(\gamma_i\le p b\).
+All inverse powers below are taken on the support.
+
+\begin{lemma}[Conditional collision estimate]\label{lem:local-collision}
+Let \(d_i=D(\gamma_i\Vert b)\) and
+\(G_i=\Tr[(b^{-1/4}\gamma_i b^{-1/4})^2]\). Then
+\begin{equation}
+  \left\langle \ln G_i-d_i+(\ln G_i-\theta)^2\right\rangle
+       \longrightarrow 0 .
+  \label{eq:local-collision}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Starting with \(T\), add each coordinate of \(T^c\) independently with
+probability \(s\), where \(0<s<1/2\), and denote the added set by \(B\).
+Then \(S=T\cup B\) has law \(P_v\) with \(v=\lambda+(1-\lambda)s\).
+For any Weyl label of weight \(r\) its coefficient in the mean
+\(\mathbb E_v[e^{-\theta|S|}F_S]\) is
+\((v/K)^r(1-v+v/K)^{N-r}\). Applying \eqref{eq:radial} gives
+\[
+ \frac1N\ln\mathbb E_v[e^{-\theta|S|}F_S]\le
+ \varphi(v)+\eta_m,\qquad
+ \varphi(v)=\tfrac12\ln\bigl[(1-v+v/K)^2+(p-1)(v/K)^2\bigr].
+\]
+The quadratic inside the logarithm has its minimum at
+\(v=K(K-1)/[(K-1)^2+p-1]=\lambda\), and
+\(\varphi(\lambda)=-\tfrac12\ln(1+(p-1)u^2)
+=U(\lambda)-\lambda\theta\) by \eqref{eq:contact}. Consequently
+\begin{equation}
+ \frac1N\ln\mathbb E_v[e^{-\theta|S|}F_S]
+ \le a(\lambda)-\lambda\theta+O_p(s^2)+o_p(1).
+ \label{eq:stationary-purity}
+\end{equation}
+
+To obtain a lower bound, condition on \(T\). Fix a positive integer
+\(q\) and partition the positive spectrum of \(b\) into intervals
+of logarithmic width \(q\). Write \(P_l\) for the nonzero spectral
+projections of these intervals, \(w_l=\Tr(P_l b)\),
+\(r_l=\operatorname{rank}P_l\), and \(b_l=P_l b/w_l\). Define
+\[
+ X_l=b_l^{-1/4}\frac{P_l\rho P_l}{w_l}\,b_l^{-1/4},
+ \qquad G_A^{(l)}=\Tr[(E_{T_0\cup A}X_l)^2],
+ \qquad A\subseteq T_0^c .
+\]
+For each \(l\) there is a random vector \(Y\in\F_p^{T_0^c}\) such that
+\begin{equation}
+          G_A^{(l)}=p^{|A|}\Pr\{Y_i=0\ \text{for every }i\in A\}
+          \quad\text{for every } A\subseteq T_0^c .
+ \label{eq:zero-coordinates}
+\end{equation}
+Indeed \(g(z)=D^{-1}|\Tr(X_lW_z)|^2\) is the Fourier transform of a
+positive measure. The unitaries \(W_z\otimes\overline{W_z}\) form an
+ordinary representation of the additive label group, and the measure
+assigns to each character the trace of \(D^{-1}X_l\otimes\overline{X_l}\)
+on its character space. The function
+\(g_0(y)=\sum_{z\in\F_p^{T_0}}g(z+y)\), for \(y\in\F_p^{T_0^c}\),
+also has a positive Fourier measure by character orthogonality.
+Its mass is \(g_0(0)=\Tr[(E_{T_0}X_l)^2]=\Tr b_l=1\) by Weyl
+Parseval and the bimodule property of \(E_{T_0}\).
+Summing \(g_0\) on \(\F_p^A\) gives both sides of \eqref{eq:zero-coordinates}.
+
+Let \(A=B\setminus T_0\), so its coordinates in \(T_0^c\) are independent
+with inclusion probability \(s\). Equation~\eqref{eq:zero-coordinates}
+gives the identity
+\[
+ \mathbb E_A[e^{-\theta|A|}G_A^{(l)}]
+ =\mathbb E_Y\prod_{i\notin T_0}
+       \bigl[1+s(p K^{-1}\mathbf 1_{\{Y_i=0\}}-1)\bigr].
+\]
+Taking logarithms, applying Jensen's inequality, and using
+\(\ln(1+sx)\ge sx-C_p s^2\) on \(-1\le x\le p/K-1\), we find
+\[
+ \ln\mathbb E_A[e^{-\theta|A|}G_A^{(l)}]
+ \ge s\sum_{i\notin T_0}(K^{-1}G_{\{i\}}^{(l)}-1)-C_p s^2N .
+\]
+The same bimodule property expresses \(E_{T_0\cup A}X_l\) in terms
+of the diagonal block \(P_l\sigma_{T_0\cup A}P_l\).
+Since \(\|b_l^{-1}\|_\infty\le r_l e^q\), retaining these diagonal
+blocks in the Hilbert--Schmidt norm gives
+\[
+     F_{T_0\cup A}\ge D e^{-q}\sum_l (w_l^2/r_l)G_A^{(l)} .
+\]
+Moreover \(\sum_l w_l\ln(Dw_l/r_l)\ge f(T_0)-q\), since
+\(S(b)=H((w_l)_l)+\sum_l w_l S(b_l)\) and
+\(S(b_l)\ge\ln r_l-q\). Applying concavity of the logarithm with
+weights \(w_l\) thus yields
+\begin{align}
+ \ln\mathbb E_A[e^{-\theta|A|}F_{T_0\cup A}]
+ &\ge f(T_0)-2q-C_p s^2N \notag\\
+ &\quad+s\sum_{i\notin T_0}
+       \left(K^{-1}\sum_l w_lG_{\{i\}}^{(l)}-1\right).
+ \label{eq:bin-lower}
+\end{align}
+
+We next bound the error from retaining only diagonal blocks in
+the linear term of \eqref{eq:bin-lower}. Put
+\(Z_i=b^{-1/2}\gamma_i b^{-1/2}\le pI\) and
+\(H_i=b^{1/4}Z_i b^{1/4}\), so \(G_i=\|H_i\|_2^2\).
+Direct substitution gives
+\(\sum_l w_lG_{\{i\}}^{(l)}=\sum_l\|P_lH_iP_l\|_2^2\).
+Choose the bins by grouping \(q\) consecutive unit intervals of
+\(-\ln b\), with the starting integer uniform modulo \(q\).
+If \(P_j',P_k'\) are the unit-interval projections for \(j<k\),
+\[
+ \|P_j'H_iP_k'\|_2^2\le
+ p^2 e^{-(j+k)/2}\operatorname{rank} P_j'
+ \le e\,p^2 e^{-(k-j)/2}\Tr(bP_j').
+\]
+The chance that the two intervals lie in different bins is at most
+\((k-j)/q\). Summing in \(j\) and \(k-j\), including the adjoint
+blocks, bounds the mean discarded squared norm by \(C_p/q\).
+We may therefore average \eqref{eq:bin-lower} over the offset and
+replace \(\sum_l w_lG_{\{i\}}^{(l)}\) by \(G_i\) at cost \(C_p sN/q\).
+
+Finally \(T\cup B\subseteq T_0\cup A\), and their difference contains
+at most \(r=|T_0\setminus T|\) sites. Erasing one site from a state
+\(x\) replaces it by a cyclic average \(y\) with \(x\le py\) and
+\(\Tr(xy)=\Tr(y^2)\). Hence \(\Tr(x^2)\le p\Tr(y^2)\) and
+\(F_{T\cup B}\ge p^{-r}F_{T_0\cup A}\). Also
+\(|T\cup B|\le |T|+|A|+r\). Condition first on \(T\) in the logarithm
+in \eqref{eq:stationary-purity} and apply Jensen's inequality there.
+Using \eqref{eq:bin-lower}, \(f(T_0)\ge f(T)\),
+\(\mathbb E[f(T)-\theta|T|]=N(a(\lambda)-\lambda\theta)\), and the
+uniform bound \(r=o_p(N)\), we obtain
+\[
+ \limsup_{m\to\infty}\left\langle K^{-1}G_i-1\right\rangle
+          \le C_p(s+q^{-1}).
+\]
+Here \(s\) and \(q\) were fixed before taking the limit. Sending
+\(q\to\infty\) and \(s\downarrow0\) makes the right side zero.
+
+By supermodularity, \(d_i\ge f(T+i)-f(T)\) for \(i\notin T_0\).
+Omitting the \(r\) completion sites costs at most \(r\ln p\), so
+\eqref{eq:slope} gives \(\liminf\langle d_i-\theta\rangle\ge0\).
+To compare \(d_i\) and \(G_i\), write \(P_a,Q_z\) for the spectral
+projections of \(\gamma_i,b\) at positive eigenvalues \(a,z\).
+The weights \(a\Tr(P_aQ_z)\) form a probability law and
+\(d_i=\mathbb E\ln(a/z)\). Jensen and Hilbert--Schmidt Cauchy--Schwarz
+give
+\begin{equation}
+ e^{d_i/2}\le \mathbb E\sqrt{a/z}
+     =\Tr(\gamma_i^{3/2}b^{-1/2})\le\sqrt{G_i}.
+ \label{eq:eigenpair}
+\end{equation}
+For the last inequality, pair \(\gamma_i^{1/2}\) with
+\(\gamma_i^{1/2}b^{-1/2}\gamma_i^{1/2}\).
+Also \(G_i=\Tr(Z_i b^{1/2}Z_i b^{1/2})\le p\Tr(bZ_i)=p\).
+Thus \(0\le d_i\le\ln G_i\le\ln p\). On the resulting compact
+range of \(x=\ln G_i-\theta\), \(e^x-1-x\ge c_p x^2\) for some
+\(c_p>0\). Subtracting the mean lower bound for \(d_i-\theta\)
+from the mean upper bound for \(G_i/K-1\), and using
+\[
+ (G_i/K-1)-(d_i-\theta)
+       =(e^x-1-x)+(\ln G_i-d_i),
+\]
+proves \eqref{eq:local-collision}.
+\end{proof}
+
+\begin{lemma}[A test for a single additional coordinate]\label{lem:local-test}
+There exist effects \(0\le L_i\le I\) in the algebra of \(T_0+i\)
+and numbers \(\omega=\omega_m\downarrow0\) such that
+\begin{equation}
+ \left\langle1-\Tr(\gamma_i L_i)\right\rangle\longrightarrow0,
+ \qquad E_{T_0}(L_i)\le K^{-1}e^\omega I
+       \quad\text{for every }T\text{ and }i\notin T_0 .
+ \label{eq:local-test}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the eigenpair law of \eqref{eq:eigenpair}, put
+\(\xi=\ln(a/(Kz))\). Then
+\[
+ 0\le\mathbb E(e^{\xi/2}-1-\xi/2)
+   \le \sqrt{G_i/K}-1-\tfrac12(d_i-\theta).
+\]
+The average of the right side tends to zero by
+\eqref{eq:local-collision} and the bounded ranges of \(d_i,\ln G_i\).
+The function on the left inside the expectation bounds a positive
+constant times \(\xi^2\) for \(|\xi|\le1\) and times \(|\xi|\)
+for \(|\xi|>1\). Cauchy--Schwarz on the first event gives
+\(\langle\mathbb E|\xi|\rangle\to0\).
+
+For each \(T\), divide the log-eigenvalue axis into intervals of
+width \(\omega>0\) with an offset uniform in \([0,\omega)\).
+Let \(Q_l\) denote the corresponding spectral projections of \(b\),
+and \(P_{i,l}\) those of \(\gamma_i/K\). The offset-averaged probability
+under the eigenpair law that the two eigenvalues lie in different
+intervals is at most \(\mathbb E\min(1,|\xi|/\omega)\). We may
+choose \(\omega_m\downarrow0\) sufficiently slowly that its average
+over \(T,i\) tends to zero. At each \(T\), choose one offset whose
+sum of disagreement probabilities over \(i\) is at most its mean.
+With these intervals set
+\[
+     e_i=\sum_l\Tr[\gamma_iP_{i,l}(I-Q_l)],\qquad
+     L_i=\sum_l Q_lP_{i,l}Q_l.
+\]
+Then \(\langle e_i\rangle\to0\). To bound \(\Tr(\gamma_i L_i)\),
+keep just the contribution from \(\gamma_iP_{i,l}\) in each positive
+term. On \(\operatorname{ran}P_{i,l}\) we have
+\((P_{i,l}Q_lP_{i,l})^2\ge P_{i,l}-2P_{i,l}(I-Q_l)P_{i,l}\),
+so \(\Tr(\gamma_i L_i)\ge1-2e_i\).
+If \(z_l\) is the lower eigenvalue endpoint for the \(l\)-th interval,
+then \(P_{i,l}\le\gamma_i/(Kz_l)\). Each \(Q_l\) belongs to the core
+algebra. Its bimodule property gives
+\[
+ E_{T_0}(L_i)
+    \le K^{-1}\sum_l z_l^{-1}Q_l b Q_l\le K^{-1}e^\omega I .
+\]
+This proves \eqref{eq:local-test}.
+\end{proof}
+
+To express the operator bound on the retained factor \(M\), let
+\(D_{i,x}\) be the spectral projections of the residual Weyl for
+coordinate \(i\), of rank \(d/p\). Since \(L_i\) belongs to the
+algebra generated by \(M\) and this single Weyl, it has the form
+\[
+ L_i=\sum_{x\in\F_p}E_{i,x}\otimes D_{i,x},\qquad 0\le E_{i,x}\le I .
+\]
+The core expectation replaces each \(D_{i,x}\) by \(I/p\), so
+\(\sum_x E_{i,x}\le h e^\omega I\). This operator bound will also
+apply when the memory state is conditioned on additional observations.
+
+\section{Linear tests on a quantum register}
+\label{sec:record}
+
+We enlarge the completed mask \(T^\sharp\) in order to compare the
+information it retains with the information available about the remaining
+coordinates. Set \(t=100/L\le 10^{-6}\). Conditional on \(T\), include each
+coordinate of \([N]\setminus T^\sharp\) in \(U\) independently with
+probability \(t\). Write \(\mathcal I=[N]\setminus(T^\sharp\cup U)\).
+For a quantity \(g_i=g_i(T,U)\) on \(i\in\mathcal I\), define
+\[
+ \mathbb E_{\mathrm q}g_i
+  =\frac{\mathbb E_{T,U}\sum_{i\in\mathcal I} g_i}{\mathbb E_{T,U}|\mathcal I|},
+ \qquad
+ \frac{\mathbb E_{T,U}|\mathcal I|}{N}=(1-t)(1-\lambda)+o_p(1).
+\]
+Use \(b'=\sigma_{T^\sharp+U}\) for the enlarged state and
+\(\alpha_i'=\sigma_{T^\sharp+U+i}\) for the state obtained by retaining
+coordinate \(i\) as well. We continue to assume \(a(\lambda)\to U(\lambda)\) as in
+Section~\ref{sec:contact}.
+
+\begin{lemma}[Entropy increments for an enlarged mask]\label{lem:enlarged-mask}
+The mean single-coordinate increment and the total gain on retaining
+\(U\) satisfy
+\begin{align}
+ \mathbb E_{\mathrm q}D(\alpha_i'\Vert b')
+       &\le \theta+26t+o_p(1),\label{eq:enlarged-d}\\
+ \frac1N\mathbb E_{T,U}\big[f(T^\sharp+U)-f(T^\sharp)\big]
+       &\ge t(1-\lambda)\theta-o_p(1).\label{eq:gain}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let \(U_s\) have conditional inclusion probability \(s\) in place of
+\(t\), and put \(A(s)=N^{-1}\mathbb E f(T^\sharp+U_s)\). Supermodularity
+of \(f\) gives convexity of \(A\). To compare with the original mask law,
+couple \(U_s\) to independent additions of density \(s\) on \([N]\setminus T\)
+using the same bits outside \(T^\sharp\). The two final masks differ on
+at most \(|T^\sharp\setminus T|\) coordinates. Each such coordinate changes
+\(f\) by at most \(\ln p\), so, uniformly in \(s\),
+\[
+ A(s)=a\big(\lambda+(1-\lambda)s\big)+O_p(m^{-1/2}).
+\]
+At \(s=t\), convexity bounds the right-hand function from below by
+\(a(\lambda)+(1-\lambda)t\,a'(\lambda)\), apart from the displayed
+error. At \(s=2t\), its upper bound is
+\(U(\lambda+2(1-\lambda)t)+\eta_m\). Taking the secant between \(t\)
+and \(2t\), using \eqref{eq:contact} and \(U''<13\) on the interval in
+question, gives
+\[
+ A'(t)\le \frac{A(2t)-A(t)}t
+       \le (1-\lambda)\theta+26(1-\lambda)^2t+o_p(1).
+\]
+Here \(t\) is fixed as \(m\to\infty\). Differentiation of the independent
+inclusion probabilities also gives
+\((1-t)A'(t)=N^{-1}\mathbb E\sum_{i\in\mathcal I}D(\alpha_i'\Vert b')\).
+Division by the query fraction proves \eqref{eq:enlarged-d}.
+
+For \eqref{eq:gain}, order the sites of \(U\) and telescope the increments.
+Supermodularity bounds each increment below by \(f(T+i)-f(T)\).
+Conditionally on \(T\), each site outside \(T^\sharp\) occurs with
+probability \(t\). Removing the completion sites from the sum in
+\eqref{eq:slope} costs at most \(|T^\sharp\setminus T|\ln p=o_p(N)\).
+\end{proof}
+
+For a fixed pair \(T,U\), we now construct a classical word \(W\) and
+a quantum register \(Z\) on \(M\otimes\overline M\). All entropies
+of \(W,Z\) below refer to their law at these fixed masks. Let \(J'\)
+denote the alternating form in the projected coordinate basis. A vector in \(\F_p^U\) is extended by zero
+to all residual coordinates. In the normalized residual trace inner
+product, the \(\widehat W_w\) are orthonormal. The algebra of
+\(T^\sharp+U\) contains \(\sqrt{b'}\) by functional calculus, even
+when the form restricted to \(U\) is singular. Hence there are
+operators \(C_w\) on \(M\) with
+\begin{equation}\label{eq:fourier}
+ \sqrt{d\,b'}=\sum_{w\in\F_p^U} C_w\otimes \widehat W_w,\qquad
+                    \sum_w\|C_w\|_2^2=1 .
+\end{equation}
+Here \(\|C\|_2^2=\Tr C^*C\) uses the ordinary trace on \(M\).
+Give \(W\) the law \(\mu(w)=\|C_w\|_2^2\). Given \(W=w\) of positive
+mass, let \(Z\) be in the pure state \(\zeta_w\) with vector
+\(\operatorname{vec}C_w/\sqrt{\mu(w)}\). Our vectorization convention is
+\(\langle\operatorname{vec}C,(F\otimes\bar G)\operatorname{vec}C\rangle
+=\Tr(C^*FCG)\) for Hermitian \(F,G\).
+
+\begin{lemma}[Entropy bounds for the Fourier coefficients]\label{lem:record-entropy}
+For each fixed pair of masks the ensemble satisfies
+\begin{align}
+ I(W:Z)&\le 2S(\beta),\label{eq:record-upper}\\
+ H(W)&\ge S(\sigma_{T^\sharp})-S(b')
+           =f(T^\sharp+U)-f(T^\sharp).\label{eq:word-entropy}
+\end{align}
+\end{lemma}
+\begin{proof}
+Multiplying the expansion in \eqref{eq:fourier} by its adjoint in
+either order and taking the normalized residual trace yields
+\(\sum_w C_w C_w^*=\sum_w C_w^*C_w=\Tr_{\rm res} b'=\beta\).
+Thus the marginals of \(\sum_w\mu(w)\zeta_w\) are \(\beta\) and
+\(\bar\beta\). Subadditivity and the purity of the conditional states
+give \eqref{eq:record-upper}.
+
+For \eqref{eq:word-entropy}, conjugate \(b'\) by a uniformly random
+residual Weyl. Its average is \(\sigma_{T^\sharp}=\beta\otimes I/d\).
+The resulting ensemble has Holevo information \(S(\sigma_{T^\sharp})-S(b')\)
+in nats. Lift these conjugations to the canonical purification
+\(\operatorname{vec}\sqrt{b'}\), acting by the complex conjugate
+unitary on the purifying copy. Under this action the component indexed
+by \(w\) in \eqref{eq:fourier} acquires the character of \(w\).
+Nondegeneracy of the full residual form makes the characters distinct.
+Averaging the purified ensemble therefore removes all cross terms
+between the orthogonal vectors
+\(\operatorname{vec}C_w\otimes\operatorname{vec}\widehat W_w/\sqrt d\).
+Their squared norms are \(\mu(w)\). The purified ensemble has Holevo
+information \(H(W)\), and the original ensemble is its partial trace.
+\end{proof}
+
+\begin{proposition}[Tests for the commutator shifts]\label{prop:shift-tests}
+For each \(i\in\mathcal I\) there are binary acceptance effects
+\(A_{i,s}\) on \(Z\), indexed by \(s\in\F_p\), satisfying
+\(\sum_s A_{i,s}\le h e^\omega I\), where \(\omega=o_p(1)\).
+Let \(s_i(w)=(J'w)_i\), and write
+\(e_i(w)=1-\Tr(\zeta_w A_{i,s_i(w)})\) whenever \(\mu(w)>0\).
+Then
+\begin{equation}\label{eq:rejection}
+ \frac1N\mathbb E_{T,U}\sum_{i\in\mathcal I}\sum_w\mu(w)e_i(w)
+                       \le 1-e^{-26t}+o_p(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(\Pi_i=L_i\) for the effect in \eqref{eq:local-test} and
+\(\omega\) for its spectral bin width. Its expectation in \(\alpha_i'\)
+is its expectation in \(\gamma_i=\sigma_{T^\sharp+i}\), since
+\(E_{T^\sharp+i}\alpha_i'=\gamma_i\) and the expectation fixes \(\Pi_i\).
+The mean rejection \(\mathbb E_{\mathrm q}\delta_i\), with
+\(\delta_i=1-\Tr(\alpha_i'\Pi_i)\), tends to zero. Indeed the
+additional mask omits each eligible coordinate independently of
+the old tests with probability \(1-t\).
+
+We use an affinity estimate for two densities \(a,b_1\). Jensen's
+inequality on their spectral pairs, with weights
+\(a_j\Tr(P_jQ_k)\) for eigenvalues \(a_j,b_k\) and projections
+\(P_j,Q_k\), gives
+\(\Tr\sqrt a\sqrt{b_1}\ge e^{-D(a\Vert b_1)/2}\) when the divergence
+is finite. For any effect \(P\) with \(\Tr a(I-P)=\delta\),
+\(\|\sqrt a-P^{1/2}\sqrt a P^{1/2}\|_2\le2\sqrt{\delta}\)
+by the triangle inequality and \((I-\sqrt P)^2\le I-P\).
+Hilbert--Schmidt Cauchy--Schwarz consequently gives
+\[
+ e^{-D(a\Vert b_1)/2}\le
+          \|P^{1/2}\sqrt{b_1}P^{1/2}\|_2+2\sqrt\delta .
+\]
+The norm on the right and the exponential on the left are each at
+most one. Taking the difference of their squares with
+\(a=\alpha_i'\), \(b_1=b'\), \(P=\Pi_i\), we obtain
+\begin{equation}\label{eq:affinity}
+ \Tr(\Pi_i\sqrt{b'}\,\Pi_i\sqrt{b'})
+             \ge e^{-D(\alpha_i'\Vert b')}-4\sqrt{\delta_i}.
+\end{equation}
+
+Let \(D_{i,x}\) be the spectral projection of the residual Weyl on coordinate \(i\) for
+eigenvalue \(e_p(x)\). Each has rank \(d/p\). From
+\eqref{eq:local-test} we have
+\(\Pi_i=\sum_x E_{i,x}\otimes D_{i,x}\) with \(0\le E_{i,x}\le I\)
+and \(\sum_xE_{i,x}\le he^\omega I\). Define
+\begin{equation}\label{eq:shift-effect}
+             A_{i,s}=\frac1{he^\omega}\sum_x
+                           E_{i,x+s}\otimes\overline{E_{i,x}} .
+\end{equation}
+Each \(A_{i,s}\) lies between zero and \(I\), by bounding its second
+tensor factor by \(I\). Summing both factors over all pairs of
+indices gives \(\sum_s A_{i,s}\le he^\omega I\), an operator bound
+valid for every state on \(Z\).
+
+The residual commutation rule gives
+\(\widehat W_w D_{i,x}\widehat W_w^*=D_{i,x+s_i(w)}\).
+Inserting \eqref{eq:fourier} into the left side of \eqref{eq:affinity}
+now gives
+\begin{equation}\label{eq:shift-readout}
+ \Tr(\Pi_i\sqrt{b'}\,\Pi_i\sqrt{b'})
+   = \frac1p\sum_{w,x}
+       \Tr\!\left(C_w^*E_{i,x+s_i(w)} C_w E_{i,x}\right).
+\end{equation}
+In fact the residual trace of a cross term with labels \(v,w\)
+vanishes unless \(w-v\) is a multiple of the \(i\)-th residual
+coordinate vector, since \(D_{i,x}\) is a linear combination of
+powers of that Weyl. The labels \(v,w\) are supported on \(U\),
+and \(i\notin U\), so \(v=w\). The normalized trace of the
+surviving spectral projection is \(1/p\).
+
+The vectorization identity and \eqref{eq:shift-effect}--\eqref{eq:shift-readout} give
+\[
+ \sum_w\mu(w)(1-e_i(w))
+   =\frac{p}{h e^\omega}\Tr(\Pi_i\sqrt{b'}\,\Pi_i\sqrt{b'}).
+\]
+Average over queries. By \eqref{eq:affinity}, Jensen's inequality,
+and \eqref{eq:enlarged-d}, the resulting probability is at least
+\[
+ \frac{p}{he^\omega}
+ \left[\exp\!\big(-\theta-26t-o_p(1)\big)
+                         -4\sqrt{\mathbb E_{\mathrm q}\delta_i}\right]
+       =e^{-26t}-o_p(1).
+\]
+Here \(p/h=e^\theta\) is fixed as \(m\to\infty\).
+Multiplication of the query-averaged rejection by
+\(\mathbb E|\mathcal I|/N\le1\) proves \eqref{eq:rejection}.
+\end{proof}
+
+\section{List recovery and information in the quantum register}\label{sec:parities}
+The tests in Section~\ref{sec:record} verify individual linear functions of the word \(W\). To
+turn their success into a lower bound on \(I(W:Z)\), we first establish a property of the linear
+maps that occur in each channel use. We then give an information inequality for an arbitrary
+word distribution and arbitrary quantum side information.
+
+\begin{lemma}[List recovery for the residual form]\label{lem:list}
+Let \(t=100/\ln p\) and \(\ell=\lceil p^{0.9}\rceil\). With probability tending to one as
+\(m\to\infty\), a uniform alternating form has the following property for all disjoint choices
+of three sets in one use. The first set is a core with nonsingular principal minor. The second
+set consists of \(b_0\le 2tm\) added coordinates, and the third of \(q\ge m/4\) query
+coordinates. Let \(A\) be the query-by-added-coordinate submatrix of the Schur complement of the
+core. For any lists \(D_i\subseteq\F_p\) of size at most \(\ell\), there are at most \(B_p\)
+words \(x\in\F_p^{b_0}\) satisfying
+\begin{equation}\label{eq:list}
+       |\{i\in[q]:(Ax)_i\in D_i\}|\ge 0.07q ,
+\end{equation}
+where \(B_p\) depends only on \(p\).
+\end{lemma}
+\begin{proof}
+Fix the three sets. Condition on the entries of the core minor, fixing a nonsingular value, and
+on all entries between the core and its complement. The indicated rectangle of the Schur
+complement then has independent uniform entries. Indeed, the original rectangle has this law and
+the Schur correction is fixed. This calculation takes place before imposing nonsingularity of
+the full form.
+
+For any \(k_0\) linearly independent inputs, their images under \(A\) are independent uniform
+vectors in \(\F_p^q\). For fixed lists, the probability that one image has the agreement in
+\eqref{eq:list} is at most \(2^q(\ell/p)^{0.07q}\), by summing over sets of agreeing positions.
+There are at most \(p^{b_0k_0}\) ordered input tuples and \(2^{pq}\) list families. Thus the
+probability of finding \(k_0\) independent agreeing inputs for some lists is at most
+\[
+  2^{pq}\exp\!\left\{-qk_0\left(0.07\ln(p/\ell)-\ln2-b_0L/q\right)\right\}.
+\]
+Since \(\ell\le 2p^{0.9}\) and \(L=\ln p\ge10^8\), the expression in parentheses is at least
+\(0.005L-800>0\). Here we used \(b_0L/q\le 8tL\). Choose \(k_0\) depending only on \(p\) so that
+this bound is at most \(e^{-10m}\) for \(q\ge m/4\). A union bound over at most \(4^m\)
+assignments of coordinates to the three sets and their complement proves the simultaneous
+assertion. More than \(B_p=p^{k_0}\) agreeing words would contain \(k_0\) independent words. In
+particular the lemma applies when the choice of core depends on the realized form.
+\end{proof}
+
+\begin{lemma}[Information from tests of linear functions]\label{lem:tree}
+Suppose \(A\in\F_p^{q\times b_0}\) satisfies the conclusion of Lemma~\ref{lem:list}. Let \(X\)
+be any random word in \(\F_p^{b_0}\), and let its conditional states on a quantum register \(Z\)
+be \(\rho_Z^x\). For each row \(i\), suppose effects \(A_{i,s}\), \(s\in\F_p\), satisfy \(\sum_s
+A_{i,s}\le he^\omega I\), with \(\omega\ge0\). Set
+\[
+ e_i(x)=1-\Tr(\rho_Z^x A_{i,(Ax)_i}),\qquad \bar e_i=\mathbb E e_i(X),\qquad a_p=0.07/B_p .
+\]
+Then
+\begin{equation}\label{eq:tree}
+ I(X:Z)\ge \tfrac13 H(X)-\frac{\ln2}{3a_p}
+                  -b_0(\ln2+\omega)-\frac{10b_0 L}{q}\sum_{i=1}^q\bar e_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider a transcript of classical questions answered from \(X\). At each node use the
+distribution conditional on the preceding choices and answers. Stop when it is a point mass.
+Call a row high if its parity \((AX)_i\) has entropy at least \(0.75L\) under this conditional
+distribution.
+
+If at least \(q/10\) rows are high, choose one uniformly with fresh independent randomness and
+ask for its parity. Otherwise the conditional law of \(X\) has an atom of mass at least \(a_p\).
+To see this, on each low row put in \(D_i\) every symbol of probability at least \(p^{-0.9}\).
+There are at most \(\ell\) such symbols. The probability outside the list is at most
+\(0.75/0.9\), by applying Markov's inequality to minus the logarithm of the symbol probability.
+More than nine tenths of the rows are low, so the expected fraction of agreements is at least
+\(0.9(1-0.75/0.9)=0.15\). A random variable in \([0,1]\) with this mean exceeds or equals
+\(0.07\) with probability at least \(0.07\). By \eqref{eq:list} that mass is supported on at
+most \(B_p\) words. Choose one of mass at least \(a_p\) and ask whether it equals \(X\).
+
+A positive answer to an atom question terminates the branch. The expected number of atom
+questions is at most \(1/a_p\), since each one terminates the branch with conditional
+probability at least \(a_p\). Each high row lies outside the linear span of the previously
+queried rows, whose parities are already known. Thus every path asks at most \(b_0\) parity
+questions. Each negative atom answer removes a word, so the finite transcript determines \(X\).
+Conditional on the independent coins, the chain rule therefore expresses \(H(X)\) as the sum of
+the conditional answer entropies, weighted by the probabilities of reaching their nodes. The
+atom answers contribute at most \((\ln2)/a_p\). For \(I(X:Z)\), the chain rule applies to the
+same transcript. The row choices add no information conditional on the history, and every answer
+is determined by the word and the chosen question. This use of the chain rule allows a different
+binary test on \(Z\) at each node.
+
+At a high node with selected row \(i\), write \(Y=(AX)_i\) and \(e=\mathbb
+E[e_i(X)\mid\text{history},i]\). The test that uses the observed label \(y\) to apply
+\(A_{i,y}\) accepts the true joint state of \(YZ\) with probability \(1-e\). If \(Y\) is
+replaced by an independent uniform symbol with the same marginal state on \(Z\), the acceptance
+probability is at most \(he^\omega/p\). Data processing to the two test outcomes gives
+\[
+ L-H(Y\mid Z)\ge (1-e)\ln[p/(he^\omega)]-\ln2,
+ \qquad H(Y\mid Z)\le\ln h+\omega+eL+\ln2 .
+\]
+These entropies refer to the state at the node. Since \(\ln h\le L/2\le (2/3)H(Y)\), the mutual
+information contribution is at least \(H(Y)/3-\omega-eL-\ln2\). The corresponding contributions
+at atom nodes are nonnegative.
+
+It remains to sum the posterior errors. Fix the word \(x\). At each parity question, the
+conditional probability of selecting any particular row, given \(x\) and the history, is at most
+\(10/q\). Number the parity questions along the path, omitting the atom questions. Each of the
+at most \(b_0\) parity questions incurs expected error at most \((10/q)\sum_i e_i(x)\),
+including the possibility that this question is never reached. Averaging over \(x\) bounds the
+total contribution of the errors by \((10b_0/q)\sum_i\bar e_i\). Summing the node bounds proves
+\eqref{eq:tree}.
+\end{proof}
+
+We apply Lemma~\ref{lem:tree} conditionally on the two masks. A block is regular if it has at
+least \(m/4\) queries and at most \(2tm\) added coordinates. The expected fraction of
+exceptional blocks is \(o_p(1)\), uniformly in the number of uses. In each block the original
+mask has binomial size with mean \(m\lambda\), and completion adds \(O_p(\sqrt m)\) coordinates.
+Given the completion, the number of added coordinates is binomial with mean at most \(tm\). The
+assertion follows from binomial tail bounds since \(\lambda\le0.51\) and \(0<t\le10^{-6}\) is
+fixed as \(m\) grows.
+
+Write \(W=(W_1,\ldots,W_n)\), with one component for each channel use. For a regular block
+\(j\), condition on any prefix \(W_{<j}\) of positive probability and use Lemma~\ref{lem:tree}
+with \(X=W_j\). The tested parities depend only on this block because the full alternating form
+and the core decompose over uses. The state for a given block value and prefix is the
+conditional mixture of the original word states. Linearity of the acceptance probability
+therefore identifies the resulting average row error with the corresponding conditional average
+of the original wordwise errors. In a regular block \(10b_0/q\le80t\). On an exceptional block
+use \(I(W_j:Z\mid W_{<j})\ge0\) and \(H(W_j\mid W_{<j})\le mL\). The chain rule over the blocks
+and the average over masks now give
+\begin{equation}\label{eq:record-lower}
+ \frac{\mathbb E I(W:Z)}{N}\ge
+ \frac{\mathbb E H(W)}{3N}-o_p(1)-2t(\ln2+\omega)
+ -\frac{80tL}{N}\,\mathbb E\sum_{i\in\mathcal I}\sum_w\mu(w)e_i(w).
+\end{equation}
+Here \(e_i(w)\) is the rejection probability on the normalized coefficient vector for \(w\), and
+\(\mu\) is the word law for the given masks. The vanishing term includes the atom-question
+allowance \((\ln2)/(3ma_p)\) and the cost of exceptional blocks. Both estimates are independent
+of \(n\).
+
+\section{Proof of the separation}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume there is a sequence of admissible forms of increasing even dimension \(m\) and individual
+first-channel signals that approach the upper bound \(U(\lambda)\) per coordinate.
+Equations~\eqref{eq:memory} and~\eqref{eq:record-upper} give
+\[
+ \limsup_{m\to\infty}\frac{\mathbb E I(W:Z)}{N}\le 1.
+\]
+The entropy gain in \eqref{eq:gain} and the Fourier word bound \eqref{eq:word-entropy} give, for the same ensemble,
+\[
+ \liminf_{m\to\infty}\frac{\mathbb E H(W)}{N}
+ \ge t(1-\lambda)\ln(p/h)\ge (100/L)(0.49)(L/2)=24.5.
+\]
+By \eqref{eq:rejection}, the normalized mean rejection rate has limit superior at most
+\(1-e^{-26t}\le26t\). Substituting in \eqref{eq:record-lower}, using \(tL=100\) and
+\(t\le10^{-6}\), yields
+\[
+ \liminf_{m\to\infty}\frac{\mathbb E I(W:Z)}{N}
+ \ge \frac{24.5}{3}-2t\ln2-80\cdot100\cdot26t>7.
+\]
+The two information bounds are incompatible.
+
+For each even \(m\), let \(c_m\) be the supremum of \(C_{\rm e}(\mathcal P)/m\) over the
+admissible forms of that size, which exist for all sufficiently large \(m\). The first-channel
+upper bound in Section~\ref{sec:contact} gives \(\limsup_m c_m\le U(\lambda)\). Equality would
+give a sequence of such forms approaching \(U(\lambda)\). By \eqref{eq:hsw} and Weyl covariance
+one could choose, on each form, a finite-length signal within \(1/m\) of its first-channel
+capacity per coordinate. This is exactly the sequence just excluded. Hence
+\(\Delta_p=\tfrac12[U(\lambda)-\limsup_m c_m]>0\).
+
+Choose a sufficiently large even \(m\) that \(c_m\le U(\lambda)-\Delta_p\) and
+\(\eta_m<\Delta_p\). The random alternating form is admissible with positive probability. For
+each such form, the second-channel bound \eqref{eq:q-upper}, the identity \eqref{eq:contact} and
+the joint rate \eqref{eq:bell} give, in bits,
+\[
+ C(\mathcal P)+C(\mathcal Q)<m\lambda\log_2(p/h)\le\chi(\mathcal P\otimes\mathcal Q).
+\]
+Both single-channel bounds apply to all tensor powers of this fixed pair. The dimension
+threshold and the size of the positive gap are existential.
+\end{proof}
+
+\section*{Use of generative AI}
+OpenAI's Codex was used to develop the channel construction and its proof, to check intermediate
+arguments, and to prepare and revise the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{beigi-tomamichel}
+S. Beigi and M. Tomamichel,
+\href{https://arxiv.org/abs/2609.11771v2}{Strong converses for quantum channel capacities from blowing-up lemmata},
+arXiv:2609.11771v2 [quant-ph] (2026).
+\bibitem{cheng-tomamichel}
+H.-C. Cheng and M. Tomamichel,
+\href{https://arxiv.org/abs/2609.08998}{No information transmission through quantum channels above capacity},
+arXiv:2609.08998 [quant-ph] (2026).
+\bibitem{collins-youn}
+B. Collins and S.-G. Youn,
+\href{https://doi.org/10.4171/DM/898}{Additivity violation of the regularized minimum output entropy},
+\emph{Doc. Math.} \textbf{27}, 1299--1320 (2022).
+\bibitem{edmonds}
+J. Edmonds and D. R. Fulkerson,
+\href{https://doi.org/10.6028/jres.069B.016}{Transversals and matroid partition},
+\emph{J. Res. Nat. Bur. Standards Sect. B} \textbf{69B}, 147--153 (1965).
+\bibitem{hastings}
+M. B. Hastings,
+\href{https://doi.org/10.1038/nphys1224}{Superadditivity of communication capacity using entangled inputs},
+\emph{Nat. Phys.} \textbf{5}, 255--257 (2009).
+\bibitem{holevo}
+A. S. Holevo,
+\href{https://doi.org/10.1109/18.651037}{The capacity of the quantum channel with general signal states},
+\emph{IEEE Trans. Inf. Theory} \textbf{44}, 269--273 (1998).
+\bibitem{kalantar-shobeiri}
+M. Kalantar and H. Shobeiri,
+\href{https://doi.org/10.1090/proc/17524}{More examples of additivity violation of the regularized minimum output entropy in the commuting-operator setup},
+\emph{Proc. Amer. Math. Soc.}, published online November 23, 2026.
+\bibitem{lindblad}
+G. Lindblad,
+\href{https://doi.org/10.1007/BF01609396}{Completely positive maps and entropy inequalities},
+\emph{Commun. Math. Phys.} \textbf{40}, 147--151 (1975).
+\bibitem{lovitz-wu}
+B. Lovitz and P. Wu,
+\href{https://arxiv.org/abs/2608.25961}{Superadditivity of classical communication over quantum channels via random and deterministic permutations},
+arXiv:2608.25961 [quant-ph] (2026).
+\bibitem{hsw}
+B. Schumacher and M. D. Westmoreland,
+\href{https://doi.org/10.1103/PhysRevA.56.131}{Sending classical information via noisy quantum channels},
+\emph{Phys. Rev. A} \textbf{56}, 131--138 (1997).
+\bibitem{shor}
+P. W. Shor,
+\href{https://doi.org/10.1007/s00220-003-0981-7}{Equivalence of additivity questions in quantum information theory},
+\emph{Commun. Math. Phys.} \textbf{246}, 453--472 (2004).
+\bibitem{tang-et-al}
+Z. Tang, C. Zhu, G. Bai, and X. Wang,
+\href{https://arxiv.org/abs/2609.28592}{Classical capacity and entanglement cost of the amplitude damping channel},
+arXiv:2609.28592 [quant-ph] (2026).
+\end{thebibliography}
+\end{document}

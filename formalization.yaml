@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Nonadditivity of the unassisted classical capacity of quantum channels"
+  description: >-
+    A Lean 4 proof that a single pair of finite Kraus channels has one-use joint
+    Holevo information strictly above the sum of its individual regularized
+    Holevo capacities. The proof also establishes a strict entropy shortfall
+    uniform in blocklength for a fixed family of displacement unitaries.
+  authors:
+    - "Nonadditivity repository contributors"
+  license: "NOASSERTION"
+
+sources:
+  - title: "Nonadditivity of the unassisted classical capacity of quantum channels"
+    type: "original-proof"
+    id: "solution.tex"
+    location: "Theorem 1 and its proof"
+    relationship: "formalizes"
+    note: >-
+      The repository manuscript leaves its author field blank. The contributors
+      listed under project are credited for the formalization.
+
+related_formalizations:
+  - id: "https://github.com/JWang226/Holevo-Additivity-Gap"
+    relationship: "builds-on"
+    note: "The vendored model defines finite Kraus channels, Holevo information and its regularization."
+  - id: "https://github.com/QuAIR/Lean-QIT"
+    relationship: "builds-on"
+    note: "The proof uses the library's finite-dimensional quantum information results."
+
+classification:
+  arxiv: ["quant-ph", "cs.IT"]
+
+status:
+  scope: >-
+    Both qualitative endpoints hold for the actual finite-dimensional channels
+    and arbitrary positive tensor powers. The individual bounds cover entangled
+    inputs across channel uses. The quantitative challenge for a specified prime,
+    dimension threshold and numerical gap remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
+      file: "lean/CapacityGap/CapacitySeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.fixedMaskEntropyShortfall"
+      file: "lean/CapacityGap/FixedShortfall.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Research agents, Lean 4, Lake and leanprover/comparator."
+
+fidelity:
+  divergences: >-
+    The Lean proof chooses chart sizes m = 2g² and uses an additional-coordinate
+    retention probability of 15/ln(p). The manuscript considers even dimensions
+    and uses 100/ln(p). Both routes target a strictly positive gap for one finite
+    pair. Lean states the result in terms of regularized Holevo information.
+    Its interpretation as operational unassisted capacity uses the
+    Holevo–Schumacher–Westmoreland coding theorem outside this development.
+
+alignment:
+  - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
+    challenge: "lean/verification/MainChallenge.lean"
+    verifier_target: "main"
+  - declaration: "Nonadditivity.fixedMaskEntropyShortfall"
+    challenge: "lean/verification/StrictShortfallChallenge.lean"
+    verifier_target: "strict"
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Lean Comparator compared each endpoint with its frozen statement and
+    replayed the proof in Lean's default kernel. The receipts in
+    lean/verification/strict-receipts.json identify the accepted runs.
+    lean/verification/strict-transcripts.tar.gz contains their Comparator
+    configurations and logs.

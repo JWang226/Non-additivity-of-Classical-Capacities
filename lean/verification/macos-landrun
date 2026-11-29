@@ -1,0 +1,46 @@
+#!/bin/bash
+# Adapter for the arguments passed by Comparator v4.30.0 on macOS.
+# For trusted local builds and caches. The Apple profile permits filesystem
+# reads and subprocesses, denies network access, and limits filesystem writes
+# to /dev/null and the current project's real .lake directory when requested.
+# Use the upstream Linux sandbox for checks against adversarial inputs.
+set -eo pipefail
+
+if [[ ! -x /usr/bin/sandbox-exec ]]; then
+  printf '%s\n' 'This adapter requires macOS sandbox-exec.' >&2
+  exit 2
+fi
+project=$(pwd -P)
+profile='(version 1) (allow default) (deny network*) (deny file-write*) (allow file-write* (literal "/dev/null"))'
+params=()
+forward=()
+while (($#)); do
+  case "$1" in
+    --best-effort|-ldd|-add-exec) shift ;;
+    --ro|--rox) test "$#" -ge 2; shift 2 ;;
+    --rw) test "$#" -ge 2; test "$2" = /dev; shift 2 ;;
+    --rwx)
+      test "$#" -ge 2
+      path=$(cd "$2" && pwd -P)
+      if [[ "$path" != "$project/.lake" || ${#params[@]} != 0 ]]; then
+        printf 'Expected exactly one writable directory at %s/.lake\n' "$project" >&2
+        exit 2
+      fi
+      params=(-D "COMPARATOR_WRITABLE=$path")
+      profile+=' (allow file-write* (subpath (param "COMPARATOR_WRITABLE")))'
+      shift 2
+      ;;
+    --env)
+      test "$#" -ge 2
+      key=$2
+      case "$key" in PATH|HOME|LEAN_PATH|LEAN_ABORT_ON_PANIC) ;; *) exit 2 ;; esac
+      forward+=("$key=${!key}")
+      shift 2
+      ;;
+    --) shift; break ;;
+    -*) printf 'Unsupported sandbox option %s\n' "$1" >&2; exit 2 ;;
+    *) break ;;
+  esac
+done
+test "$#" -gt 0
+exec /usr/bin/env -i "${forward[@]}" /usr/bin/sandbox-exec "${params[@]}" -p "$profile" "$@"

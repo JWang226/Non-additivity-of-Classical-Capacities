@@ -1,0 +1,437 @@
+{
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "lean4export_revision": "a3e35a584f59b390667db7269cd37fca8575e4bf",
+  "kernel": "Lean default kernel",
+  "host": "macOS arm64, local sandbox-exec adapter",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "released_input_manifests": {
+    "frozen.sha256": "c13f47172ec019f069d2c0939e5eb285ab50ebe5dc26674e144c54ed9997fd07",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "package-pins.json": "705f6efaa559277bd4ef40ea152f7901e88276ab709a5e284e879c193190ee59"
+  },
+  "released_project_sources": {
+    "CapacityGap/Bell.lean": "89fe137bc0be5d8d324aa1dfd191bb81faf70a74c8618973852562d887db04e2",
+    "CapacityGap/BellReadout.lean": "bce892ce2d257c9ee2577d9f9dd1935c42901bc2ff75ece029aa4e021c9b7131",
+    "CapacityGap/Budget.lean": "cdeeb993adf374e5fbaa12f8150154cfc254cdb8d2535524b6356f14e7e4208a",
+    "CapacityGap/Contact.lean": "30c3b457d2b9264420c77b329a072f121e4b12ff443f6e849b0eb78db08c8853",
+    "CapacityGap/Enumerator.lean": "2b1c43c3702f992608f8a892cc6b02103ff1eccde9bfd76085c3d93ce4e8b890",
+    "CapacityGap/FiniteError.lean": "620ae5ad3d99b55c092f80e2369aa41e940bceb29c5e388524b707bac1559ae5",
+    "CapacityGap/FiniteGap.lean": "87d47c3234e41f2db15d6cf7469125be1a827a86f3819dbec46e9b6367a3b891",
+    "CapacityGap/Flagged.lean": "28f29135275a54e4f9b6f433ff63803f3e3f8b99ab84ac9b8a4662c7befd0f4b",
+    "CapacityGap/ListMoment.lean": "b4a09f59c7df2b827efc2a90e11f186ce72774292d74b44a94ea30afb810cd88",
+    "CapacityGap/MaskAction.lean": "1f3f2898bbd11ff27e9d3d312bf882379975bcfb86a4e7175b7e58bbf29c2282",
+    "CapacityGap/MaskedPurity.lean": "3edfc2805b9359f53f5e34197774dbbe31a9967f0605624318dba2bd31a7c168",
+    "CapacityGap/Moment.lean": "8d193ba92cecf6ccc1384fae0c2fc30fb04b567b27b5cef1550329753772c615",
+    "CapacityGap/Operational.lean": "43089de17289760e06cfab830261db6d7719c07b35db223221c8836c79ddf214",
+    "CapacityGap/Prime.lean": "8a7bf137ad9c7a5bed5de5e7be0022c2af9b289acd3aeb640f27b71b5db7d80b",
+    "CapacityGap/RandomForm.lean": "efd5d651719e22350e938cdc96ac862f755c58639fcd1adab632c629a9e1c1cb",
+    "CapacityGap/RandomMoment.lean": "dc8342fb56c02bbc35c56cef78343f3214cfc5044177fb82f70c06ec7213721e",
+    "CapacityGap/Selection.lean": "dc712b675e0a5016904b82a30f576f53e9f639262764212aa91f86ea7e2d8b25",
+    "CapacityGap/Tilt.lean": "1b52c17c4d57713b4c3eb1356cd809a9ef6e407320f416698863bcbb5dbe8f88",
+    "CapacityGap/UniformRadial.lean": "0699b6363234efb923c988248455db97e83e6469e291cb59a80dde7b9bd97826",
+    "CapacityGap.lean": "9d9e4ef436eca78f58e207eda065cd100b6830b15715cf074a083c10eb72af0e",
+    "lake-manifest.json": "5d0b1577a2548dc24aafda5e31450eec342743ade4172cba7e6aa519cb854228",
+    "lakefile.toml": "9e17fd3c72e326e6aab9adbe94e203b1a8bdc57dff2ec440203671efcb3ac349",
+    "lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+  },
+  "runs": [
+    {
+      "check": "prime",
+      "run": "prime-kmy3cgf7",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.examplePrime_prime"
+      ],
+      "comparison_files_sha256": "040d6c1d089b38e4e7d735ff43c7a9710dbd5f812c8f9fb5f6aae5cab7713c3d",
+      "log_sha256": "48bcf1aaf8c0bf1a395ab5d17cbc603c0c4bde9a4d324d319612140da0689244",
+      "submitted_declarations": [
+        "Nonadditivity.examplePrime_prime"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Prime": "8a7bf137ad9c7a5bed5de5e7be0022c2af9b289acd3aeb640f27b71b5db7d80b"
+      }
+    },
+    {
+      "check": "budget",
+      "run": "budget-lglsnc1k",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.informationBudgetContradiction"
+      ],
+      "comparison_files_sha256": "28cca83d24efdb536a993105df0519335ef252bdb346fc9c48b330851c5c27e8",
+      "log_sha256": "3c444131af9c868ab02603ff051a56c04ec6f9f05aa5f98364db56c8c47d0e39",
+      "submitted_declarations": [
+        "Nonadditivity.informationBudgetContradiction"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Budget": "cdeeb993adf374e5fbaa12f8150154cfc254cdb8d2535524b6356f14e7e4208a"
+      }
+    },
+    {
+      "check": "coefficient",
+      "run": "coefficient-3fo0vjsa",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.exampleGapCoefficient"
+      ],
+      "comparison_files_sha256": "5cac781bbfd734cd174a0bc7c7aabd306e5b6ba81bcdbd2e740f5675a67b9730",
+      "log_sha256": "de319ebc54735cb4921add9d5c9e9990be2e55688366edfff88f6b07df5a73eb",
+      "submitted_declarations": [
+        "Nonadditivity.exampleGapCoefficient"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Budget": "cdeeb993adf374e5fbaa12f8150154cfc254cdb8d2535524b6356f14e7e4208a"
+      }
+    },
+    {
+      "check": "operational",
+      "run": "operational-mq1cgb7z",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.oneUseImpliesCapacity",
+        "Nonadditivity.Verification.strictThreshold",
+        "Nonadditivity.Verification.finiteJointBlock"
+      ],
+      "comparison_files_sha256": "a27690df698bd0e691bb529b35ba133eef5ad53570006820e336580619093671",
+      "log_sha256": "e9fc61f6a5591888848abb685a54eb6cfc3ee3cd620087beb26f09c90ab32e61",
+      "submitted_declarations": [
+        "Nonadditivity.Operational.capacityNonadditivity_of_oneUseWitness",
+        "Nonadditivity.Operational.capacity_gap_iff_finite_block_margin",
+        "Nonadditivity.Operational.strict_sum_iff_uniform_block_margin"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Operational": "43089de17289760e06cfab830261db6d7719c07b35db223221c8836c79ddf214"
+      }
+    },
+    {
+      "check": "enumerators",
+      "run": "enumerators-soxs5k3y",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.hammingWeight",
+        "Nonadditivity.Verification.isotropicWords"
+      ],
+      "comparison_files_sha256": "f45dca1fc7c39eb46d88b9cb6e8da1664337cf47e3b0f80cb1eedb7f0c2b5b86",
+      "log_sha256": "7e8bdb6ee52775d0881122b8d198cce6fe0707c98630d378c6a310ebb284951a",
+      "submitted_declarations": [
+        "Nonadditivity.Enumerator.hamming_weight_enumerator",
+        "Nonadditivity.Enumerator.isotropic_word_enumerator"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Enumerator": "2b1c43c3702f992608f8a892cc6b02103ff1eccde9bfd76085c3d93ce4e8b890"
+      }
+    },
+    {
+      "check": "moments",
+      "run": "moments-c56o6pwd",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.twoCopy",
+        "Nonadditivity.Verification.productMoment",
+        "Nonadditivity.Verification.productMomentBound"
+      ],
+      "comparison_files_sha256": "901c79d2d08f025f88af0759083544aeae052ae3fb4fdc85f54e03c4ac0a4d96",
+      "log_sha256": "1dc1bde81d8edbac666b74368b729eb625f37d865b2edf66be77421cea07ff5f",
+      "submitted_declarations": [
+        "Nonadditivity.Moment.product_moment",
+        "Nonadditivity.Moment.product_moment_le",
+        "Nonadditivity.Moment.twoCopy_identity"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "Nonadditivity.Moment": "5f0256d2682395cf7ddccafdddde2291abb726829a56b407a49bcaff674a6500"
+      }
+    },
+    {
+      "check": "channels",
+      "run": "channels-c6som5f5",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.bellDisplacement",
+        "Nonadditivity.Verification.flaggedChannel",
+        "Nonadditivity.Bell.flaggedRate"
+      ],
+      "comparison_files_sha256": "2e92b7df0ae67fd1319238cc59df91a6eb56c972360e4e4e7b88b86cf98f167a",
+      "log_sha256": "eb0a94c8eb3ed0a1bc09cace58a1d7ec774114771e14abc13bd78ec58686cb1d",
+      "submitted_declarations": [
+        "Nonadditivity.Bell.flaggedRate",
+        "Nonadditivity.Flagged.exists_channel",
+        "Nonadditivity.Flagged.weyl_bell_displacement"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "CapacityGap.Flagged": "28f29135275a54e4f9b6f433ff63803f3e3f8b99ab84ac9b8a4662c7befd0f4b",
+        "CapacityGap.Bell": "89fe137bc0be5d8d324aa1dfd191bb81faf70a74c8618973852562d887db04e2"
+      }
+    },
+    {
+      "check": "tilting",
+      "run": "tilting-kocdhqn4",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.changeOfMeasure",
+        "Nonadditivity.Verification.maskDeficit"
+      ],
+      "comparison_files_sha256": "6e98eab4fded8e3f213987768dd04c91524a2ca4e54f97c4cc0e76b901a9bb76",
+      "log_sha256": "e739555080951589c2cc8597d3303e884bacc80e395d84d05cbb77aeb9699983",
+      "submitted_declarations": [
+        "Nonadditivity.Tilt.changeOfMeasure",
+        "Nonadditivity.Tilt.entropyDeficitFromMoment"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "CapacityGap.Tilt": "1b52c17c4d57713b4c3eb1356cd809a9ef6e407320f416698863bcbb5dbe8f88"
+      }
+    },
+    {
+      "check": "capacity",
+      "run": "capacity-c4cjdav2",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.blocking",
+        "Nonadditivity.Verification.productLowerBound",
+        "Nonadditivity.Verification.oneUseIffRegularized",
+        "Nonadditivity.Verification.uniformBoundsImplyGap"
+      ],
+      "comparison_files_sha256": "0f869cd77265dcea92e7f56e268054dcd470297a80e1af384d67f14df4fe6f3a",
+      "log_sha256": "66c43b26097541d54e32d26ea5b7a805c4d1296643718d8d83175b9a2f18d70b",
+      "submitted_declarations": [
+        "Nonadditivity.FiniteGap.fromUniformBounds",
+        "Nonadditivity.Operational.oneUseWitness_iff_capacityNonadditivity",
+        "Nonadditivity.Operational.regularizedHolevo_blockChannel",
+        "Nonadditivity.Operational.regularizedHolevo_tensor_superadditive"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "946b725727636f39a8b36e8f8b857c8487a4b77c2cefd3e5727d540e477eb6f1"
+    },
+    {
+      "check": "random",
+      "run": "random-j2ynnu1l",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.averagedPhase",
+        "Nonadditivity.Verification.survivingArrays"
+      ],
+      "comparison_files_sha256": "e3ba527663ac2d583666edb58f1b6e31cd3cc18aefd0f6bf3e5fc9920e5da250",
+      "log_sha256": "1e671234947bbf8bc19ce598b2b88ead82ba16bc6aba618d8a7c261c883235f4",
+      "submitted_declarations": [
+        "Nonadditivity.RandomForm.average_alternating_word_phase",
+        "Nonadditivity.RandomForm.surviving_array_weight"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "946b725727636f39a8b36e8f8b857c8487a4b77c2cefd3e5727d540e477eb6f1"
+    },
+    {
+      "check": "readout",
+      "run": "readout-s0ldox1t",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.flaggedReadout"
+      ],
+      "comparison_files_sha256": "fa6ded4b9b675f535a96ed95ca88fa8303c4bfefc0458aea9e41ff52071831d5",
+      "log_sha256": "69042357add1c91d538680fb3fc9db8afd906670da5f3d12e9c6cce7b819a3a5",
+      "submitted_declarations": [
+        "Nonadditivity.BellReadout.holevo_ge_flagged_additive"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "21b71bb1f00c0387fc14d3866e5ea1a6ff1496c21f16ddb996d2a74f4fabb851"
+    },
+    {
+      "check": "spectral",
+      "run": "spectral-h956pp5s",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.doubledNorm",
+        "Nonadditivity.Verification.meanRegularTrace"
+      ],
+      "comparison_files_sha256": "94e7e88504b8bba0671e9d7fa9101dde2de48000f615c407f7e7c2c226656c6a",
+      "log_sha256": "5c4d3ab6e0ae15fac5cf048f3e06288281051264306cd095315e3701eb5591db",
+      "submitted_declarations": [
+        "Nonadditivity.RandomMoment.doubled_norm_eq_regular",
+        "Nonadditivity.RandomMoment.mean_regular_trace_bound"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "0d1c4d78c4b4d1f202769b5689e1f5f00886aa0c9b8b98123b0d6315faeb0aab"
+    },
+    {
+      "check": "mask-entropy",
+      "run": "mask-entropy-nqjkts6v",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.allBlockMaskEntropy"
+      ],
+      "comparison_files_sha256": "770510e310e79e547671c944f82c3c2f79ac49941dce2ea30eb4773dddd9d528",
+      "log_sha256": "7d2a62418d638d0130d460da4af01ad7cd821ae1d5aab3c3450873f065a8498d",
+      "submitted_declarations": [
+        "Nonadditivity.MaskedPurity.entropyAllBlocks"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "41943edcb8e11b8dafc20c4111471ae576e581763be937aa9ca6d8fff6afbfbe"
+    },
+    {
+      "check": "selection",
+      "run": "selection-podc80dm",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.finiteWitnessFromNoApproach"
+      ],
+      "comparison_files_sha256": "c2968e71077cdfad5c255dcdf2720a2c10b4b4e5978a16c52f337c09f252274f",
+      "log_sha256": "e0960c8823c963cf332c28231f824d27426c783910bc30f49d4ff050aac20b69",
+      "submitted_declarations": [
+        "Nonadditivity.Selection.separation_of_noApproach"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "CapacityGap.Selection": "dc712b675e0a5016904b82a30f576f53e9f639262764212aa91f86ea7e2d8b25"
+      }
+    },
+    {
+      "check": "list",
+      "run": "list-fus3pqdw",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.listFourierCoefficient"
+      ],
+      "comparison_files_sha256": "3a86d63e03beec35d7e6c34c0c418dcde10b66e11c9337fe0023f936f2ab6616",
+      "log_sha256": "e61b11f3967677bafcd49d6d4334cec242324ad427dfec7aabdd8ca2d4bd71bd",
+      "submitted_declarations": [
+        "Nonadditivity.ListMoment.subset_fourier_attenuation"
+      ],
+      "compiled_submission": false,
+      "staged_proof_modules": {
+        "CapacityGap.ListMoment": "e23bebc2a631f311d7ff947429ae682aba37167b279a692ffd8f42f6871c1331"
+      }
+    },
+    {
+      "check": "uniform",
+      "run": "uniform-eam6h9yp",
+      "result": "accepted",
+      "comparator_exit": 0,
+      "diagnostic": "Lean default kernel accepts the solution",
+      "theorems": [
+        "Nonadditivity.Verification.simultaneousRadialEvent"
+      ],
+      "comparison_files_sha256": "117c7f4ca2c460129fe2c06fbfba8f41653f622f66cac4bba9b8de205181c748",
+      "log_sha256": "8342deb52199927632c6bf9a49f0f541c684456a1f52c3a94ba5b48fb98b9ad8",
+      "submitted_declarations": [
+        "Nonadditivity.UniformRadial.simultaneous_radial_event"
+      ],
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "7324657647302af846f63488dbe3baf295ee5552279ed6d96f66d3f8bd6a58b1"
+    },
+    {
+      "check": "main",
+      "run": "main-glsu2stc",
+      "result": "rejected",
+      "comparator_exit": 1,
+      "diagnostic": "PANIC at dumpConstant Export:235:6: Constant Nonadditivity.unassistedClassicalCapacitySeparation not found in environment.",
+      "theorems": [
+        "Nonadditivity.unassistedClassicalCapacitySeparation"
+      ],
+      "comparison_files_sha256": "eb7d1672461eae62a01d7433e5982fb0a4524f01c0b415a87df8c77e7047b1c3",
+      "log_sha256": "0640a93b60982e03f1e420faf2ab88f1d441092435650f95473e21e45c1235ee",
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "1d4888c38ffba8b0db32711fc0544245eff446c325f4ff73c5ada274b30a0093",
+      "staged_proof_modules": {
+        "CapacityGap": "prebuilt public library"
+      }
+    },
+    {
+      "check": "quantitative",
+      "run": "quantitative-hy8zgkix",
+      "result": "rejected",
+      "comparator_exit": 1,
+      "diagnostic": "PANIC at dumpConstant Export:235:6: Constant Nonadditivity.quantitativeCapacitySeparation not found in environment.",
+      "theorems": [
+        "Nonadditivity.quantitativeCapacitySeparation"
+      ],
+      "comparison_files_sha256": "09730fef1723cf138906d42010cf4d8a4cb4e4f78189e1a00784f1d307622056",
+      "log_sha256": "786f716a5571092a279e636be3ee71c93ce1707d11f18fbada53a32456fa95c3",
+      "compiled_submission": true,
+      "compiled_proof_library_sha256": "1d4888c38ffba8b0db32711fc0544245eff446c325f4ff73c5ada274b30a0093",
+      "staged_proof_modules": {
+        "CapacityGap": "prebuilt public library"
+      }
+    },
+    {
+      "check": "weak-control",
+      "run": "prime-v1079ait",
+      "result": "rejected",
+      "comparator_exit": 1,
+      "diagnostic": "uncaught exception: Challenge and solution theorem statement do not match: 'Nonadditivity.examplePrime_prime'",
+      "theorems": [
+        "Nonadditivity.examplePrime_prime"
+      ],
+      "comparison_files_sha256": "4ace5f85708bdc71053748e1cf4113d18b7ed4ed7dfd80421891509860b4110a",
+      "log_sha256": "35222581bdf63db14c3328a66288c6edc9c53a2fcab9ba68f9f2ba386e93e1f7",
+      "compiled_submission": false
+    },
+    {
+      "check": "sorry-control",
+      "run": "prime-dr8k3cz6",
+      "result": "rejected",
+      "comparator_exit": 1,
+      "diagnostic": "uncaught exception: Illegal axiom detected: 'sorryAx'",
+      "theorems": [
+        "Nonadditivity.examplePrime_prime"
+      ],
+      "comparison_files_sha256": "21198ba44434eaac7d1b1821f02e33fdddec0460520e4fc40e7f513ab630ffdf",
+      "log_sha256": "1755ac530855dd4d125c02d5e69500f7ce15e1bd9419ef0be98c14e50e5275d0",
+      "compiled_submission": false
+    },
+    {
+      "check": "reference-control",
+      "run": "tilt-eox13uw8",
+      "result": "rejected",
+      "comparator_exit": 1,
+      "diagnostic": "uncaught exception: Illegal axiom detected: 'sorryAx'",
+      "theorems": [
+        "Nonadditivity.Verification.changeOfMeasure"
+      ],
+      "comparison_files_sha256": "e897ebd96b7437a92d3a7613361c0251288512ffc0607875505a47e0951f56da",
+      "log_sha256": "2212facb5a2367a14cab4dbc284163bee841bcc7c88e7096d56c879b0d45616b",
+      "compiled_submission": false
+    }
+  ],
+  "transcripts_archive_sha256": "cc99cbd6035f4965eb7e763e8ca7ecc438dbd45f10527f97a345b12044dcce25"
+}

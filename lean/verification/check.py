@@ -310,6 +310,10 @@ def check(args):
     for executable in (comparator, exporter, landrun):
         if not os.access(executable, os.X_OK):
             raise ValueError(f"Missing executable: {executable}")
+    if args.nanoda:
+        nanoda = shutil.which(os.environ.get("COMPARATOR_NANODA", "nanoda_bin"))
+        if not nanoda:
+            raise ValueError("Install nanoda_bin or set COMPARATOR_NANODA to its executable path.")
     run_root = WORK / "runs"
     run_root.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix=args.suite + "-", dir=run_root))
@@ -341,10 +345,12 @@ def check(args):
     (run / "Solution.lean").write_text(solution)
     config = {"challenge_module": "Challenge", "solution_module": "Solution",
               "theorem_names": names, "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-              "enable_nanoda": False}
+              "enable_nanoda": args.nanoda}
     (run / "comparator.json").write_text(json.dumps(config, indent=2) + "\n")
     env = dict(os.environ, COMPARATOR_LANDRUN=str(landrun), COMPARATOR_LEAN4EXPORT=str(exporter),
                LEAN_ABORT_ON_PANIC="1")
+    if args.nanoda:
+        env["COMPARATOR_NANODA"] = str(Path(nanoda).resolve())
     for variable in ("LEAN_PATH", "LEAN_SRC_PATH"):
         env.pop(variable, None)
     if not shutil.which("lake", path=env["PATH"]):
@@ -362,6 +368,8 @@ def check(args):
     summary = {"suite": args.suite, "control": args.control, "compiled_submission": args.compiled,
                "comparator_revision": TOOL_REVISIONS["."], "compared_names": names,
                "comparator_exit": status, "log_sha256": hashlib.sha256(output.encode()).hexdigest()}
+    if args.nanoda:
+        summary["nanoda_accepted"] = "Nanoda kernel accepts the solution" in output.splitlines()
     (run / "result.json").write_text(json.dumps(summary, indent=2) + "\n")
     if args.control:
         if status and expected in output:
@@ -369,7 +377,10 @@ def check(args):
             return 0
         print(f"Negative control did not produce the expected rejection: {expected}", file=sys.stderr)
         return 1
-    if status == 0 and {"Lean default kernel accepts the solution", "Your solution is okay!"} <= set(output.splitlines()):
+    verdicts = {"Lean default kernel accepts the solution", "Your solution is okay!"}
+    if args.nanoda:
+        verdicts.add("Nanoda kernel accepts the solution")
+    if status == 0 and verdicts <= set(output.splitlines()):
         return 0
     return status or 1
 
@@ -380,6 +391,7 @@ if __name__ == "__main__":
     parser.add_argument("--tools", type=Path, default=os.environ.get("COMPARATOR_DIR", WORK / "tools/comparator"),
                         help="Pinned Comparator checkout with built comparator and lean4export binaries")
     parser.add_argument("--compiled", action="store_true", help="Use the previously built local production submission as input to Comparator")
+    parser.add_argument("--nanoda", action="store_true", help="Also require kernel replay by nanoda_bin")
     test = parser.add_mutually_exclusive_group()
     test.add_argument("--candidate", type=Path, help="Lean module exporting the named target")
     test.add_argument("--control", choices=["weak", "sorry", "reference"], help="Require Comparator to reject this invalid submission")

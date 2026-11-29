@@ -12,14 +12,14 @@ $$
 
 Here $\chi$ is the one-use Holevo information in bits. Lean defines $C$ as the supremum of the normalized Holevo information over all positive tensor powers. The Holevo–Schumacher–Westmoreland coding theorem gives its operational interpretation. The critical quantifier occurs in the entropy proof, which chooses one finite displacement family and one positive margin **before** quantifying over all positive blocklengths and all input states. [Main statement](lean/verification/MainChallenge.lean) · [Uniform entropy statement](lean/verification/StrictShortfallChallenge.lean)
 
-| Result | Lean declaration | Proof |
+| Result | Lean declaration and proof | Comparator and nanoda |
 | --- | --- | --- |
-| Strict entropy shortfall at every blocklength | `Nonadditivity.fixedMaskEntropyShortfall` | [FixedShortfall.lean](lean/CapacityGap/FixedShortfall.lean) |
-| Theorem 1, both capacity inequalities for the same pair | `Nonadditivity.unassistedClassicalCapacitySeparation` | [CapacitySeparation.lean](lean/CapacityGap/CapacitySeparation.lean) |
+| Strict entropy shortfall at every blocklength | [Nonadditivity.fixedMaskEntropyShortfall](lean/CapacityGap/FixedShortfall.lean) | [Accepted · transcript](lean/verification/nanoda/strict.log) |
+| Theorem 1, both capacity inequalities for the same pair | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Accepted · transcript](lean/verification/nanoda/main.log) |
 
 ## Verification
 
-Both declarations passed the pinned Lean Comparator against separate frozen statements. Comparator checked the allowed axioms and replayed the exported proofs in Lean’s default kernel. The dedicated axiom check requires exactly `propext`, `Classical.choice`, and `Quot.sound` for each result. The receipts include source hashes and the digests of the checked libraries and logs. [Axiom check](lean/FinalCheck.lean) · [Comparator receipts](lean/verification/strict-receipts.json) · [Verification instructions](lean/verification/README.md)
+Comparator matched each theorem to its frozen statement. **Lean 4.30.0 and nanoda 0.4.32 independently accepted both exported proofs.** Each proof uses exactly `propext`, `Classical.choice`, and `Quot.sound`. The receipts identify the tool revisions and the SHA-256 hashes of the frozen statements, compiled proof library, and logs. [Axiom check](lean/FinalCheck.lean) · [Comparator receipts](lean/verification/strict-receipts.json) · [Two-kernel receipts](lean/verification/nanoda/receipts.json)
 
 ## Reproduce the checks
 
@@ -33,13 +33,30 @@ lake build +CapacityGap
 lake env lean FinalCheck.lean
 ```
 
-To replay both frozen theorems from the library you just built, run these commands in the same directory. On macOS the checker uses the included sandbox adapter. On Linux it requires the upstream Landrun executable on your path. [Linux setup and sandbox instructions](lean/verification/README.md#trusted-inputs-and-sandbox)
+### Comparator
+
+To compare both frozen statements and replay their proofs with Lean's kernel, run these commands in the same directory. On macOS the checker uses the included sandbox adapter. On Linux it requires the upstream Landrun executable on your path. [Linux setup and sandbox instructions](lean/verification/README.md#trusted-inputs-and-sandbox)
 
 ```sh
 verification/setup-tools.sh
 python3 verification/check.py strict --compiled
 python3 verification/check.py main --compiled
 ```
+
+### Comparator with nanoda
+
+To run Comparator with both kernels, build the pinned version of nanoda with Rust and Cargo. Run these commands from `lean/` after building the project and running `verification/setup-tools.sh`. [Pinned nanoda source](https://github.com/ammkrn/nanoda_lib/tree/0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929)
+
+```sh
+git clone https://github.com/ammkrn/nanoda_lib.git .lake/verification/tools/nanoda
+git -C .lake/verification/tools/nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+cargo build --release --locked --manifest-path .lake/verification/tools/nanoda/Cargo.toml
+export PATH="$PWD/.lake/verification/tools/nanoda/target/release:$PATH"
+python3 verification/check.py strict --compiled --nanoda
+python3 verification/check.py main --compiled --nanoda
+```
+
+With `--nanoda`, Comparator sends the exported proof and its dependencies to nanoda and replays them in Lean. A successful run prints both `Nanoda kernel accepts the solution` and `Lean default kernel accepts the solution`.
 
 ## Errata and deviations
 

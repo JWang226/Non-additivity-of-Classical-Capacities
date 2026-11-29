@@ -1,4 +1,4 @@
-# Verification with Lean Comparator
+# Verification with Comparator and nanoda
 
 Comparator accepted both frozen end-to-end theorems. The strict entropy target places a single positive margin before all tensor powers and inputs. The main target requires the same two finite channels in the one-use joint lower bound and the strict comparison of regularized capacities. A control submission with the same statement and a `sorry` proof failed the axiom check. The receipts record each run, the compared declarations, the exit status and log digest. Each compiled-submission receipt also identifies the exact staged library by digest. [Original receipts](receipts.json) · [Original transcripts](transcripts.tar.gz) · [End-to-end receipts](strict-receipts.json) · [End-to-end transcripts](strict-transcripts.tar.gz)
 
@@ -18,6 +18,12 @@ python3 verification/check.py tilt --control reference
 Each run creates a fresh Lake project under `.lake/verification/runs`, normally copies the proof sources into it, builds and exports the challenge first, and invokes the upstream comparator with an explicit list of theorem names. The success condition includes statement comparison, a transitive axiom check, and replay in Lean’s kernel. The optional `--compiled` mode submits a snapshot of the production library produced by `lake build`. The comparison, axiom checks and kernel replay are identical in both modes. Source mode elaborates the submitted Lean sources in the sandbox. Compiled mode checks the exported proof closure from the supplied project oleans. Correspondence of that binary submission to a particular source revision depends on its preceding Lake build. Each receipt identifies the mode. For compiled snapshots the library digest combines the names and SHA-256 hashes of the staged project oleans, in sorted order. The only allowed axioms are `propext`, `Quot.sound`, and `Classical.choice`. Each run retains its config, submitted solution, challenge, and full `comparator.log` in the printed directory.
 
 The standalone comparator is pinned to commit `1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6` for Lean 4.30. Its upstream lockfile pins lean4export and Lean4Checker. Set `COMPARATOR_DIR` to reuse a matching built checkout. [Pinned Comparator source and documentation](https://github.com/leanprover/comparator/tree/1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6)
+
+## Independent kernel replay with nanoda
+
+Both `strict` and `main` passed on macOS arm64 with Lean 4.30.0 and nanoda 0.4.32. Their staged proof libraries have the same SHA-256 digest as the accepted warning-cleanup builds. [Receipts](nanoda/receipts.json) · [Strict entropy transcript](nanoda/strict.log) · [Capacity transcript](nanoda/main.log)
+
+The `--nanoda` flag enables Comparator's upstream nanoda integration for the selected target. After comparing the frozen statement and checking the axiom dependencies, Comparator sends the solution export to nanoda with the same three permitted axioms. It then replays the solution in Lean's default kernel. The verification command requires exit status zero and both kernel acceptance messages. Each run's `result.json` records nanoda's verdict and the SHA-256 hash of `comparator.log`. [Build and replay commands](../../README.md#comparator-with-nanoda) · [Upstream checking code](https://github.com/leanprover/comparator/blob/1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6/Main.lean#L153-L262)
 
 ## Checking an end-to-end theorem
 

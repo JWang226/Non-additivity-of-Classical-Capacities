@@ -1,4 +1,4 @@
-import CapacityGap.PRLSingleWeightTests
+import CapacityGap.NonadditiveSingleWeightTests
 import CapacityGap.TrialRecovery
 
 /-! Local effects normalized to the exact packing constant of the supplemental
@@ -16,7 +16,7 @@ theorem exact_tests (X : ℕ → Block.{u} p) (K k u l : ℝ) (δ η : ℕ → �
     (hl0 : 0 < l) (hl1 : l < 1) (hδ : Tendsto δ atTop (𝓝 0)) (hη : Tendsto η atTop (𝓝 0))
     (hm : Tendsto (fun n => ((X n).m:ℝ)⁻¹) atTop (𝓝 0))
     (hc : Tendsto (fun n => (X n).completionRate l) atTop (𝓝 0))
-    (hrad : ∀ n, PRLSingleWeight.radialAt (X n) k u (η n))
+    (hrad : ∀ n, NonadditiveSingleWeight.radialAt (X n) k u (η n))
     (hsat : ∀ n, (X n).saturated k u l K (δ n)) :
     ∃ P : ∀ n, (X n).Query → (X n).mat,
       (∀ n a, 0 ≤ P n a ∧ P n a ≤ 1 ∧
@@ -24,7 +24,7 @@ theorem exact_tests (X : ℕ → Block.{u} p) (K k u l : ℝ) (δ η : ℕ → �
         ((X n).channel a.1).map (P n a) ≤ K⁻¹ • (1 : (X n).mat)) ∧
       Tendsto (fun n => (X n).mean l (fun a => 1-(((X n).extra a).matrix*P n a).trace.re))
         atTop (𝓝 0) := by
-  obtain ⟨ω,P,_,hw,hpos,he,hold⟩ := PRLSingleWeight.local_tests X K k u l δ η hk hu hu1
+  obtain ⟨ω,P,_,hw,hpos,he,hold⟩ := NonadditiveSingleWeight.local_tests X K k u l δ η hk hu hu1
     hK hl hl0 hl1 hδ hη hm hc hrad hsat
   let c := fun n => Real.exp (-ω n)
   have hc0 (n) : 0 ≤ c n := (Real.exp_pos _).le

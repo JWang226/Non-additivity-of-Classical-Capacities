@@ -8,41 +8,41 @@ import CapacityGap
 #guard_msgs in
 #print axioms Nonadditivity.unassistedClassicalCapacitySeparation
 
-/-- info: 'Nonadditivity.prlDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlDilationSeparation
+#print axioms Nonadditivity.nonadditiveDilationSeparation
 
-/-- info: 'Nonadditivity.prlTypicalDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveTypicalDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlTypicalDilationSeparation
+#print axioms Nonadditivity.nonadditiveTypicalDilationSeparation
 
-/-- info: 'Nonadditivity.prlExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlExtensiveGaps
+#print axioms Nonadditivity.nonadditiveExtensiveGaps
 
-/-- info: 'Nonadditivity.prlTypicalExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveTypicalExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlTypicalExtensiveGaps
+#print axioms Nonadditivity.nonadditiveTypicalExtensiveGaps
 
 /-- info: 'Nonadditivity.Dilation.representation_readout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nonadditivity.Dilation.representation_readout
 
-/-- info: 'Nonadditivity.prlMeasuredSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveMeasuredSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlMeasuredSeparation
+#print axioms Nonadditivity.nonadditiveMeasuredSeparation
 
-/-- info: 'Nonadditivity.prlAdmissibleDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveAdmissibleDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlAdmissibleDilationSeparation
+#print axioms Nonadditivity.nonadditiveAdmissibleDilationSeparation
 
-/-- info: 'Nonadditivity.prlAdmissibleExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveAdmissibleExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlAdmissibleExtensiveGaps
+#print axioms Nonadditivity.nonadditiveAdmissibleExtensiveGaps
 
-/-- info: 'Nonadditivity.prlManuscriptSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Nonadditivity.nonadditiveManuscriptSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Nonadditivity.prlManuscriptSeparation
+#print axioms Nonadditivity.nonadditiveManuscriptSeparation
 
 /-- info: 'Nonadditivity.SMRows.word_information' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

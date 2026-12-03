@@ -29,7 +29,7 @@ run_cmd do
   let root := ``Nonadditivity.smRowAdmissibleSeparation_bits
   let closure := proofDependencies (← getEnv) root
   let required := [
-    ``Nonadditivity.PRLList.mean_answer_entropy,
+    ``Nonadditivity.NonadditiveList.mean_answer_entropy,
     ``Nonadditivity.SMUniformRows.independent_rows_difference,
     ``Nonadditivity.SMUniformRows.freshRow_transcripts,
     ``Nonadditivity.SMUniformRows.transcript_entropy_lower,
@@ -60,7 +60,7 @@ run_cmd do
   for n in [`Nonadditivity.TreeRecovery.ensemble_information,
             `Nonadditivity.GlobalRecovery.joint_word,
             `Nonadditivity.MemoryBudget.impossible,
-            `Nonadditivity.PRLFrameShortfall.uniform,
-            `Nonadditivity.prlAdmissibleDilationSeparation] do
+            `Nonadditivity.NonadditiveFrameShortfall.uniform,
+            `Nonadditivity.nonadditiveAdmissibleDilationSeparation] do
     if closure.contains n then throwError "Unexpected recovery proof dependency {n}"
   logInfo m!"Checked the proof dependencies of {root}"

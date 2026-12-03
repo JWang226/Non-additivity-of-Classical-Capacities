@@ -5,7 +5,7 @@ import CapacityGap.SMPhysicalRows
 the two incompatible entropy rates in the Letter. -/
 noncomputable section
 namespace Nonadditivity
-open Filter Topology PRLAdmissibility
+open Filter Topology NonadditiveAdmissibility
 open scoped Classical
 
 /-- With the prime fixed, the same positive margin works for every admissible

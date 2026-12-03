@@ -1,5 +1,5 @@
 import CapacityGap.CapacityClaim
-import CapacityGap.PRLSeparation
+import CapacityGap.NonadditiveSeparation
 import CapacityGap.PhysicalBell
 
 /-! One finite pair witnessing both strict capacity inequalities. -/
@@ -14,7 +14,7 @@ elab "capacitySeparationStatement%" : term => do
 theorem unassistedClassicalCapacitySeparation : capacitySeparationStatement% := by
   obtain ⟨p, hp, big⟩ := QualitativeParameters.exists_prime
   letI : Fact p.Prime := ⟨hp⟩
-  obtain ⟨c, hc, g, family⟩ := prlDilationSeparation p big
+  obtain ⟨c, hc, g, family⟩ := nonadditiveDilationSeparation p big
   obtain ⟨_, _, _, _, P, Q, _, _, _, _, separate, _, bell⟩ := family g le_rfl
   let T := FiniteQuantumChannel.ofKraus P
   let S := FiniteQuantumChannel.ofKraus Q

@@ -18,7 +18,7 @@ theorem block_information {p m n B : ℕ} [Fact p.Prime] {t : ℝ}
     (E : ∀ j, Fin (q j) → ZMod p → Matrix d d ℂ)
     (h₀ : ∀ j i y,0 ≤ E j i y) (h₁ : ∀ j i y, E j i y ≤ 1)
     (pack : ∀ j ∈ reg,∀ i, ∑ y,E j i y ≤ k • (1 : Matrix d d ℂ))
-    (recover : ∀ j ∈ reg, PRLList.Recovers (g j) p B) :
+    (recover : ∀ j ∈ reg, NonadditiveList.Recovers (g j) p B) :
     0.32 * shannon w -
         ((n:ℝ)*(0.32*(Real.log (1+(m:ℝ)*Real.log p)+Real.log (B:ℝ)+Real.log p))
           + (regᶜ.card:ℝ)*(0.32*m*Real.log p)) -

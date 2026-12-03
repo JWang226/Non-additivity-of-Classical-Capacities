@@ -2,10 +2,10 @@ import CapacityGap.CapacitySeparation
 import CapacityGap.FiniteError
 import CapacityGap.PhysicalChart
 import CapacityGap.Prime
-import CapacityGap.PRLManuscript
-import CapacityGap.PRLMeasured
-import CapacityGap.PRLScaling
-import CapacityGap.PRLScalingTypical
+import CapacityGap.NonadditiveManuscript
+import CapacityGap.NonadditiveMeasured
+import CapacityGap.NonadditiveScaling
+import CapacityGap.NonadditiveScalingTypical
 import CapacityGap.Selection
 import CapacityGap.SMContactRates
 import CapacityGap.SMCoreTest

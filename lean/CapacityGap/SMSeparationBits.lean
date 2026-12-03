@@ -65,7 +65,7 @@ def Nonadditivity.Dilation.FormRatesBits (p m : ℕ) [Fact p.Prime] (δ : ℝ)
     R ≤ (P.tensor Q).holevoBits
 
 namespace Nonadditivity
-open PRLAdmissibility
+open NonadditiveAdmissibility
 open scoped Classical
 
 /-- Changing the entropy unit preserves every witness, including the tensor-power operators. -/

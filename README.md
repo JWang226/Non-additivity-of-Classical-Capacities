@@ -12,33 +12,33 @@ $$
 C(T)+C(S) \lt \chi(T\otimes S) \le C(T\otimes S).
 $$
 
-Here $\chi$ is the one-use Holevo information in bits. Lean defines $C$ as the supremum of the normalized Holevo information over all positive tensor powers. The Holevo–Schumacher–Westmoreland coding theorem gives its operational interpretation. The sender can choose the two separate blocklengths independently, and each input can be entangled across all uses of its channel. The drawn form fixes both channels before either blocklength is chosen. [Fixed-pair challenge](lean/verification/PRLDilationChallenge.lean) · [All-even probability and rate challenge](lean/verification/PRLTypicalChallenge.lean)
+Here $\chi$ is the one-use Holevo information in bits. Lean defines $C$ as the supremum of the normalized Holevo information over all positive tensor powers. The Holevo–Schumacher–Westmoreland coding theorem gives its operational interpretation. The sender can choose the two separate blocklengths independently, and each input can be entangled across all uses of its channel. The drawn form fixes both channels before either blocklength is chosen. [Fixed-pair challenge](lean/verification/NonadditiveDilationChallenge.lean) · [All-even probability and rate challenge](lean/verification/NonadditiveTypicalChallenge.lean)
 
-Fix a prime $p$ with $\ln p\ge 10^8$. At every sufficiently large even coordinate count $m$, every admissible form gives a successful pair, and a uniform alternating form is admissible with probability at least $1-p/(p^2-1)-o(1)$. The positive margin per coordinate depends only on $p$. The capacity gap and the one-use Holevo gap are each linear in the input and output qubit counts, $m\log_2 p$ and $m\log_2[2p(p-1)]$. For these same channels the Holevo gap equals the drop in minimum output entropy. The output count includes both classical records. [Rate proof](lean/CapacityGap/PRLTypical.lean) · [Gap and dimension proof](lean/CapacityGap/PRLScaling.lean)
+Fix a prime $p$ with $\ln p\ge 10^8$. At every sufficiently large even coordinate count $m$, every admissible form gives a successful pair, and a uniform alternating form is admissible with probability at least $1-p/(p^2-1)-o(1)$. The positive margin per coordinate depends only on $p$. The capacity gap and the one-use Holevo gap are each linear in the input and output qubit counts, $m\log_2 p$ and $m\log_2[2p(p-1)]$. For these same channels the Holevo gap equals the drop in minimum output entropy. The output count includes both classical records. [Rate proof](lean/CapacityGap/NonadditiveTypical.lean) · [Gap and dimension proof](lean/CapacityGap/NonadditiveScaling.lean)
 
 | Result | Lean declaration and proof | Frozen Comparator statement |
 | --- | --- | --- |
 | Strict entropy shortfall at every blocklength | [Nonadditivity.fixedMaskEntropyShortfall](lean/CapacityGap/FixedShortfall.lean) | [Strict shortfall](lean/verification/StrictShortfallChallenge.lean) |
 | Theorem 1, both inequalities for the same pair | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Main theorem](lean/verification/MainChallenge.lean) |
-| Explicit channels, Bell benchmark and independent blocklengths | [Nonadditivity.prlDilationSeparation](lean/CapacityGap/PRLSeparation.lean) | [Physical pair](lean/verification/PRLDilationChallenge.lean) |
-| A specified Bell encoding and measurement beat both separate capacities combined | [Nonadditivity.prlMeasuredSeparation](lean/CapacityGap/PRLMeasured.lean) | [Exact measured information](lean/verification/PRLMeasuredChallenge.lean) |
-| Strict margin for every admissible form and probability of that same set | [Nonadditivity.prlAdmissibleDilationSeparation](lean/CapacityGap/PRLAdmissible.lean) | [Exact admissibility and rates](lean/verification/PRLAdmissibleChallenge.lean) |
+| Explicit channels, Bell benchmark and independent blocklengths | [Nonadditivity.nonadditiveDilationSeparation](lean/CapacityGap/NonadditiveSeparation.lean) | [Physical pair](lean/verification/NonadditiveDilationChallenge.lean) |
+| A specified Bell encoding and measurement beat both separate capacities combined | [Nonadditivity.nonadditiveMeasuredSeparation](lean/CapacityGap/NonadditiveMeasured.lean) | [Exact measured information](lean/verification/NonadditiveMeasuredChallenge.lean) |
+| Strict margin for every admissible form and probability of that same set | [Nonadditivity.nonadditiveAdmissibleDilationSeparation](lean/CapacityGap/NonadditiveAdmissible.lean) | [Exact admissibility and rates](lean/verification/NonadditiveAdmissibleChallenge.lean) |
 | SM Lemma S14 and the fixed-pair separation via (9) | [Independent row queries](lean/CapacityGap/SMRowQuery.lean) · [All-blocklength theorem](lean/CapacityGap/SMRowSeparation.lean) | [Row inequality in bits](lean/verification/SMCurrentRowChallenge.lean) · [Admissible-form rates](lean/verification/SMSeparationBitsChallenge.lean) |
-| Uniform random form, every large even size and all entangled block inputs | [Nonadditivity.prlTypicalDilationSeparation](lean/CapacityGap/PRLTypical.lean) | [Probability and rates](lean/verification/PRLTypicalChallenge.lean) |
-| Extensive capacity, Holevo and entropy gaps with both records counted | [Nonadditivity.prlExtensiveGaps](lean/CapacityGap/PRLScaling.lean) | [Register sizes and gaps](lean/verification/PRLScalingChallenge.lean) |
-| All three gaps for each successful draw at every large even size | [Nonadditivity.prlTypicalExtensiveGaps](lean/CapacityGap/PRLScalingTypical.lean) | [Form-specific gaps](lean/verification/PRLFormScalingChallenge.lean) |
+| Uniform random form, every large even size and all entangled block inputs | [Nonadditivity.nonadditiveTypicalDilationSeparation](lean/CapacityGap/NonadditiveTypical.lean) | [Probability and rates](lean/verification/NonadditiveTypicalChallenge.lean) |
+| Extensive capacity, Holevo and entropy gaps with both records counted | [Nonadditivity.nonadditiveExtensiveGaps](lean/CapacityGap/NonadditiveScaling.lean) | [Register sizes and gaps](lean/verification/NonadditiveScalingChallenge.lean) |
+| All three gaps for each successful draw at every large even size | [Nonadditivity.nonadditiveTypicalExtensiveGaps](lean/CapacityGap/NonadditiveScalingTypical.lean) | [Form-specific gaps](lean/verification/NonadditiveFormScalingChallenge.lean) |
 
 ## Verification
 
-The `sm-current` suite compares nine statements, including the end-to-end theorem and the revised bounds in (9). Under the saturation hypothesis, the same register would have a limsup below 1.022 and a liminf above 1.696 bits per coordinate. A dependency check traces that contradiction and the sharpened row estimate through the proof of the fixed-pair theorem. [Verification receipt](lean/verification/prl/sm-current/receipts.json) · [Kernel transcript](lean/verification/prl/sm-current/comparator.log) · [Proof dependencies](lean/verification/prl/sm-current/proof-path.log)
+The `sm-current` suite compares nine statements, including the end-to-end theorem and the revised bounds in (9). Under the saturation hypothesis, the same register would have a limsup below 1.022 and a liminf above 1.696 bits per coordinate. A dependency check traces that contradiction and the sharpened row estimate through the proof of the fixed-pair theorem. [Verification receipt](lean/verification/nonadditive/sm-current/receipts.json) · [Kernel transcript](lean/verification/nonadditive/sm-current/comparator.log) · [Proof dependencies](lean/verification/nonadditive/sm-current/proof-path.log)
 
-The original eight-target PRL suite covers the Bell readout, the probability of admissibility and the extensive gaps. The axiom allowlist contains `propext`, `Classical.choice`, and `Quot.sound`. [Eight-target replay on the current build](lean/verification/prl/sm-current/prl-release-receipts.json) · [Original certificate](lean/verification/prl/admissible/receipts.json) · [Axiom checks](lean/FinalCheck.lean)
+The original eight-target Nonadditive suite covers the Bell readout, the probability of admissibility and the extensive gaps. The axiom allowlist contains `propext`, `Classical.choice`, and `Quot.sound`. [Eight-target replay on the current build](lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json) · [Original certificate](lean/verification/nonadditive/admissible/receipts.json) · [Axiom checks](lean/FinalCheck.lean)
 
-For the revised SM Lemma S9, Comparator, Lean and nanoda check the explicit spectral-bin width, convergence at vanishing defect, and the mean bin-match estimate for the eigenvalue pairs of the masked and restored states. [Lean proof](lean/CapacityGap/SMBinWidth.lean) · [Frozen challenge](lean/verification/SMBinWidthChallenge.lean) · [Receipt](lean/verification/prl/sm-bin-width/receipts.json)
+For the revised SM Lemma S9, Comparator, Lean and nanoda check the explicit spectral-bin width, convergence at vanishing defect, and the mean bin-match estimate for the eigenvalue pairs of the masked and restored states. [Lean proof](lean/CapacityGap/SMBinWidth.lean) · [Frozen challenge](lean/verification/SMBinWidthChallenge.lean) · [Receipt](lean/verification/nonadditive/sm-bin-width/receipts.json)
 
-The earlier seven-target `sm-bits` run checks the independent-row inequality, the numerical contradiction and the fixed-pair theorem in the units of the Letter and SM. The same pair satisfies the entropy and rate bounds at every pair of positive blocklengths. [Bit-valued theorem](lean/CapacityGap/SMSeparationBits.lean) · [Two-kernel receipt](lean/verification/prl/sm-bits/receipts.json) · [Transcript](lean/verification/prl/sm-bits/comparator.log)
+The earlier seven-target `sm-bits` run checks the independent-row inequality, the numerical contradiction and the fixed-pair theorem in the units of the Letter and SM. The same pair satisfies the entropy and rate bounds at every pair of positive blocklengths. [Bit-valued theorem](lean/CapacityGap/SMSeparationBits.lean) · [Two-kernel receipt](lean/verification/nonadditive/sm-bits/receipts.json) · [Transcript](lean/verification/nonadditive/sm-bits/comparator.log)
 
-An earlier five-target Comparator run checked the SM’s independent-row proof of the fixed-pair theorem, including Lemma S14 and the numerical contradiction in (9). The proof of the physical separation uses the row transcript and its conditional entropy. Lean and nanoda replay the exported proofs. [Row-proof receipt](lean/verification/prl/sm-rows/receipts.json) · [Kernel transcript](lean/verification/prl/sm-rows/comparator.log) · [Proof dependencies](lean/verification/prl/sm-rows/proof-path.log)
+An earlier five-target Comparator run checked the SM’s independent-row proof of the fixed-pair theorem, including Lemma S14 and the numerical contradiction in (9). The proof of the physical separation uses the row transcript and its conditional entropy. Lean and nanoda replay the exported proofs. [Row-proof receipt](lean/verification/nonadditive/sm-rows/receipts.json) · [Kernel transcript](lean/verification/nonadditive/sm-rows/comparator.log) · [Proof dependencies](lean/verification/nonadditive/sm-rows/proof-path.log)
 
 ## Reproduce the checks
 
@@ -58,7 +58,7 @@ To compare the frozen statements and replay their proofs with Lean's kernel, run
 
 ```sh
 verification/setup-tools.sh
-python3 verification/check.py prl-release --compiled
+python3 verification/check.py nonadditive-release --compiled
 ```
 
 ### Comparator with nanoda
@@ -70,7 +70,7 @@ git clone https://github.com/ammkrn/nanoda_lib.git .lake/verification/tools/nano
 git -C .lake/verification/tools/nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
 cargo build --release --locked --manifest-path .lake/verification/tools/nanoda/Cargo.toml
 export PATH="$PWD/.lake/verification/tools/nanoda/target/release:$PATH"
-python3 verification/check.py prl-release --compiled --nanoda
+python3 verification/check.py nonadditive-release --compiled --nanoda
 python3 verification/check.py sm-bits --compiled --nanoda
 python3 verification/check.py sm-bin-width --compiled --nanoda
 python3 verification/check.py sm-reported-bits --compiled --nanoda
@@ -82,6 +82,6 @@ With `--nanoda`, Comparator sends the exported proof and its dependencies to nan
 
 ## Errata and deviations
 
-The quantitative theorem applies to every admissible form. The proof uses the Weyl moment at the channel weight, the Bernoulli mean of the radical dimension, and the stated Schur-complement list bound. The same form and both Kraus maps precede the choice of input or blocklength. The earlier manuscript's explicit numerical margin is a separate open challenge. [Admissibility specification](lean/CapacityGap/PRLAdmissibleClaim.lean) · [Proof and scope](docs/ERRATA-AND-DEVIATIONS.md)
+The quantitative theorem applies to every admissible form. The proof uses the Weyl moment at the channel weight, the Bernoulli mean of the radical dimension, and the stated Schur-complement list bound. The same form and both Kraus maps precede the choice of input or blocklength. The earlier manuscript's explicit numerical margin is a separate open challenge. [Admissibility specification](lean/CapacityGap/NonadditiveAdmissibleClaim.lean) · [Proof and scope](docs/ERRATA-AND-DEVIATIONS.md)
 
 [Lean guide](lean/README.md) · [Attribution and citation](ATTRIBUTION.md)

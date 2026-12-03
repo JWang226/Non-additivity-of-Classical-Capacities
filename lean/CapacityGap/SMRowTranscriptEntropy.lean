@@ -11,7 +11,7 @@ variable {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y] {q p B : ℕ}
 /-- For a uniform word on a nonempty support, the average transcript entropy
 over the q^ℓ ordered row tuples is H(Y_R | R). -/
 theorem transcript_entropy_lower (hp : 1 < p) (hq : 0 < q) (hB : 0 < B)
-    (cardY : Fintype.card Y = p) (f : Fin q → X → Y) (recovers : PRLList.Recovers f p B)
+    (cardY : Fintype.card Y = p) (f : Fin q → X → Y) (recovers : NonadditiveList.Recovers f p B)
     (s : Finset X) (hs : s.Nonempty) (ℓ : ℕ) (depth : ∀ j<ℓ,p^j*B*p ≤ s.card) :
     (828/1000:ℝ)*(1-100/(p:ℝ))*(ℓ:ℝ)*Real.log p ≤
       (∑ r : Fin ℓ → Fin q,shannon (prob (fun _ : X => (1:ℝ)) s (answers f r))) / (q:ℝ)^ℓ := by

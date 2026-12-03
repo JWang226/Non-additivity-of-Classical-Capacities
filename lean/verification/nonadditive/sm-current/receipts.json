@@ -1,0 +1,23 @@
+{
+  "suite": "sm-current",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.SMContactRates.retention_half",
+    "Nonadditivity.SMContactRates.secant_loss",
+    "Nonadditivity.SMContactRates.enlarged_secant",
+    "Nonadditivity.SMContactRates.stationary_taylor",
+    "Nonadditivity.SMContactRates.collision_loss",
+    "Nonadditivity.Verification.completedMaskTest",
+    "Nonadditivity.Verification.smCurrentRow",
+    "Nonadditivity.SMRows.equationNine_current",
+    "Nonadditivity.Verification.smRowAdmissibleSeparationBits"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "7a4efcf899633e8ce4743225aa4cfbd0ad5776f8b5dc5093c0af8f7b4be16b53",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "84c76ed4cba9b340f9109eeb354a582f2f8a3e9c3780164adc18151a046214a1",
+  "compiled_proof_library_sha256": "7f8b31c6511481d4adec1f1a7b790ef7ef829221dbe584a1f9f91114ab939df1",
+  "nanoda_accepted": true
+}

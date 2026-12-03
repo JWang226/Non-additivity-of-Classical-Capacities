@@ -1,8 +1,8 @@
 import CapacityGap.SMRegularBlocks
 import CapacityGap.SMBlockInformation
 import CapacityGap.SMPhysicalRowsTrial
-import CapacityGap.PRLFrameShortfall
-import CapacityGap.PRLListForms
+import CapacityGap.NonadditiveFrameShortfall
+import CapacityGap.NonadditiveListForms
 
 /-! The SM's record lower bound on the actual Fourier ensemble. The same
 conditional states and the same Born errors appear on both sides of the
@@ -21,7 +21,7 @@ private def perBlock (p m B : ℕ) : ℝ :=
 
 private theorem per_mask (A : RecoveryFrame p m) (hm : 0 < m)
     (Q : QualitativeParameters.Bounds p) (big : 10^8 ≤ Q.L) (hB : 0 < B)
-    (lists : PRLList.OnForm A.J B) (R : Assignment A n) (packed : R.Packed Q.root)
+    (lists : NonadditiveList.OnForm A.J B) (R : Assignment A n) (packed : R.Packed Q.root)
     (b c : Fin (n*m) → Bool) :
     let t := 15/Real.log (p:ℝ)
     let reg := SMRows.regularBlocks t A.C b c
@@ -41,7 +41,7 @@ private theorem per_mask (A : RecoveryFrame p m) (hm : 0 < m)
   have ratio (j : Fin n) (hj : j∈reg) : (added j : ℝ) ≤ 8*t*q A b c j := by
     linarith only [(shape j hj).2, mul_le_mul_of_nonneg_left (shape j hj).1 ht.le]
   have recovers (j : Fin n) (hj : j∈reg) :
-      PRLList.Recovers (fun i x => parity A b c j i x) p B := by
+      NonadditiveList.Recovers (fun i x => parity A b c j i x) p B := by
     have cols : (added j:ℝ)*Real.log p ≤ 200*m := by
       have bd := mul_le_mul_of_nonneg_right (shape j hj).2 hL.le
       have eq : 2*t*m*Real.log p = 30*m := by dsimp [t]; field_simp; ring
@@ -63,7 +63,7 @@ logarithmic overhead, while an irregular block can additionally lose its
 entire entropy. The error coefficient is exactly 8t log p. -/
 theorem record_lower (A : RecoveryFrame p m) (hm : 0 < m) (hn : 0 < n)
     (Q : QualitativeParameters.Bounds p) (big : 10^8 ≤ Q.L) (hB : 0 < B)
-    (lists : PRLList.OnForm A.J B) (R : Assignment A n) (packed : R.Packed Q.root) :
+    (lists : NonadditiveList.OnForm A.J B) (R : Assignment A n) (packed : R.Packed Q.root) :
     let t := 15/Real.log (p:ℝ)
     let frac := joint Q.l t (fun b c : Fin (n*m) → Bool =>
       ((SMRows.regularBlocks t A.C b c)ᶜ.card : ℝ))/(n:ℝ)
@@ -130,7 +130,7 @@ theorem record_lower_cofinal {p : ℕ} [Fact p.Prime] (Q : QualitativeParameters
     (big : 10^8 ≤ Q.L) (B : ℕ) (m : ℕ → ℕ)
     (F : ∀ i, RecoveryFrame p (m i)) (n : ℕ → ℕ)
     (hn : ∀ i,0<n i) (hm : ∀ i,0<m i) (sizes : Tendsto m atTop atTop)
-    (est : ∀ i, PRLFrameShortfall.Estimates (F i) Q B) (lists : ∀ i, PRLList.OnForm (F i).J B)
+    (est : ∀ i, NonadditiveFrameShortfall.Estimates (F i) Q B) (lists : ∀ i, NonadditiveList.OnForm (F i).J B)
     (R : ∀ i, Assignment (F i) (n i)) (packed : ∀ i,(R i).Packed Q.root) :
     ∃ overhead : ℕ→ℝ, Tendsto overhead atTop (𝓝 0) ∧ ∀ᶠ i in atTop,
       0.32*(R i).wordRate Q.l (15/Q.L) - overhead i -

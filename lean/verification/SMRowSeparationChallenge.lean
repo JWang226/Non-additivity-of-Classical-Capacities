@@ -13,7 +13,7 @@ open scoped Classical Matrix
 open Nonadditivity.Channels Nonadditivity.ActualConsequences Nonadditivity.RegularizedHolevo
 open Nonadditivity.Entropy Finset
 
-namespace PRLAdmissibleReference
+namespace NonadditiveAdmissibleReference
 
 abbrev Forms (p m : ℕ) := {ij : Fin m × Fin m // ij.1 < ij.2} → ZMod p
 
@@ -136,9 +136,9 @@ def physicalRates (p m : ℕ) [Fact p.Prime] (τ : ℝ) (J : Forms p m) : Prop :
     T.regularizedHolevo + S.regularizedHolevo + (m : ℝ)*τ/(2*Real.log 2) ≤ R ∧
     R ≤ (P.tensor Q).holevoBits
 
-end PRLAdmissibleReference
+end NonadditiveAdmissibleReference
 
-open PRLAdmissibleReference
+open NonadditiveAdmissibleReference
 
 /-- One positive margin works for every admissible draw at every sufficiently
 large even size. Its population is measured against all alternating forms. -/

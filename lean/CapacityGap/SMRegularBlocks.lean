@@ -1,4 +1,4 @@
-import CapacityGap.PRLMeanCoreExceptional
+import CapacityGap.NonadditiveMeanCoreExceptional
 import CapacityGap.IntegratedRecovery
 
 /-! The regular blocks used in the SM have at least m/4 queries and at most
@@ -21,7 +21,7 @@ def regularBlocks {m n : ℕ} (t : ℝ) (C : Mask m → Finset (Fin m))
 
 theorem regular_inclusion {m n p : ℕ} (hL : 0 < Real.log p)
     (C : Mask m → Finset (Fin m)) (b c : Mask (n*m)) :
-    PRLMeanCore.regularBlocks p C b c ⊆ regularBlocks (15/Real.log p) C b c := by
+    NonadditiveMeanCore.regularBlocks p C b c ⊆ regularBlocks (15/Real.log p) C b c := by
   intro j hj
   let a := RegularMasks.color (bits (C (sectionMask b j))) (sectionMask c j)
   have h : a ∈ SchurRectangle.regular p m := (mem_filter.mp hj).2
@@ -41,7 +41,7 @@ theorem regular_complement_cofinal {p : ℕ} (m n : ℕ → ℕ) (sizes : Tendst
     (hn : ∀ i, 0 < n i) (C : ∀ i, Mask (m i) → Finset (Fin (m i)))
     (inc : ∀ i b, Collision.trueSites b ⊆ C i b)
     (l : ℝ) (low : 0.49 ≤ l) (high : l ≤ 0.51) (large : 10^8 ≤ Real.log (p:ℝ))
-    (completion : ∀ i, mean (PRLMeanCore.added (C i)) l ≤ Real.sqrt (m i)) :
+    (completion : ∀ i, mean (NonadditiveMeanCore.added (C i)) l ≤ Real.sqrt (m i)) :
     Tendsto (fun i => RegularMasks.joint l (15/Real.log (p:ℝ)) (fun b c : Mask (n i*m i) =>
       ((regularBlocks (15/Real.log p) (C i) b c)ᶜ.card : ℝ))/(n i:ℝ)) atTop (𝓝 0) := by
   let L := Real.log (p:ℝ)
@@ -54,7 +54,7 @@ theorem regular_complement_cofinal {p : ℕ} (m n : ℕ → ℕ) (sizes : Tendst
     rw [← IntegratedRecovery.joint_const (s:=n i*m i) l (15/L) 0]
     exact MemoryBudget.mean_le hl fun _ => MemoryBudget.mean_le ht fun _ => Nat.cast_nonneg _
   refine squeeze_zero (fun i => div_nonneg (nonneg i) (Nat.cast_nonneg _)) (fun i => ?_)
-    (PRLMeanCore.exceptional_cofinal m n sizes hn C inc l low high large completion)
+    (NonadditiveMeanCore.exceptional_cofinal m n sizes hn C inc l low high large completion)
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   apply MemoryBudget.mean_le hl
   intro b

@@ -1,6 +1,6 @@
 import CapacityGap.SubsetCapacity
 
-/-! The multiplier flags and the finite Kraus channel of the PRL construction. -/
+/-! The multiplier flags and the finite Kraus channel of the Nonadditive construction. -/
 
 noncomputable section
 namespace Nonadditivity.Dilation

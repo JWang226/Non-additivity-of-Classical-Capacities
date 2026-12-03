@@ -1,4 +1,4 @@
-import CapacityGap.PRLListRecovery
+import CapacityGap.NonadditiveListRecovery
 
 /-! Independent uniform queries on a finite support. A prefix contributes one
 term for each answer cell, weighted by the number of surviving words. -/

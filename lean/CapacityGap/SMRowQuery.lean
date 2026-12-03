@@ -29,7 +29,7 @@ theorem Nonadditivity.SMRows.word_information_sharp
   classical
   refine SMRows.lift_word_uniform_bound w hw hs ρ
     (fun i x => 1-((ρ x).matrix * E i (f i x)).trace.re) (fun S hS => ?_)
-  have recovered : PRLList.Recovers f p B := lists
+  have recovered : NonadditiveList.Recovers f p B := lists
   have alphabet : Fintype.card (ZMod p) = p := ZMod.card p
   have words : Fintype.card (Fin b → ZMod p) ≤ p^b := by simp [ZMod.card]
   exact SMUniformRows.uniform_support_information hp hq hB large alphabet words f recovered

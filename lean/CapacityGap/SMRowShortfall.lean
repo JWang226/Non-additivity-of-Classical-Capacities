@@ -1,14 +1,14 @@
-import CapacityGap.PRLFrameShortfall
-import CapacityGap.PRLAdmissibleBridge
-import CapacityGap.PRLAdmissibleProbability
-import CapacityGap.PRLFormTypical
+import CapacityGap.NonadditiveFrameShortfall
+import CapacityGap.NonadditiveAdmissibleBridge
+import CapacityGap.NonadditiveAdmissibleProbability
+import CapacityGap.NonadditiveFormTypical
 
 /-! Extraction of one positive margin at each prime from the independent-row
 contradiction. The dimension, blocklength, and density matrix in a hypothetical
 near-saturating sequence may all vary. -/
 noncomputable section
 namespace Nonadditivity.SMRowShortfall
-open Filter Topology LocalChart CoreTensor QualitativeParameters Dilation PRLAdmissibility
+open Filter Topology LocalChart CoreTensor QualitativeParameters Dilation NonadditiveAdmissibility
 open scoped Classical Matrix
 
 /-- The physical limit argument rules out these cofinal sequences. The list
@@ -17,8 +17,8 @@ on the same form as the physical trial. -/
 def CofinalExclusion {p : ℕ} [Fact p.Prime] (q : Bounds p) (words : ℕ) : Prop :=
   ∀ (m : ℕ → ℕ) (F : ∀ i, RecoveryFrame p (m i)), (∀ i, 0 < m i) →
     Tendsto m atTop atTop →
-    (∀ i, PRLFrameShortfall.Estimates (F i) q words) →
-    (∀ i, PRLList.OnForm (F i).J words) →
+    (∀ i, NonadditiveFrameShortfall.Estimates (F i) q words) →
+    (∀ i, NonadditiveList.OnForm (F i).J words) →
     ∀ (T : ∀ i, (F i).Trial) (δ : ℕ → ℝ), (∀ i, 0 ≤ δ i) → Tendsto δ atTop (𝓝 0) →
     (∀ i, ((((T i).copies+1)*m i : ℕ):ℝ) * (maskCeiling q - δ i) ≤
       (F i).meanDeficit (T i).copies (T i).state q.l) → False
@@ -29,13 +29,13 @@ to precisely these trials, including independently chosen blocklengths. -/
 theorem uniform_frames {p words : ℕ} [Fact p.Prime] (q : Bounds p)
     (exclude : CofinalExclusion q words) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ᶠ m : ℕ in atTop, ∀ F : RecoveryFrame p m,
-      PRLFrameShortfall.Estimates F q words → PRLList.OnForm F.J words →
+      NonadditiveFrameShortfall.Estimates F q words → NonadditiveList.OnForm F.J words →
       F.shortfall q.l (maskCeiling q) τ := by
   classical
   let δ (i : ℕ) : ℝ := 1/((i:ℝ)+1)
   by_contra fail
   have chooseBad (i : ℕ) : ∃ m ≥ i+1, ∃ F : RecoveryFrame p m,
-      PRLFrameShortfall.Estimates F q words ∧ PRLList.OnForm F.J words ∧
+      NonadditiveFrameShortfall.Estimates F q words ∧ NonadditiveList.OnForm F.J words ∧
         ¬F.shortfall q.l (maskCeiling q) (δ i) := by
     by_contra! good
     exact fail ⟨δ i, by dsimp [δ]; positivity, eventually_atTop.2 ⟨i+1, good⟩⟩
@@ -56,7 +56,7 @@ theorem uniform_mask {p words : ℕ} [Fact p.Prime] (q : Bounds p)
       (two : (2 : ZMod p) ≠ 0) (hn : (ChartCore.matrix J).toBilin'.Nondegenerate)
       (X : Representation (ChartCore.matrix J).toBilin' (Fin (p^(m/2)))),
       SingleMoment _ X q.u (dilationCeiling q + (m:ℝ)^(-(1/8:ℝ))) →
-      PRLMeanRadicalProbability.meanRadical J q.l ≤ Real.sqrt m → PRLList.OnForm J words →
+      NonadditiveMeanRadicalProbability.meanRadical J q.l ≤ Real.sqrt m → NonadditiveList.OnForm J words →
       MaskShortfall J two hn X hm q.l (maskCeiling q) τ := by
   obtain ⟨τ,pos,tail⟩ := uniform_frames q exclude
   refine ⟨τ,pos,?_⟩
@@ -65,16 +65,16 @@ theorem uniform_mask {p words : ℕ} [Fact p.Prime] (q : Bounds p)
   let B := (ChartCore.matrix J).toBilin'
   have ha : B.IsAlt := ChartCore.matrix_isAlt J two
   have hl : q.l ∈ Set.Icc 0 1 := ⟨by linarith only [q.retention_lo], by linarith only [q.retention_hi]⟩
-  obtain ⟨C,inc,reg,bound⟩ := PRLMeanCore.complete_of_mean B ha.isRefl hn.1 hl radical
+  obtain ⟨C,inc,reg,bound⟩ := NonadditiveMeanCore.complete_of_mean B ha.isRefl hn.1 hl radical
   let F : RecoveryFrame p m := {
     J := J, R := Fin (p^(m/2)), two_ne_zero := two, regular_form := hn,
     physical := X, cardinality := word_card p m hm,
     C := C, contains := inc, core_regular := reg,
-    wordCount := words, wordCount_pos := positive, lists := PRLList.frame_lists lists }
-  have estimates : PRLFrameShortfall.Estimates F q words := by
+    wordCount := words, wordCount_pos := positive, lists := NonadditiveList.frame_lists lists }
+  have estimates : NonadditiveFrameShortfall.Estimates F q words := by
     refine ⟨rfl, ?_, ?_⟩
     · have one := bound 1
-      rw [PRLMeanCore.block_mean C inc] at one
+      rw [NonadditiveMeanCore.block_mean C inc] at one
       simpa only [Nat.cast_one, one_mul] using one
     · intro n ρ
       simpa only [add_comm ((m:ℝ)^(-(1/8:ℝ))) (Real.log (1+q.k*q.u^2)/2)] using moment n ρ
@@ -87,7 +87,7 @@ theorem form_rates {p words : ℕ} [Fact p.Prime] (q : Bounds p) (big : 10^8 ≤
     (positive : 0 < words) (exclude : CofinalExclusion q words) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ᶠ m : ℕ in atTop, Even m → ∀ J : Forms p m,
       Admissible J words → FormRates p m τ J := by
-  have two := PRLForm.two_ne_zero (p := p) (by rw [←q.L_eq]; linarith only [big])
+  have two := NonadditiveForm.two_ne_zero (p := p) (by rw [←q.L_eq]; linarith only [big])
   obtain ⟨τ,pos,tail⟩ := uniform_mask q positive exclude
   have zero : Tendsto (fun m : ℕ => (m:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) :=
     (tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1/8)).comp tendsto_natCast_atTop_atTop

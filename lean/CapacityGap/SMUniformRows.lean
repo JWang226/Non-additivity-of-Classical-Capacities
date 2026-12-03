@@ -15,7 +15,7 @@ fixed throughout the independent row draws. Only the uniformity of the word
 law on this set is used. -/
 theorem uniform_support_information (hp : 1 < p) (hq : 0 < q) (hB : 0 < B)
     (hbig : 10^8 ≤ Real.log p) (cardY : Fintype.card Y = p) (words : Fintype.card X ≤ p^b)
-    (f : Fin q → X → Y) (recovers : PRLList.Recovers f p B)
+    (f : Fin q → X → Y) (recovers : NonadditiveList.Recovers f p B)
     (ρ : X → DensityMatrix d) (E : Fin q → Y → Matrix d d ℂ)
     (lo : ∀ i y, 0 ≤ E i y) (hi : ∀ i y, E i y ≤ 1)
     (H : ℝ) (hH : 1 ≤ H) (smallH : Real.log H ≤ Real.log p/2)

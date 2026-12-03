@@ -14,8 +14,8 @@ variable {p : ℕ} [Fact p.Prime]
 same Fourier ensemble. Every input may use its own number of channel copies. -/
 theorem near_information_bits (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
     (m : ℕ → ℕ) (F : ∀ i, RecoveryFrame p (m i)) (hm : ∀ i, 0 < m i)
-    (sizes : Tendsto m atTop atTop) (est : ∀ i, PRLFrameShortfall.Estimates (F i) Q words)
-    (lists : ∀ i, PRLList.OnForm (F i).J words)
+    (sizes : Tendsto m atTop atTop) (est : ∀ i, NonadditiveFrameShortfall.Estimates (F i) Q words)
+    (lists : ∀ i, NonadditiveList.OnForm (F i).J words)
     (T : ∀ i, (F i).Trial) (δ : ℕ → ℝ) (positive : ∀ i, 0 ≤ δ i)
     (zero : Tendsto δ atTop (𝓝 0))
     (near : ∀ i, ((((T i).copies+1)*m i : ℕ):ℝ)*
@@ -47,8 +47,8 @@ theorem near_information_bits (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
 /-- The same two estimates in the model's native entropy unit. -/
 theorem near_information (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
     (m : ℕ → ℕ) (F : ∀ i, RecoveryFrame p (m i)) (hm : ∀ i, 0 < m i)
-    (sizes : Tendsto m atTop atTop) (est : ∀ i, PRLFrameShortfall.Estimates (F i) Q words)
-    (lists : ∀ i, PRLList.OnForm (F i).J words)
+    (sizes : Tendsto m atTop atTop) (est : ∀ i, NonadditiveFrameShortfall.Estimates (F i) Q words)
+    (lists : ∀ i, NonadditiveList.OnForm (F i).J words)
     (T : ∀ i, (F i).Trial) (δ : ℕ → ℝ) (positive : ∀ i, 0 ≤ δ i)
     (zero : Tendsto δ atTop (𝓝 0))
     (near : ∀ i, ((((T i).copies+1)*m i : ℕ):ℝ)*
@@ -74,8 +74,8 @@ theorem near_information (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
 row-query bound on the Fourier ensembles. -/
 theorem no_near_sequence (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
     (m : ℕ → ℕ) (F : ∀ i, RecoveryFrame p (m i)) (hm : ∀ i, 0 < m i)
-    (sizes : Tendsto m atTop atTop) (est : ∀ i, PRLFrameShortfall.Estimates (F i) Q words)
-    (lists : ∀ i, PRLList.OnForm (F i).J words)
+    (sizes : Tendsto m atTop atTop) (est : ∀ i, NonadditiveFrameShortfall.Estimates (F i) Q words)
+    (lists : ∀ i, NonadditiveList.OnForm (F i).J words)
     (T : ∀ i, (F i).Trial) (δ : ℕ → ℝ) (positive : ∀ i, 0 ≤ δ i)
     (zero : Tendsto δ atTop (𝓝 0))
     (near : ∀ i, ((((T i).copies+1)*m i : ℕ):ℝ)*

@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Classical capacity of quantum channels is extensively superadditive"
   description: >-
-    A Lean 4 proof of classical-capacity separation for the PRL manuscript's
+    A Lean 4 proof of classical-capacity separation for the Nonadditive manuscript's
     mask and random-dilation channels. A single draw fixes both channels for
     all separate blocklengths. At each sufficiently large even size the proof
     bounds the probability of success and the gaps in input and output qubits.
@@ -15,7 +15,7 @@ project:
 sources:
   - title: "Classical capacity of quantum channels is extensively superadditive"
     type: "original-proof"
-    id: "sha256:59409bc5232dbc708d4b5348bbccf581403e2d25f85ae7d33f969ba3b5d06974"
+    id: "sha256:7ef2d42c34c119e4810a9b09bfe74bbc48afe0b47044403b817bea923402c8f3"
     location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14 and (S8)"
     relationship: "formalizes"
     note: >-
@@ -111,48 +111,48 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlManuscriptSeparation"
-      file: "lean/CapacityGap/PRLManuscript.lean"
+    - declaration: "Nonadditivity.nonadditiveManuscriptSeparation"
+      file: "lean/CapacityGap/NonadditiveManuscript.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlAdmissibleDilationSeparation"
-      file: "lean/CapacityGap/PRLAdmissible.lean"
+    - declaration: "Nonadditivity.nonadditiveAdmissibleDilationSeparation"
+      file: "lean/CapacityGap/NonadditiveAdmissible.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlAdmissibleExtensiveGaps"
-      file: "lean/CapacityGap/PRLAdmissible.lean"
+    - declaration: "Nonadditivity.nonadditiveAdmissibleExtensiveGaps"
+      file: "lean/CapacityGap/NonadditiveAdmissible.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlMeasuredSeparation"
-      file: "lean/CapacityGap/PRLMeasured.lean"
+    - declaration: "Nonadditivity.nonadditiveMeasuredSeparation"
+      file: "lean/CapacityGap/NonadditiveMeasured.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
     - declaration: "Nonadditivity.Dilation.representation_readout"
-      file: "lean/CapacityGap/PRLReadout.lean"
+      file: "lean/CapacityGap/NonadditiveReadout.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlTypicalDilationSeparation"
-      file: "lean/CapacityGap/PRLTypical.lean"
+    - declaration: "Nonadditivity.nonadditiveTypicalDilationSeparation"
+      file: "lean/CapacityGap/NonadditiveTypical.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlTypicalExtensiveGaps"
-      file: "lean/CapacityGap/PRLScalingTypical.lean"
+    - declaration: "Nonadditivity.nonadditiveTypicalExtensiveGaps"
+      file: "lean/CapacityGap/NonadditiveScalingTypical.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlDilationSeparation"
-      file: "lean/CapacityGap/PRLSeparation.lean"
+    - declaration: "Nonadditivity.nonadditiveDilationSeparation"
+      file: "lean/CapacityGap/NonadditiveSeparation.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.prlExtensiveGaps"
-      file: "lean/CapacityGap/PRLScaling.lean"
+    - declaration: "Nonadditivity.nonadditiveExtensiveGaps"
+      file: "lean/CapacityGap/NonadditiveScaling.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
@@ -215,24 +215,24 @@ alignment:
   - declaration: "Nonadditivity.SMRows.word_information_bits"
     challenge: "lean/verification/SMRowBitsChallenge.lean"
     verifier_target: "sm-row-bits"
-  - declaration: "Nonadditivity.prlAdmissibleDilationSeparation"
-    challenge: "lean/verification/PRLAdmissibleChallenge.lean"
-    verifier_target: "prl-admissible"
-  - declaration: "Nonadditivity.prlMeasuredSeparation"
-    challenge: "lean/verification/PRLMeasuredChallenge.lean"
-    verifier_target: "prl-measured"
-  - declaration: "Nonadditivity.prlTypicalDilationSeparation"
-    challenge: "lean/verification/PRLTypicalChallenge.lean"
-    verifier_target: "prl-typical"
-  - declaration: "Nonadditivity.prlTypicalExtensiveGaps"
-    challenge: "lean/verification/PRLFormScalingChallenge.lean"
-    verifier_target: "prl-form-scaling"
-  - declaration: "Nonadditivity.prlDilationSeparation"
-    challenge: "lean/verification/PRLDilationChallenge.lean"
-    verifier_target: "prl"
-  - declaration: "Nonadditivity.prlExtensiveGaps"
-    challenge: "lean/verification/PRLScalingChallenge.lean"
-    verifier_target: "prl-scaling"
+  - declaration: "Nonadditivity.nonadditiveAdmissibleDilationSeparation"
+    challenge: "lean/verification/NonadditiveAdmissibleChallenge.lean"
+    verifier_target: "nonadditive-admissible"
+  - declaration: "Nonadditivity.nonadditiveMeasuredSeparation"
+    challenge: "lean/verification/NonadditiveMeasuredChallenge.lean"
+    verifier_target: "nonadditive-measured"
+  - declaration: "Nonadditivity.nonadditiveTypicalDilationSeparation"
+    challenge: "lean/verification/NonadditiveTypicalChallenge.lean"
+    verifier_target: "nonadditive-typical"
+  - declaration: "Nonadditivity.nonadditiveTypicalExtensiveGaps"
+    challenge: "lean/verification/NonadditiveFormScalingChallenge.lean"
+    verifier_target: "nonadditive-form-scaling"
+  - declaration: "Nonadditivity.nonadditiveDilationSeparation"
+    challenge: "lean/verification/NonadditiveDilationChallenge.lean"
+    verifier_target: "nonadditive"
+  - declaration: "Nonadditivity.nonadditiveExtensiveGaps"
+    challenge: "lean/verification/NonadditiveScalingChallenge.lean"
+    verifier_target: "nonadditive-scaling"
   - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
     challenge: "lean/verification/MainChallenge.lean"
     verifier_target: "main"
@@ -245,8 +245,8 @@ review:
   notes: >-
     Lean Comparator compared the eight release targets with its frozen statement and
     replayed the exported proofs in Lean's default kernel and nanoda.
-    lean/verification/prl/sm-current/receipts.json records the current nine-target suite.
-    lean/verification/prl/sm-current/prl-release-receipts.json records the eight release targets on the same build.
+    lean/verification/nonadditive/sm-current/receipts.json records the current nine-target suite.
+    lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json records the eight release targets on the same build.
     The derived manuscript theorem is checked by Lake and FinalCheck.lean.
-    lean/verification/prl/admissible/receipts.json records the earlier cited verification.
+    lean/verification/nonadditive/admissible/receipts.json records the earlier cited verification.
     lean/verification/strict-receipts.json archives the earlier release.

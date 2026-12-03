@@ -1,7 +1,7 @@
 import CapacityGap.SMPhysicalRowsTrial
 import CapacityGap.SMPhysicalRowsLimits
 import CapacityGap.SMPhysicalRowsTests
-import CapacityGap.PRLFrameShortfall
+import CapacityGap.NonadditiveFrameShortfall
 
 /-! Physical records along any cofinal sequence of putatively saturating inputs,
 with no restriction on the tensor power chosen at each dimension. -/
@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime]
 set_option maxHeartbeats 1200000 in
 theorem near_records (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
     (m : ℕ → ℕ) (F : ∀ i, RecoveryFrame p (m i)) (hm : ∀ i, 0 < m i)
-    (sizes : Tendsto m atTop atTop) (est : ∀ i, PRLFrameShortfall.Estimates (F i) Q words)
+    (sizes : Tendsto m atTop atTop) (est : ∀ i, NonadditiveFrameShortfall.Estimates (F i) Q words)
     (T : ∀ i, (F i).Trial) (δ : ℕ → ℝ) (positive : ∀ i, 0 ≤ δ i)
     (zero : Tendsto δ atTop (𝓝 0))
     (near : ∀ i, ((((T i).copies+1)*m i : ℕ):ℝ)*
@@ -44,9 +44,9 @@ theorem near_records (Q : Bounds p) (big : 10^8 ≤ Q.L) (words : ℕ)
   have cost : Tendsto (fun i => (X i).completionRate Q.l) atTop (𝓝 0) := by
     apply squeeze_zero (fun i => (X i).completion_nonneg _ lo.le hi.le) _ zeror
     intro i
-    apply PRLMeanCore.physical_rate ((F i).system (n i)) (Nat.mul_pos (hn i) (hm i))
+    apply NonadditiveMeanCore.physical_rate ((F i).system (n i)) (Nat.mul_pos (hn i) (hm i))
       (T i).state (T i).full_rank (F i).C (F i).contains Q.l
-    rw [PRLMeanCore.block_mean (F i).C (F i).contains]
+    rw [NonadditiveMeanCore.block_mean (F i).C (F i).contains]
     exact mul_le_mul_of_nonneg_left (est i).cost (Nat.cast_nonneg _)
   have logK : Real.log K = Q.theta := by rw [Q.theta_eq]; exact congrArg Real.log Q.ratio
   have contact (i : ℕ) : (X i).saturated Q.k Q.u Q.l K (δ i) := by

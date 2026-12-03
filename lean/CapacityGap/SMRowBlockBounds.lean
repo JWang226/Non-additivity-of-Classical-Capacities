@@ -1,5 +1,5 @@
 import CapacityGap.SMRowBlocks
-import CapacityGap.PRLListRecovery
+import CapacityGap.NonadditiveListRecovery
 
 noncomputable section
 namespace Nonadditivity.SMRows

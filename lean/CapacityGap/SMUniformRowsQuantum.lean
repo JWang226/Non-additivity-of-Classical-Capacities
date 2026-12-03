@@ -69,7 +69,7 @@ omit [AddCommGroup Y] in
 /-- Step 1 applies at each sufficiently large posterior fiber. We bound the
 mass discarded at a smaller fiber by its cardinality threshold. -/
 theorem fiber_entropy {f : Fin q → X → Y} (hp : 1 < p) (hB : 0 < B)
-    (recovers : PRLList.Recovers f p B) (s : Finset X) :
+    (recovers : NonadditiveList.Recovers f p B) (s : Finset X) :
     (828 / 1000 : ℝ)*Real.log p * q * ((s.card : ℝ) - 100*B)
       ≤ (s.card : ℝ) * ∑ i, shannon (prob (fun _ => 1) s (f i)) := by
   have logpos : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast hp.le)
@@ -82,7 +82,7 @@ theorem fiber_entropy {f : Fin q → X → Y} (hp : 1 < p) (hB : 0 < B)
       · rw [← one_div]
         exact one_div_le_one_div_of_le (by positivity) hreal
       · positivity
-    have mean := PRLList.mean_answer_entropy hp hB f recovers (Bell.uniformOn s)
+    have mean := NonadditiveList.mean_answer_entropy hp hB f recovers (Bell.uniformOn s)
       (uniform_nonneg s) (Bell.uniform_sums_one s hs) bound
     simp_rw [answerMass_uniform] at mean
     change _ ≤ ∑ i, shannon (prob (fun _ => 1) s (f i)) at mean

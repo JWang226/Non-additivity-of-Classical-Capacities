@@ -1,4 +1,4 @@
-import CapacityGap.PRLMeanCoreTrial
+import CapacityGap.NonadditiveMeanCoreTrial
 
 /-! Physical contact estimates with a freely chosen secant width. Shrinking the width
 recovers the entropy and rejection constants of the supplemental row argument. -/
@@ -6,7 +6,7 @@ recovers the entropy and rejection constants of the supplemental row argument. -
 noncomputable section
 namespace Nonadditivity.SMPhysicalRows
 open Finset MaskDerivative PhysicalSprinkling SprinkledMask QueryAccounting Contact
-open TrialBounds PRLMeanCore
+open TrialBounds NonadditiveMeanCore
 open scoped Classical
 
 def slopeError (l δ η z : ℝ) := (δ + η) / z + z / (l * (1-l))

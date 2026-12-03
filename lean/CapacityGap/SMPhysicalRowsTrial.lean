@@ -1,7 +1,7 @@
 import CapacityGap.SMPhysicalRowsRecord
 import CapacityGap.SMPhysicalRowsBudget
 import CapacityGap.SMPhysicalRowsAcceptance
-import CapacityGap.PRLFrameInput
+import CapacityGap.NonadditiveFrameInput
 import CapacityGap.IntegratedRecovery
 
 /-! Averaging the common physical record over the completed mask and independent
@@ -33,7 +33,7 @@ set_option maxHeartbeats 1500000 in
 of masks. All secant widths control the same assignment. -/
 theorem trial_record (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L) (hm : 0<m)
     (T : A.Trial) (δ η : ℝ) (P : (T.block hm).Query → (T.block hm).mat)
-    (size : mean (PRLMeanCore.added A.C) Q.l ≤ Real.sqrt m)
+    (size : mean (NonadditiveMeanCore.added A.C) Q.l ≤ Real.sqrt m)
     (rad : (∑ v, Q.u^(univ.filter (fun i => v i≠0)).card *
       Complex.normSq (T.state.matrix * (A.system (T.copies+1)).W v).trace) ≤
       Real.exp ((((T.copies+1)*m : ℕ):ℝ)*(η+Real.log (1+Q.k*Q.u^2)/2)))
@@ -92,8 +92,8 @@ theorem trial_record (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L) (hm
     (fun a => ⟨(grow a).1,(grow a).2.1⟩) (fun a => by
       refine ⟨?_,rejection_eq A (z _ _) (E _ _) kp⟩
       exact (old_physical X P _ _).trans (congrArg (fun y : ℂ => 1-y.re) (same _ _ _ a.2.2.property).symm))
-  have med : mean (PRLMeanCore.added C) Q.l ≤ (n:ℝ)*Real.sqrt m :=
-    (PRLMeanCore.block_mean A.C A.contains n Q.l).le.trans
+  have med : mean (NonadditiveMeanCore.added C) Q.l ≤ (n:ℝ)*Real.sqrt m :=
+    (NonadditiveMeanCore.block_mean A.C A.contains n Q.l).le.trans
       (mul_le_mul_of_nonneg_left size (Nat.cast_nonneg n))
   have bounds := variable_width_budget S T.state C ((n:ℝ)*Real.sqrt m) width hw
     (LocalChart.contains A.contains) np Q.k Q.u Q.l t Q.theta Q.L

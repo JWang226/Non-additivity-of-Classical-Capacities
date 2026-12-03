@@ -5,9 +5,9 @@ project:
   name: "Classical capacity of quantum channels is extensively superadditive"
   description: >-
     A Lean 4 proof of classical-capacity separation for the Nonadditive manuscript's
-    mask and random-dilation channels. A single draw fixes both channels for
-    all separate blocklengths. At each sufficiently large even size the proof
-    bounds the probability of success and the gaps in input and output qubits.
+    mask and random-dilation channels. An explicit catalogue fixes both channels
+    at every sufficiently large even size and gives a finite extensive gap
+    uniformly over independent blocklengths.
   authors:
     - "Nonadditivity repository contributors"
   license: "NOASSERTION"
@@ -15,12 +15,12 @@ project:
 sources:
   - title: "Classical capacity of quantum channels is extensively superadditive"
     type: "original-proof"
-    id: "sha256:7ef2d42c34c119e4810a9b09bfe74bbc48afe0b47044403b817bea923402c8f3"
-    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14 and (S8)"
+    id: "sha256:4f283cd3c7612a75a129331e0fc86ccbe2bbbefd90193bfeb28052afc569a8bc"
+    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14, (S8), and Theorem S16"
     relationship: "formalizes"
     note: >-
-      Manuscript by Jinzhao Wang. The quantitative theorem counts the forms
-      satisfying the stated admissibility conditions and bounds every such form.
+      Manuscript by Jinzhao Wang. The admissible-form theorem counts the forms
+      satisfying its conditions. The catalogue theorem specifies a single pair at each eligible size.
       PROOF-PATH.md maps the numbered statements to declarations and records proof differences.
   - title: "Nonadditivity of the unassisted classical capacity of quantum channels"
     type: "original-proof"
@@ -46,11 +46,28 @@ status:
     Actual mask and multiplier Kraus channels, independent positive blocklengths
     and entangled inputs, a uniform alternating-form probability bound at all
     sufficiently large even sizes, and extensive capacity, Holevo and minimum
-    output entropy gaps. The earlier numerical challenge remains open.
+    output entropy gaps. The deterministic catalogue has an explicit cutoff and
+    a capacity gap of at least m/(4p^128) bits. The earlier numerical challenge
+    uses separate constants and remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
+      file: "lean/CapacityGap/DeterministicEntropyGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_measured_gap"
+      file: "lean/CapacityGap/DeterministicMeasuredSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths"
+      file: "lean/CapacityGap/DeterministicSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
     - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
       file: "lean/CapacityGap/SMRowQuery.lean"
       sorry_count: 0
@@ -175,7 +192,7 @@ automation:
 
 fidelity:
   divergences: >-
-    The deterministic proof uses the manuscript's exact admissibility predicate.
+    The admissible-form proof uses the manuscript's exact admissibility predicate.
     The probability proof transfers the Weyl moment from square extensions
     and separately counts forms failing each of the other conditions.
     The recovery argument retains additional coordinates with probability
@@ -185,6 +202,15 @@ fidelity:
     Holevo–Schumacher–Westmoreland coding theorem outside this development.
 
 alignment:
+  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
+    challenge: "lean/verification/DeterministicGapsChallenge.lean"
+    verifier_target: "deterministic-gaps"
+  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_measured_gap"
+    challenge: "lean/verification/DeterministicReadoutChallenge.lean"
+    verifier_target: "deterministic-readout"
+  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths"
+    challenge: "lean/verification/DeterministicSeparationChallenge.lean"
+    verifier_target: "deterministic-separation"
   - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
     challenge: "lean/verification/SMCurrentRowChallenge.lean"
     verifier_target: "sm-current-row"
@@ -245,7 +271,9 @@ review:
   notes: >-
     Lean Comparator compared the eight release targets with its frozen statement and
     replayed the exported proofs in Lean's default kernel and nanoda.
-    lean/verification/nonadditive/sm-current/receipts.json records the current nine-target suite.
+    lean/verification/nonadditive/deterministic/receipts.json records the all-blocklength theorem, the measured rate, and the three additivity gaps.
+    lean/verification/nonadditive/deterministic/blocks-receipts.json records four intermediate statements.
+    lean/verification/nonadditive/sm-current/receipts.json records the nine-target admissible-form suite.
     lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json records the eight release targets on the same build.
     The derived manuscript theorem is checked by Lake and FinalCheck.lean.
     lean/verification/nonadditive/admissible/receipts.json records the earlier cited verification.

@@ -1,0 +1,41 @@
+{
+  "suite": "deterministic-catalogue",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths",
+    "Nonadditivity.DeterministicCatalogue.explicit_measured_gap",
+    "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "786bbcf6879a9ff274880a6267c6cabbda32d5276e9ff5a5db9f7c6391b895d7",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "3727e02c4309eacc88bfbd81c7388348abbe1a2d9b9798c1700ece814231c6b0",
+  "compiled_proof_library_sha256": "1b892397849db8a7a2a6144a1bf9fcd3ce6589c858140cc7f043021190b73071",
+  "nanoda_accepted": true,
+  "checked_at_utc": "2026-12-03T19:45:07.587442+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "input_sha256": {
+    "check.py": "cb3ac81ba2a8ed8f6beaa2d078c1a114e428740ebaec73f08a57dd26f35b849b",
+    "frozen.sha256": "13dce34f2dfe95f396f45f0de5ae43b66843fe0afda1163da95dd7a433d1cb58",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "deterministic-model.sha256": "7bfb876b761a90deff8d84fb4bc6f8490abcf13b36fdadd4a72ee2b82f9f888d",
+    "package-pins.json": "8e9d32a3804662a277e90c1b5d23a36ef9584bbf5a97ca157977e6270f877673",
+    "macos-landrun": "64c70e15a249faacdf91c00eccfc261f8886d4d5745607a3275bfc4e2bc0b38c"
+  },
+  "manuscript": {
+    "file": "nonadditive.tex",
+    "sha256": "835c8aadad805649e03b2d0f63a0336b659db95bb1864a0b2deacaff7fa8573e"
+  },
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "transcript": "comparator.log"
+}

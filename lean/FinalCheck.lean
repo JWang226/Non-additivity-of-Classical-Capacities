@@ -99,3 +99,19 @@ import CapacityGap
 /-- info: 'Nonadditivity.SMRows.equationNine_current' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nonadditivity.SMRows.equationNine_current
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths
+
+set_option pp.width 200 in
+/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_measured_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.explicit_measured_gap
+
+set_option pp.width 200 in
+/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.explicit_three_gaps

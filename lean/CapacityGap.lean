@@ -1,4 +1,6 @@
 import CapacityGap.CapacitySeparation
+import CapacityGap.DeterministicEntropyGap
+import CapacityGap.DeterministicMeasuredSeparation
 import CapacityGap.FiniteError
 import CapacityGap.PhysicalChart
 import CapacityGap.Prime

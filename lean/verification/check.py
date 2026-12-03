@@ -23,6 +23,20 @@ TOOL_REVISIONS = {
     ".lake/packages/Lean4Checker": "b7398199245524275543dec6113229c9bb4902e5",
 }
 SUITES = {
+    "deterministic-gaps": ("DeterministicGaps", "CapacityGap.DeterministicEntropyGap",
+                           ["Nonadditivity.DeterministicCatalogue.explicit_three_gaps"]),
+    "deterministic-readout": ("DeterministicReadout", "CapacityGap.DeterministicMeasuredSeparation",
+                              ["Nonadditivity.DeterministicCatalogue.explicit_measured_gap"]),
+    "deterministic-separation": ("DeterministicSeparation", "CapacityGap.DeterministicSeparation",
+                                 ["Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths"]),
+    "deterministic-capacities": ("DeterministicCapacities", "CapacityGap.DeterministicExceptionalRates",
+                             ["Nonadditivity.DeterministicCatalogue.catalogue_capacity_gap_of_good_blocks"]),
+    "deterministic-rows": ("DeterministicRows", "CapacityGap.DeterministicEntropy",
+                             ["Nonadditivity.DeterministicEntropy.averaged_row_budget_incompatible"]),
+    "deterministic-moment": ("DeterministicMoment", "CapacityGap.DeterministicEntropyMoment",
+                             ["Nonadditivity.DeterministicEntropy.heterogeneous_good_moment"]),
+    "deterministic-frequency": ("DeterministicFrequency", "CapacityGap.DeterministicFrequency",
+                             ["Nonadditivity.DeterministicFrequency.bad_fraction"]),
     "sm-current-rates": ("SMContactRates", "CapacityGap.SMContactRates",
                          ["Nonadditivity.SMContactRates." + name for name in
                           ("retention_half", "secant_loss", "enlarged_secant", "stationary_taylor", "collision_loss")]),
@@ -331,7 +345,10 @@ def type_adapter(run, reference_module, source, original_name, adapter):
     return challenge, solution, [target]
 
 
-GROUPS = {"sm-current": ["sm-current-rates", "sm-current-core", "sm-current-row", "sm-current-nine", "sm-separation-bits"],
+GROUPS = {"deterministic-catalogue": ["deterministic-separation", "deterministic-readout", "deterministic-gaps"],
+          "deterministic-blocks": ["deterministic-frequency", "deterministic-moment",
+                                   "deterministic-rows", "deterministic-capacities"],
+          "sm-current": ["sm-current-rates", "sm-current-core", "sm-current-row", "sm-current-nine", "sm-separation-bits"],
           "sm-bits": ["sm-row-bits", "sm-bit-estimates", "sm-equation-nine", "sm-row-separation", "sm-separation-bits"],
           "sm-rows": ["sm-row-query", "sm-row-limit", "sm-equation-nine", "sm-row-separation"],
           "strict-masks": ["collision", "mask-convex"], "strict-effects": ["domination", "affinity"], "moments": ["moment", "product-moment", "moment-bound"],
@@ -340,7 +357,8 @@ GROUPS = {"sm-current": ["sm-current-rates", "sm-current-core", "sm-current-row"
           "enumerators": ["enumerator", "isotropic"],
           "spectral": ["norm", "trace"], "capacity": ["blocking", "gap"], "random": ["phase", "array"],
           "channels": ["displacement", "flagged", "bell"], "tilting": ["tilt", "deficit"]}
-NEEDS_MODEL = {"sm-current-core", "sm-current-row", "sm-bin-width", "sm-separation-bits", "sm-row-bits", "sm-row-separation", "sm-row-query", "recovery-information", "physical-chart", "contact-increment", "strict", "list-recovery", "affinity", "domination", "collision", "shift-packing", "twirl-entropy", "mask-convex", "uniform", "norm", "trace", "selection", "mask-entropy", "readout", "displacement", "gap", "main", "quantitative", "blocking", "operational", "moment", "moment-bound",
+NEEDS_MODEL = {"deterministic-frequency", "deterministic-moment", "deterministic-rows", "deterministic-capacities",
+               "deterministic-separation", "deterministic-readout", "deterministic-gaps", "sm-current-core", "sm-current-row", "sm-bin-width", "sm-separation-bits", "sm-row-bits", "sm-row-separation", "sm-row-query", "recovery-information", "physical-chart", "contact-increment", "strict", "list-recovery", "affinity", "domination", "collision", "shift-packing", "twirl-entropy", "mask-convex", "uniform", "norm", "trace", "selection", "mask-entropy", "readout", "displacement", "gap", "main", "quantitative", "blocking", "operational", "moment", "moment-bound",
                "product-moment", "flagged", "nonadditive", "nonadditive-scaling", "nonadditive-typical", "nonadditive-admissible",
                "nonadditive-form-scaling", "nonadditive-measured"}
 
@@ -372,6 +390,8 @@ def stage_targets(run, suites):
 def check(args):
     suites = GROUPS.get(args.suite, [args.suite])
     verify_inputs(HERE, HERE / "frozen.sha256")
+    if any(suite.startswith("deterministic-") for suite in suites):
+        verify_inputs(ROOT, HERE / "deterministic-model.sha256")
     if (ROOT / "lean-toolchain").read_text().strip() != TOOLCHAIN:
         raise ValueError(f"Expected {TOOLCHAIN}")
     tool = args.tools.resolve()

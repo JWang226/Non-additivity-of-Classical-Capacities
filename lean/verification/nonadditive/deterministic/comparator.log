@@ -1,0 +1,24 @@
+info: verification: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+⚠ [2/6] Built ChallengeDeterministicGaps (10s)
+warning: ChallengeDeterministicGaps.lean:11:8: declaration uses `sorry`
+⚠ [3/6] Built ChallengeDeterministicSeparation (10s)
+warning: ChallengeDeterministicSeparation.lean:11:8: declaration uses `sorry`
+⚠ [4/6] Built ChallengeDeterministicReadout (10s)
+warning: ChallengeDeterministicReadout.lean:11:8: declaration uses `sorry`
+✔ [5/6] Built Challenge (3.0s)
+Build completed successfully (6 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths, Nonadditivity.DeterministicCatalogue.explicit_measured_gap, Nonadditivity.DeterministicCatalogue.explicit_three_gaps, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Challenge
+Building Solution
+✔ [2/6] Built SolutionDeterministicReadout (7.3s)
+✔ [3/6] Built SolutionDeterministicGaps (7.3s)
+✔ [4/6] Built SolutionDeterministicSeparation (7.4s)
+✔ [5/6] Built Solution (4.2s)
+Build completed successfully (6 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths, Nonadditivity.DeterministicCatalogue.explicit_measured_gap, Nonadditivity.DeterministicCatalogue.explicit_three_gaps, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

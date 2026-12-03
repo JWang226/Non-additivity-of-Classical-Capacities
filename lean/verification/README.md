@@ -1,6 +1,6 @@
 # Verification with Comparator and nanoda
 
-The current replay and manifests are in [nonadditive/sm-current](nonadditive/sm-current). Earlier receipts and transcripts retain the declaration names and hashes recorded by the verifiers at the time.
+The replay and manifests for the explicit family are in [nonadditive/deterministic](nonadditive/deterministic). The [admissible-form suite](nonadditive/sm-current) covers the earlier construction. Earlier receipts and transcripts retain the declaration names and hashes recorded by the verifiers at the time.
 
 The Nonadditive suite checks the physically specified mask and dilation channels, the classical information of the Bell measurement, the probability of a successful draw at every sufficiently large even size, the uniform shortfall at independent blocklengths, and the three extensive gaps. The six Nonadditive challenges import the pinned quantum model and mathlib. Each spells out the expected channel law and register types independently of the submitted proof modules. The two original frozen theorem statements retain their earlier hashes. [Nonadditive receipts and transcripts](nonadditive/admissible/receipts.json) · [Frozen statement digests](frozen.sha256) · [Historical end-to-end receipts](strict-receipts.json)
 
@@ -24,6 +24,18 @@ Each compiled Nonadditive run saves the sorted SHA-256 manifests of the working 
 The standalone comparator is pinned to commit `1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6` for Lean 4.30. Its upstream lockfile pins lean4export and Lean4Checker. Set `COMPARATOR_DIR` to reuse a matching built checkout. [Pinned Comparator source and documentation](https://github.com/leanprover/comparator/tree/1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6)
 
 The [archived manuscript receipt](nonadditive/manuscript/receipts.json) binds the TeX digest at verification time to the eight-target replay. The [formal–informal correspondence](../../PROOF-PATH.md#formal-informal-correspondence) identifies the Lean corollary in manuscript units and the proof differences.
+
+## Deterministic catalogue
+
+From the Lean project directory, build the public package and run the frozen S16 challenge with both kernels.
+
+```sh
+lake build +CapacityGap
+python3 verification/check.py deterministic-catalogue --compiled --nanoda
+python3 verification/check.py deterministic-blocks --compiled --nanoda
+```
+
+The first suite compares three frozen statements for the same ordered pair. They bound all independent blocklengths, give the mutual information of the Bell measurement, and bound the capacity, Holevo and minimum-output-entropy gaps. The suite pins the local definitions used by all three statements. Its only mathematical hypotheses on the parameters are primality, the lower bound on $\ln p$, and the stated size cutoff. The second suite compares four intermediate statements covering the bad-form frequency, heterogeneous Weyl moment, averaged row contradiction, and exceptional-output estimate. The vendored model uses HSW regularization. [Frozen end-to-end statement](DeterministicSeparationChallenge.lean) · [End-to-end receipt](nonadditive/deterministic/receipts.json) · [Intermediate receipt](nonadditive/deterministic/blocks-receipts.json)
 
 ## Independent kernel replay with nanoda
 

@@ -1,0 +1,43 @@
+{
+  "suite": "sm-bits",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.Verification.smRowQueryBits",
+    "Nonadditivity.SMRows.bitConstants",
+    "Nonadditivity.SMRows.numericalLowerBound_bits",
+    "Nonadditivity.SMRows.bitRateLimits",
+    "Nonadditivity.SMRows.equationNine_bits",
+    "Nonadditivity.Verification.smRowAdmissibleSeparation",
+    "Nonadditivity.Verification.smRowAdmissibleSeparationBits"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "ea46b70f3591a7522885c0e310eadd3cc402d0dc9df9ab6d9337c9e3c60f8849",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "1a71134ed3cd7a22b84ea5e76a72f9ab47cee1a48cfab664154e8b2254314d13",
+  "compiled_proof_library_sha256": "b30857f55e3782dae761c7705578e3eed639ceec9d33dc0bfe245379ab6a7569",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "path": "PRL.tex",
+    "sha256": "45a38d72f767c9689deca8b799d4a570595b670b61b6c0c43bbb6a374b83e6fc"
+  },
+  "verified_utc": "2026-12-02T08:14:47.940700+00:00",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "verifier_command": "python3 verification/check.py sm-bits --compiled --nanoda",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "frozen_challenges": {
+    "SMRowBitsChallenge.lean": "9f2eedba9e7754bca1a8514d5360c072999915896bb5e04035e797f3feda097d",
+    "SMBitEstimatesChallenge.lean": "da7c911bd47c150a48c8afbebc4850e404ab6f55ee225ecf7b10c23f5df31986",
+    "SMEquationNineChallenge.lean": "bdbed997fd3b5ac598843b629e2f23e0c46b74e2c4b7cafdeb0ca73713fd362b",
+    "SMRowSeparationChallenge.lean": "f8f675bc24432e069fae8399e51d30ecbe17bdeb2146aab59f6b13a1673b0184",
+    "SMSeparationBitsChallenge.lean": "d44c35f38efc712cca626f2417243baee546eea5dc20e2c741c0b1abf9b8fc49"
+  }
+}

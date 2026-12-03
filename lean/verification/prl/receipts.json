@@ -1,0 +1,121 @@
+{
+  "manuscript": {
+    "path": "solution_prl_combined.tex",
+    "sha256": "9706c03c199ec85c6023b9beebe033910a7ba2b87ef4d4003051a75994388d37"
+  },
+  "verification_completed_utc": "2026-11-30T08:38:33.816820+00:00",
+  "source_base_commit": "6be148e9eea6eed3e0b46f6810bf49f8a54c3e6e",
+  "source_identity": "Working tree at the successful Lake build. Project proof-source paths and hashes are recorded in proof-sources.sha256.",
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "host": "Darwin arm64, local macOS sandbox-exec adapter",
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "lean4export_revision": "a3e35a584f59b390667db7269cd37fca8575e4bf",
+  "lean4checker_revision": "b7398199245524275543dec6113229c9bb4902e5",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_version": "0.4.32",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "trusted_input_hashes": {
+    "check.py": "75f19a61c5faf885029a5a2113761dda72867d484bbfcf604332ea6539d36ca5",
+    "frozen.sha256": "8ef032074aaab0b39189ed8f8fd53bfd158d2a8c9086ee6a808f56bc1867b77c",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "package-pins.json": "8e9d32a3804662a277e90c1b5d23a36ef9584bbf5a97ca157977e6270f877673",
+    "macos-landrun": "64c70e15a249faacdf91c00eccfc261f8886d4d5745607a3275bfc4e2bc0b38c"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "targets": [
+    {
+      "suite": "main",
+      "production_declaration": "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "comparator_declaration": "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "challenge": "MainChallenge.lean",
+      "challenge_sha256": "f5533ba71bd0d9cc4c7d57196e81576ca1aedecdb7d72b2a57b696c0e3cc3c43"
+    },
+    {
+      "suite": "strict",
+      "production_declaration": "Nonadditivity.fixedMaskEntropyShortfall",
+      "comparator_declaration": "Nonadditivity.fixedMaskEntropyShortfall",
+      "challenge": "StrictShortfallChallenge.lean",
+      "challenge_sha256": "8ebb76824fd4ddab49e282dc9930b87fda0e5c65f545cfd0829233e591ca84ea"
+    },
+    {
+      "suite": "prl",
+      "production_declaration": "Nonadditivity.prlDilationSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlDilationSeparation",
+      "challenge": "PRLDilationChallenge.lean",
+      "challenge_sha256": "862ce62177c4e5bfe8366ac6c89f3bfa0901d9d0e0014715ae1cb394f2abff36"
+    },
+    {
+      "suite": "prl-typical",
+      "production_declaration": "Nonadditivity.prlTypicalDilationSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlTypicalDilationSeparation",
+      "challenge": "PRLTypicalChallenge.lean",
+      "challenge_sha256": "e35ab85acc36069460ed1a3a3b8e6074bf66fa8ef60ba73c05a721b863f6bbc3"
+    },
+    {
+      "suite": "prl-scaling",
+      "production_declaration": "Nonadditivity.prlExtensiveGaps",
+      "comparator_declaration": "Nonadditivity.Verification.prlExtensiveGaps",
+      "challenge": "PRLScalingChallenge.lean",
+      "challenge_sha256": "f2bebfb74d9f596c78259a79819f7470d207e4ed84667a620a6ab336aff7c37d"
+    },
+    {
+      "suite": "prl-form-scaling",
+      "production_declaration": "Nonadditivity.prlTypicalExtensiveGaps",
+      "comparator_declaration": "Nonadditivity.Verification.prlTypicalExtensiveGaps",
+      "challenge": "PRLFormScalingChallenge.lean",
+      "challenge_sha256": "48107d51d051c8dd5d44955b42e9f0eb67a37fca44f0cca78f4c5d093be8b9fe"
+    },
+    {
+      "suite": "prl-measured",
+      "production_declaration": "Nonadditivity.prlMeasuredSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlMeasuredSeparation",
+      "challenge": "PRLMeasuredChallenge.lean",
+      "challenge_sha256": "bb7400bde0dd701069b94fe0905a530c75f943a8536c64d4439a22084a71d97d"
+    }
+  ],
+  "run": {
+    "suite": "prl-release",
+    "control": null,
+    "compiled_submission": true,
+    "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+    "compared_names": [
+      "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "Nonadditivity.fixedMaskEntropyShortfall",
+      "Nonadditivity.Verification.prlDilationSeparation",
+      "Nonadditivity.Verification.prlTypicalDilationSeparation",
+      "Nonadditivity.Verification.prlExtensiveGaps",
+      "Nonadditivity.Verification.prlTypicalExtensiveGaps",
+      "Nonadditivity.Verification.prlMeasuredSeparation"
+    ],
+    "comparator_exit": 0,
+    "log_sha256": "6a391457658f2ea1b72eaed1d81ed94ecf5ef59aa988c4b0d4b468aad5f33671",
+    "lean_kernel_accepted": true,
+    "workspace_proof_source_sha256": "a0988b6693089e0561063e63e50a8db1fdb7e63befc2d29cbca6d413566ff2c9",
+    "compiled_proof_library_sha256": "92202bd87efd7f14b424d7237ca61697ae35547f63329567061b489aba2ae26a",
+    "nanoda_accepted": true,
+    "run_id": "prl-release-tai6gu3z",
+    "log": "prl-release.log"
+  },
+  "negative_control": {
+    "suite": "prl",
+    "control": "reference",
+    "compiled_submission": true,
+    "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+    "compared_names": [
+      "Nonadditivity.Verification.prlDilationSeparation"
+    ],
+    "comparator_exit": 1,
+    "log_sha256": "d79b4079f0ee3c3c625fdece4a12e38f0d0d6e6218d2932033cf4e2fdd957524",
+    "lean_kernel_accepted": false,
+    "workspace_proof_source_sha256": "a0988b6693089e0561063e63e50a8db1fdb7e63befc2d29cbca6d413566ff2c9",
+    "compiled_proof_library_sha256": "92202bd87efd7f14b424d7237ca61697ae35547f63329567061b489aba2ae26a",
+    "run_id": "prl-wt_dgogd",
+    "log": "reference-control.log"
+  }
+}

@@ -9,8 +9,7 @@ namespace Nonadditivity.SprinkledTrials
 open QIT Entropy Channels LocalChart PhysicalSprinkling SprinkledGeometry SprinkledMask
 open Finset SchurRectangle
 open scoped Classical Matrix MatrixOrder ComplexOrder
-variable {p g n : ℕ} [Fact p.Prime] (A : LocalChart.Chart p g)
-local notation "m" => (2*g^2)
+variable {p m n : ℕ} [Fact p.Prime] (A : RecoveryFrame p m)
 local notation "Mask" => Fin (n*m)→Bool
 local notation "Mat" => CMatrix (Fin n→A.R)
 
@@ -47,7 +46,7 @@ private theorem missing_row (b c : Mask) (k : Fin (n*m)) (h : joinMask (coreMask
 
 /-- The conclusion uses the original physical masks and arbitrary state
 on all n channel uses, using the fixed one-use chart's actual list guarantees. -/
-theorem estimate (hg : 0<g) (ρ : DensityMatrix (Fin n→A.R)) (b c : Mask)
+theorem estimate (hm : 0<m) (ρ : DensityMatrix (Fin n→A.R)) (b c : Mask)
     (P : Fin (n*m) → Mat) (k H ω : ℝ) (hk : 0<k) (hH : 1≤H) (hω : 0≤ω)
     (smallH : Real.log H≤Real.log (p:ℝ)/2) (Hk : (p:ℝ)*k=H*Real.exp ω)
     (tests : ∀ i, coreMask A b i=false → 0≤P i ∧ P i≤1 ∧
@@ -64,7 +63,7 @@ theorem estimate (hg : 0<g) (ρ : DensityMatrix (Fin n→A.R)) (b c : Mask)
       0≤rejection A z (P i) k ∧ rejection A z (P i) k≤1) ∧
     (deficit (A.system n) ρ mask-deficit (A.system n) ρ base)/3 ≤
       (sites base).card*L-2*deficit (A.system n) ρ base +
-      ((n:ℝ)*((Real.log 2/3)*(200*wordBound p))+(n:ℝ)*(((78:ℝ)/10/L)*((m:ℕ):ℝ))*(ω+Real.log 2)+
+      ((n:ℝ)*((Real.log 2/3)*(200*(A.wordCount:ℝ)))+(n:ℝ)*(((78:ℝ)/10/L)*((m:ℕ):ℝ))*(ω+Real.log 2)+
         49*(∑ i,if mask i then 0 else rejection A z (P i) k) +
         ((SprinkledRecovery.regularBlocks A b c)ᶜ.card:ℝ)*(((m:ℕ):ℝ)*L/3)) := by
   let csr := idx A b c 0
@@ -80,12 +79,12 @@ theorem estimate (hg : 0<g) (ρ : DensityMatrix (Fin n→A.R)) (b c : Mask)
   let reg := SprinkledRecovery.regularBlocks A b c
   let L := Real.log (p:ℝ)
   have hLp : 0<L := Real.log_pos <| by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hBp : 0<wordBound p := pow_pos (Nat.cast_pos.mpr (Fact.out : p.Prime).pos) _
+  have hBp : 0<(A.wordCount:ℝ) := Nat.cast_pos.mpr A.wordCount_pos
   have prop (j : Fin n) (i : Fin (q j)) := tests (loc j i) (row_false A b c j i)
   have sizes (j : Fin n) (hj : j∈reg) : 0<q j ∧
       (dcount j:ℝ) ≤ ((78:ℝ)/10/L)*((m:ℕ):ℝ) ∧ (dcount j:ℝ)*(3*L/q j)≤49 := by
     simpa only [SprinkledRecovery.V,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]
-      using SprinkledRecovery.sizes A b c hg hLp j hj
+      using SprinkledRecovery.sizes A b c hm hLp j hj
   obtain ⟨err,interval,hit,book⟩ := PerMaskRecovery.per_mask A.J
     (ChartCore.matrix_isAlt A.J A.two_ne_zero) A.regular_form A.two_ne_zero A.physical A.cardinality
     ρ base mask ccount dcount q csr col row (disjoint A b c)
@@ -94,7 +93,7 @@ theorem estimate (hg : 0<g) (ρ : DensityMatrix (Fin n→A.R)) (b c : Mask)
     (local_core A b c) (core_eq A b c) (enlarged A b c)
     (fun j i => P (loc j i)) k hk (fun j i => ⟨(prop j i).1,(prop j i).2.1⟩)
     (fun j i => (prop j i).2.2.2) (fun j i => (prop j i).2.2.1)
-    reg L (wordBound p) H ω ((78:ℝ)/10/L) rfl hLp hBp hH hω (by positivity) smallH Hk
+    reg L (A.wordCount:ℝ) H ω ((78:ℝ)/10/L) rfl hLp hBp hH hω (by positivity) smallH Hk
     (fun j hj => (sizes j hj).1) (fun j hj => (sizes j hj).2.1) (fun j hj => (sizes j hj).2.2)
     (fun j hj => SprinkledRecovery.recover A b c j hj)
   have ident (j : Fin n) (i : Fin (q j)) : err j i=rejection A z (P (loc j i)) k := by

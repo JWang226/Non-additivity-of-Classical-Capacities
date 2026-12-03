@@ -1,0 +1,63 @@
+info: verification: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+⚠ [2/17] Built ChallengeStrictShortfall (50s)
+warning: ChallengeStrictShortfall.lean:13:8: declaration uses `sorry`
+⚠ [3/17] Built ChallengeMain (50s)
+warning: ChallengeMain.lean:7:8: declaration uses `sorry`
+⚠ [4/17] Built ReferencePRLDilation (50s)
+warning: ReferencePRLDilation.lean:13:8: declaration uses `sorry`
+⚠ [5/17] Built ReferencePRLScaling (50s)
+warning: ReferencePRLScaling.lean:12:8: declaration uses `sorry`
+⚠ [6/17] Built ReferencePRLFormScaling (50s)
+warning: ReferencePRLFormScaling.lean:15:8: declaration uses `sorry`
+⚠ [7/17] Built ReferencePRLMeasured (50s)
+warning: ReferencePRLMeasured.lean:14:8: declaration uses `sorry`
+⚠ [8/17] Built ReferencePRLTypical (50s)
+warning: ReferencePRLTypical.lean:15:8: declaration uses `sorry`
+⚠ [9/17] Built ReferencePRLAdmissible (51s)
+warning: ReferencePRLAdmissible.lean:145:8: declaration uses `sorry`
+⚠ [10/17] Built ChallengePRLDilation (18s)
+warning: ChallengePRLDilation.lean:2:8: declaration uses `sorry`
+⚠ [11/17] Built ChallengePRLTypical (18s)
+warning: ChallengePRLTypical.lean:2:8: declaration uses `sorry`
+⚠ [12/17] Built ChallengePRLAdmissible (18s)
+warning: ChallengePRLAdmissible.lean:2:8: declaration uses `sorry`
+⚠ [13/17] Built ChallengePRLScaling (18s)
+warning: ChallengePRLScaling.lean:2:8: declaration uses `sorry`
+⚠ [14/17] Built ChallengePRLFormScaling (18s)
+warning: ChallengePRLFormScaling.lean:2:8: declaration uses `sorry`
+⚠ [15/17] Built ChallengePRLMeasured (18s)
+warning: ChallengePRLMeasured.lean:2:8: declaration uses `sorry`
+✔ [16/17] Built Challenge (7.5s)
+Build completed successfully (17 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.unassistedClassicalCapacitySeparation, Nonadditivity.fixedMaskEntropyShortfall, Nonadditivity.Verification.prlDilationSeparation, Nonadditivity.Verification.prlTypicalDilationSeparation, Nonadditivity.Verification.prlAdmissibleDilationSeparation, Nonadditivity.Verification.prlExtensiveGaps, Nonadditivity.Verification.prlTypicalExtensiveGaps, Nonadditivity.Verification.prlMeasuredSeparation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Challenge
+Building Solution
+⚠ [2/17] Replayed ReferencePRLDilation
+warning: ReferencePRLDilation.lean:13:8: declaration uses `sorry`
+⚠ [3/17] Replayed ReferencePRLTypical
+warning: ReferencePRLTypical.lean:15:8: declaration uses `sorry`
+⚠ [4/17] Replayed ReferencePRLAdmissible
+warning: ReferencePRLAdmissible.lean:145:8: declaration uses `sorry`
+⚠ [5/17] Replayed ReferencePRLScaling
+warning: ReferencePRLScaling.lean:12:8: declaration uses `sorry`
+⚠ [6/17] Replayed ReferencePRLFormScaling
+warning: ReferencePRLFormScaling.lean:15:8: declaration uses `sorry`
+⚠ [7/17] Replayed ReferencePRLMeasured
+warning: ReferencePRLMeasured.lean:14:8: declaration uses `sorry`
+✔ [8/17] Built SolutionMain (62s)
+✔ [9/17] Built SolutionStrictShortfall (62s)
+✔ [10/17] Built SolutionPRLDilation (63s)
+✔ [11/17] Built SolutionPRLScaling (63s)
+✔ [12/17] Built SolutionPRLMeasured (63s)
+✔ [13/17] Built SolutionPRLTypical (63s)
+✔ [14/17] Built SolutionPRLAdmissible (63s)
+✔ [15/17] Built SolutionPRLFormScaling (63s)
+✔ [16/17] Built Solution (6.6s)
+Build completed successfully (17 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.unassistedClassicalCapacitySeparation, Nonadditivity.fixedMaskEntropyShortfall, Nonadditivity.Verification.prlDilationSeparation, Nonadditivity.Verification.prlTypicalDilationSeparation, Nonadditivity.Verification.prlAdmissibleDilationSeparation, Nonadditivity.Verification.prlExtensiveGaps, Nonadditivity.Verification.prlTypicalExtensiveGaps, Nonadditivity.Verification.prlMeasuredSeparation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

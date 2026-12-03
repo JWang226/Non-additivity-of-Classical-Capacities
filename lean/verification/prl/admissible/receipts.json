@@ -1,0 +1,129 @@
+{
+  "manuscript": {
+    "path": "solution_prl_combined.tex",
+    "sha256": "a0726c116e037d54402c6f2c41c5351907d5761f047e6f602cdcd50a99227d15"
+  },
+  "verification_completed_utc": "2026-11-30T18:45:04.004135+00:00",
+  "source_base_commit": "6be148e9eea6eed3e0b46f6810bf49f8a54c3e6e",
+  "source_identity": "Working tree at the successful Lake build. Project proof-source paths and hashes are recorded in proof-sources.sha256.",
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "host": "Darwin arm64, local macOS sandbox-exec adapter",
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "lean4export_revision": "a3e35a584f59b390667db7269cd37fca8575e4bf",
+  "lean4checker_revision": "b7398199245524275543dec6113229c9bb4902e5",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_version": "0.4.32",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "trusted_input_hashes": {
+    "check.py": "0811597d7f518c07998034603305877f12b79facd1fba571e041c9c5930581d1",
+    "frozen.sha256": "0010633f137fef9e5a0735dbe7a3326d753fd354c94d759d160c86ad4dd3457a",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "package-pins.json": "8e9d32a3804662a277e90c1b5d23a36ef9584bbf5a97ca157977e6270f877673",
+    "macos-landrun": "64c70e15a249faacdf91c00eccfc261f8886d4d5745607a3275bfc4e2bc0b38c"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "targets": [
+    {
+      "suite": "main",
+      "production_declaration": "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "comparator_declaration": "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "challenge": "MainChallenge.lean",
+      "challenge_sha256": "f5533ba71bd0d9cc4c7d57196e81576ca1aedecdb7d72b2a57b696c0e3cc3c43"
+    },
+    {
+      "suite": "strict",
+      "production_declaration": "Nonadditivity.fixedMaskEntropyShortfall",
+      "comparator_declaration": "Nonadditivity.fixedMaskEntropyShortfall",
+      "challenge": "StrictShortfallChallenge.lean",
+      "challenge_sha256": "8ebb76824fd4ddab49e282dc9930b87fda0e5c65f545cfd0829233e591ca84ea"
+    },
+    {
+      "suite": "prl",
+      "production_declaration": "Nonadditivity.prlDilationSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlDilationSeparation",
+      "challenge": "PRLDilationChallenge.lean",
+      "challenge_sha256": "862ce62177c4e5bfe8366ac6c89f3bfa0901d9d0e0014715ae1cb394f2abff36"
+    },
+    {
+      "suite": "prl-typical",
+      "production_declaration": "Nonadditivity.prlTypicalDilationSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlTypicalDilationSeparation",
+      "challenge": "PRLTypicalChallenge.lean",
+      "challenge_sha256": "e35ab85acc36069460ed1a3a3b8e6074bf66fa8ef60ba73c05a721b863f6bbc3"
+    },
+    {
+      "suite": "prl-admissible",
+      "production_declaration": "Nonadditivity.prlAdmissibleDilationSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlAdmissibleDilationSeparation",
+      "challenge": "PRLAdmissibleChallenge.lean",
+      "challenge_sha256": "dc43999ce9601ebb44c5696892cf6341a6775bfb2c7149f182170ad1efeba031"
+    },
+    {
+      "suite": "prl-scaling",
+      "production_declaration": "Nonadditivity.prlExtensiveGaps",
+      "comparator_declaration": "Nonadditivity.Verification.prlExtensiveGaps",
+      "challenge": "PRLScalingChallenge.lean",
+      "challenge_sha256": "f2bebfb74d9f596c78259a79819f7470d207e4ed84667a620a6ab336aff7c37d"
+    },
+    {
+      "suite": "prl-form-scaling",
+      "production_declaration": "Nonadditivity.prlTypicalExtensiveGaps",
+      "comparator_declaration": "Nonadditivity.Verification.prlTypicalExtensiveGaps",
+      "challenge": "PRLFormScalingChallenge.lean",
+      "challenge_sha256": "48107d51d051c8dd5d44955b42e9f0eb67a37fca44f0cca78f4c5d093be8b9fe"
+    },
+    {
+      "suite": "prl-measured",
+      "production_declaration": "Nonadditivity.prlMeasuredSeparation",
+      "comparator_declaration": "Nonadditivity.Verification.prlMeasuredSeparation",
+      "challenge": "PRLMeasuredChallenge.lean",
+      "challenge_sha256": "bb7400bde0dd701069b94fe0905a530c75f943a8536c64d4439a22084a71d97d"
+    }
+  ],
+  "run": {
+    "suite": "prl-release",
+    "control": null,
+    "compiled_submission": true,
+    "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+    "compared_names": [
+      "Nonadditivity.unassistedClassicalCapacitySeparation",
+      "Nonadditivity.fixedMaskEntropyShortfall",
+      "Nonadditivity.Verification.prlDilationSeparation",
+      "Nonadditivity.Verification.prlTypicalDilationSeparation",
+      "Nonadditivity.Verification.prlAdmissibleDilationSeparation",
+      "Nonadditivity.Verification.prlExtensiveGaps",
+      "Nonadditivity.Verification.prlTypicalExtensiveGaps",
+      "Nonadditivity.Verification.prlMeasuredSeparation"
+    ],
+    "comparator_exit": 0,
+    "log_sha256": "00294f8b34a0611720a363b86d96b0f77a6f0affb7647ebb597ff456f8555bd6",
+    "lean_kernel_accepted": true,
+    "workspace_proof_source_sha256": "a10c9e1d2965bc994cbcc0239db47875eeca70a6c2da9b8b3c03789041a5a47f",
+    "compiled_proof_library_sha256": "c6295c9c12c42f33061d63f83119fb671b39ca61f8415e4a37dd5261c1736042",
+    "nanoda_accepted": true,
+    "run_id": "prl-release-phos87q5",
+    "log": "prl-release.log"
+  },
+  "negative_control": {
+    "suite": "prl-admissible",
+    "control": "reference",
+    "compiled_submission": true,
+    "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+    "compared_names": [
+      "Nonadditivity.Verification.prlAdmissibleDilationSeparation"
+    ],
+    "comparator_exit": 1,
+    "log_sha256": "4f22780978c33516211bb42a15b96a2e39d5e7910f285e5271b0404947e39d95",
+    "lean_kernel_accepted": false,
+    "workspace_proof_source_sha256": "a10c9e1d2965bc994cbcc0239db47875eeca70a6c2da9b8b3c03789041a5a47f",
+    "compiled_proof_library_sha256": "c6295c9c12c42f33061d63f83119fb671b39ca61f8415e4a37dd5261c1736042",
+    "run_id": "prl-admissible-bynledp3",
+    "log": "reference-control.log"
+  }
+}

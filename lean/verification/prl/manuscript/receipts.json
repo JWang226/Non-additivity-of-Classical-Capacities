@@ -1,0 +1,39 @@
+{
+  "suite": "prl-release",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.unassistedClassicalCapacitySeparation",
+    "Nonadditivity.fixedMaskEntropyShortfall",
+    "Nonadditivity.Verification.prlDilationSeparation",
+    "Nonadditivity.Verification.prlTypicalDilationSeparation",
+    "Nonadditivity.Verification.prlAdmissibleDilationSeparation",
+    "Nonadditivity.Verification.prlExtensiveGaps",
+    "Nonadditivity.Verification.prlTypicalExtensiveGaps",
+    "Nonadditivity.Verification.prlMeasuredSeparation"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "4abbf7628de3ddd4490cc97a8f93862b53de3e516d71cab5b755f488dc8ef9be",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "9f452cca55270186ec13ff954d6759b893d00ebe764605bf97352d46a7d1d589",
+  "compiled_proof_library_sha256": "e74edd731df69dc392d142c6898939b30ea12386a94e5b58f80aac41d487e246",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "path": "PRL.tex",
+    "sha256": "18c04a5d02a9e29872d550f1ab33cb3a60f509f0223b0c984f298ef11222084c"
+  },
+  "derived_theorem": {
+    "name": "Nonadditivity.prlManuscriptSeparation",
+    "module": "CapacityGap.PRLManuscript",
+    "checks": [
+      "lake build CapacityGap",
+      "lake env lean FinalCheck.lean"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "suite": "sm-current",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.SMContactRates.retention_half",
+    "Nonadditivity.SMContactRates.secant_loss",
+    "Nonadditivity.SMContactRates.enlarged_secant",
+    "Nonadditivity.SMContactRates.stationary_taylor",
+    "Nonadditivity.SMContactRates.collision_loss",
+    "Nonadditivity.Verification.completedMaskTest",
+    "Nonadditivity.Verification.smCurrentRow",
+    "Nonadditivity.SMRows.equationNine_current",
+    "Nonadditivity.Verification.smRowAdmissibleSeparationBits"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "256a6220c027c64bc9b1102939a7c31e1a08ecf15f54fc0a1a54253847286da3",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "38ed8290cdb482f59ae7c2c871876b038fbb3268760396bb60714d25b8788bbe",
+  "compiled_proof_library_sha256": "13d20fc4b51d6645afd090f3d5213bcd00ef769de3a122504d16c46775499d0b",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "title": "Classical capacity of quantum channels is extensively superadditive",
+    "sha256": "59409bc5232dbc708d4b5348bbccf581403e2d25f85ae7d33f969ba3b5d06974"
+  },
+  "verified_utc": "2026-12-03T08:48:53.900315+00:00",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "verifier_command": "python3 verification/check.py sm-current --compiled --nanoda",
+  "frozen_challenges": {
+    "SMContactRatesChallenge.lean": "6e6d15dc6212c60db075a535a4f3040856f05050b692f96ab9655ad99fac484d",
+    "SMCoreTestChallenge.lean": "e584e230ef10aafdd8ebed006caf22610fb2fd79f5f14fb3051781284eb4d585",
+    "SMCurrentRowChallenge.lean": "4834002e34459ab6ba739fc2b9370efe49825f86ef9b7bd43ed80cfa5a491287",
+    "SMCurrentNineChallenge.lean": "4263faf0b4bb4cdcc804300c2c3bf8415363a05d10094810760c85db63b59b0c",
+    "SMSeparationBitsChallenge.lean": "d44c35f38efc712cca626f2417243baee546eea5dc20e2c741c0b1abf9b8fc49"
+  },
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "comparator_log": "comparator.log",
+  "proof_path": {
+    "command": "lake env lean verification/SMRowPath.lean",
+    "output": "proof-path.log",
+    "sha256": "2f5d00488a7a61462f718406c7b9201262ca5794ed8c2915220093fd7c7746d9"
+  }
+}

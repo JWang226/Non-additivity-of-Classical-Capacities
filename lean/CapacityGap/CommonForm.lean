@@ -51,7 +51,9 @@ private theorem mass_lt_one (p k : ℕ) (hp : 512 ≤ p) (hk : 0 < k) :
       (8:ℝ)^m/(p:ℝ)^(k*k) + ((p:ℝ)+1)/(p:ℝ)^2 < 1
   linarith
 
-private theorem ambient_nullity_le {K ι : Type*} [Field K] [Fintype ι] [LinearOrder ι]
+/-- Restricting a supported radical vector to the mask gives an injection into the
+radical of the principal submatrix. -/
+theorem ambient_nullity_le {K ι : Type*} [Field K] [Fintype ι] [LinearOrder ι]
     (J : UpperPairs ι → K) (s : Finset ι) :
     Module.finrank K (CoreCompletion.radical (ChartCore.matrix J).toBilin'
       (CoreCompletion.maskSpan (Pi.basisFun K ι) s)) ≤

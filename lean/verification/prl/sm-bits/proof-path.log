@@ -1,0 +1,26 @@
+Reached Nonadditivity.PRLList.mean_answer_entropy
+Reached Nonadditivity.SMUniformRows.independent_rows_difference
+Reached Nonadditivity.SMUniformRows.freshRow_transcripts
+Reached Nonadditivity.SMUniformRows.transcript_entropy_lower
+Reached Nonadditivity.SMUniformRows.transcript_conditional_le
+Reached QIT.State.conditionalEntropy_concave
+Reached QIT.State.condMutualInfoABGivenC_nonneg
+Reached Nonadditivity.SMUniformRows.transcript_information
+Reached Nonadditivity.SMUniformRows.tested_fiber
+Reached Nonadditivity.SMUniformRows.uniform_support_information
+Reached Nonadditivity.SMRows.prefix_mixture
+Reached Nonadditivity.Dilation.FormRates.toBits
+Reached Nonadditivity.SMRows.word_information
+Reached Nonadditivity.SMRows.block_information
+Reached Nonadditivity.SMPhysicalRows.fourier_record
+Reached Nonadditivity.SMPhysicalRows.physical_jensen
+Reached Nonadditivity.SMPhysicalRows.near_records
+Reached Nonadditivity.SMPhysicalRows.record_lower_cofinal
+Reached Nonadditivity.SMRows.numericalLowerBound
+Reached Nonadditivity.SMRows.numericalLowerBound_bits
+Reached Nonadditivity.SMRows.bitRateLimits
+Reached Nonadditivity.SMRows.bitConstants
+Reached Nonadditivity.SMPhysicalRows.near_information_bits
+Reached Nonadditivity.SMPhysicalRows.no_near_sequence
+Reached Nonadditivity.SMRowShortfall.uniform_frames
+Checked the proof dependencies of Nonadditivity.smRowAdmissibleSeparation_bits

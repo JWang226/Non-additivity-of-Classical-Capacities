@@ -5,10 +5,9 @@ noncomputable section
 namespace Nonadditivity.SprinkledRecovery
 open Finset RandomForm ColorGeometry SprinkledGeometry SchurRectangle LocalChart
 open scoped Classical Matrix
-variable {p g n : ℕ} [Fact p.Prime] (A : LocalChart.Chart p g)
-local notation "m" => (2*g^2)
+variable {p m n : ℕ} [Fact p.Prime] (A : RecoveryFrame p m)
 local notation "Mask" => Fin (n*m) → Bool
-variable (b c : Fin (n*(2*g^2)) → Bool)
+variable (b c : Fin (n*m) → Bool)
 
 abbrev V (j : Fin n) := Fin (positions (color A b c j) 1).card → ZMod p
 abbrev q (j : Fin n) := (positions (color A b c j) 2).card
@@ -37,7 +36,7 @@ theorem recover (j : Fin n) (hj : j ∈ regularBlocks A b c) (Z : Fin (q A b c j
     (hZ : ∀ i,((Z i).card:ℝ) ≤ Real.exp (7*Real.log (p:ℝ)/8)) :
     ((univ.filter fun x : V A b c j =>
       (9:ℝ)/100*(q A b c j) ≤ (univ.filter fun i => parity A b c j i x∈Z i).card).card:ℝ) ≤
-      (p:ℝ)^⌈300*(p:ℝ)/Real.log (p:ℝ)⌉₊ := by
+      (A.wordCount : ℝ) := by
   let a := color A b c j
   have hpos : (0:ℝ)<p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hZ' (i) : (Z i).card ≤ ⌈(p:ℝ)^((7:ℝ)/8)⌉₊ := by
@@ -45,7 +44,7 @@ theorem recover (j : Fin n) (hj : j ∈ regularBlocks A b c) (Z : Fin (q A b c j
     apply (hZ i).trans
     rw [show 7*Real.log (p:ℝ)/8 = Real.log (p:ℝ)*(7/8) by ring,←Real.rpow_def_of_pos hpos]
     exact Nat.le_ceil _
-  have h := ColorGeometry.lists a A.J _ _ (A.lists a (mem_filter.mp hj).2) Z hZ'
+  have h := A.lists a (mem_filter.mp hj).2 Z hZ'
   have eq : (univ.filter fun x : V A b c j => (9:ℝ)/100*(q A b c j) ≤ (univ.filter fun i => parity A b c j i x∈Z i).card) =
       (univ.filter fun x : V A b c j => (schur (idx A b c 2 j) (idx A b c 1 j) (idx A b c 0 j) A.J).toLin' x ∈
         ListRecovery.agreeing Z (scheme (ZMod p) a).threshold) := by
@@ -55,7 +54,7 @@ theorem recover (j : Fin n) (hj : j ∈ regularBlocks A b c) (Z : Fin (q A b c j
   rw [eq]
   exact_mod_cast h
 
-theorem sizes (hg : 0<g) (hL : 0<Real.log (p:ℝ)) (j : Fin n) (hj : j ∈ regularBlocks A b c) :
+theorem sizes (hm : 0<m) (hL : 0<Real.log (p:ℝ)) (j : Fin n) (hj : j ∈ regularBlocks A b c) :
     0<q A b c j ∧
       (Module.finrank (ZMod p) (V A b c j):ℝ) ≤ ((78:ℝ)/10/Real.log p)*((m:ℕ):ℝ) ∧
       (Module.finrank (ZMod p) (V A b c j):ℝ)*(3*Real.log p/(q A b c j:ℝ))≤49 := by

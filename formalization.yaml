@@ -2,25 +2,33 @@
 version: "v0.4"
 
 project:
-  name: "Nonadditivity of the unassisted classical capacity of quantum channels"
+  name: "Classical capacity of quantum channels is extensively superadditive"
   description: >-
-    A Lean 4 proof that a single pair of finite Kraus channels has one-use joint
-    Holevo information strictly above the sum of its individual regularized
-    Holevo capacities. The proof also establishes a strict entropy shortfall
-    uniform in blocklength for a fixed family of displacement unitaries.
+    A Lean 4 proof of classical-capacity separation for the PRL manuscript's
+    mask and random-dilation channels. A single draw fixes both channels for
+    all separate blocklengths. At each sufficiently large even size the proof
+    bounds the probability of success and the gaps in input and output qubits.
   authors:
     - "Nonadditivity repository contributors"
   license: "NOASSERTION"
 
 sources:
+  - title: "Classical capacity of quantum channels is extensively superadditive"
+    type: "original-proof"
+    id: "sha256:59409bc5232dbc708d4b5348bbccf581403e2d25f85ae7d33f969ba3b5d06974"
+    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14 and (S8)"
+    relationship: "formalizes"
+    note: >-
+      Manuscript by Jinzhao Wang. The quantitative theorem counts the forms
+      satisfying the stated admissibility conditions and bounds every such form.
+      PROOF-PATH.md maps the numbered statements to declarations and records proof differences.
   - title: "Nonadditivity of the unassisted classical capacity of quantum channels"
     type: "original-proof"
-    id: "solution.tex"
+    id: "sha256:7f67d95e65d475ec47aabfe7b287013b0b3dc2e700de5a98ba829ceafbb6df92"
     location: "Theorem 1 and its proof"
     relationship: "formalizes"
     note: >-
-      The repository manuscript leaves its author field blank. The contributors
-      listed under project are credited for the formalization.
+      Earlier uniform-subset construction and origin of the two original frozen challenges.
 
 related_formalizations:
   - id: "https://github.com/JWang226/Holevo-Additivity-Gap"
@@ -35,14 +43,119 @@ classification:
 
 status:
   scope: >-
-    Both qualitative endpoints hold for the actual finite-dimensional channels
-    and arbitrary positive tensor powers. The individual bounds cover entangled
-    inputs across channel uses. The quantitative challenge for a specified prime,
-    dimension threshold and numerical gap remains open.
+    Actual mask and multiplier Kraus channels, independent positive blocklengths
+    and entangled inputs, a uniform alternating-form probability bound at all
+    sufficiently large even sizes, and extensive capacity, Holevo and minimum
+    output entropy gaps. The earlier numerical challenge remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
+      file: "lean/CapacityGap/SMRowQuery.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMRows.equationNine_current"
+      file: "lean/CapacityGap/SMReportedBits.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.MaskIntersection.completed_mask_test"
+      file: "lean/CapacityGap/SMCoreTest.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMContactRates.retention_half"
+      file: "lean/CapacityGap/SMContactRates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMContactRates.secant_loss"
+      file: "lean/CapacityGap/SMContactRates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMContactRates.enlarged_secant"
+      file: "lean/CapacityGap/SMContactRates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMContactRates.stationary_taylor"
+      file: "lean/CapacityGap/SMContactRates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMContactRates.collision_loss"
+      file: "lean/CapacityGap/SMContactRates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.smRowAdmissibleSeparation_bits"
+      file: "lean/CapacityGap/SMSeparationBits.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.smRowAdmissibleSeparation"
+      file: "lean/CapacityGap/SMRowSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMBinWidth.spectral_mean_match"
+      file: "lean/CapacityGap/SMBinWidth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.SMRows.word_information"
+      file: "lean/CapacityGap/SMRowQuery.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlManuscriptSeparation"
+      file: "lean/CapacityGap/PRLManuscript.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlAdmissibleDilationSeparation"
+      file: "lean/CapacityGap/PRLAdmissible.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlAdmissibleExtensiveGaps"
+      file: "lean/CapacityGap/PRLAdmissible.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlMeasuredSeparation"
+      file: "lean/CapacityGap/PRLMeasured.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.Dilation.representation_readout"
+      file: "lean/CapacityGap/PRLReadout.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlTypicalDilationSeparation"
+      file: "lean/CapacityGap/PRLTypical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlTypicalExtensiveGaps"
+      file: "lean/CapacityGap/PRLScalingTypical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlDilationSeparation"
+      file: "lean/CapacityGap/PRLSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.prlExtensiveGaps"
+      file: "lean/CapacityGap/PRLScaling.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
     - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
       file: "lean/CapacityGap/CapacitySeparation.lean"
       sorry_count: 0
@@ -58,18 +171,68 @@ automation:
   methods:
     - method: "agent"
       framework: "OpenAI Codex"
-      tool_setup: "Research agents, Lean 4, Lake and leanprover/comparator."
+      tool_setup: "Research agents, Lean 4, Lake, leanprover/comparator and nanoda."
 
 fidelity:
   divergences: >-
-    The Lean proof chooses chart sizes m = 2g² and uses an additional-coordinate
-    retention probability of 15/ln(p). The manuscript considers even dimensions
-    and uses 100/ln(p). Both routes target a strictly positive gap for one finite
-    pair. Lean states the result in terms of regularized Holevo information.
+    The deterministic proof uses the manuscript's exact admissibility predicate.
+    The probability proof transfers the Weyl moment from square extensions
+    and separately counts forms failing each of the other conditions.
+    The recovery argument retains additional coordinates with probability
+    15/ln(p) in both proofs. The independent-row proof checks the manuscript’s auxiliary numerical estimates in bits.
+    Lean states the result in terms of regularized Holevo information.
     Its interpretation as operational unassisted capacity uses the
     Holevo–Schumacher–Westmoreland coding theorem outside this development.
 
 alignment:
+  - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
+    challenge: "lean/verification/SMCurrentRowChallenge.lean"
+    verifier_target: "sm-current-row"
+  - declaration: "Nonadditivity.SMRows.equationNine_current"
+    challenge: "lean/verification/SMCurrentNineChallenge.lean"
+    verifier_target: "sm-current-nine"
+  - declaration: "Nonadditivity.MaskIntersection.completed_mask_test"
+    challenge: "lean/verification/SMCoreTestChallenge.lean"
+    verifier_target: "sm-current-core"
+  - declaration: "Nonadditivity.SMContactRates.retention_half"
+    challenge: "lean/verification/SMContactRatesChallenge.lean"
+    verifier_target: "sm-current-rates"
+  - declaration: "Nonadditivity.SMContactRates.secant_loss"
+    challenge: "lean/verification/SMContactRatesChallenge.lean"
+    verifier_target: "sm-current-rates"
+  - declaration: "Nonadditivity.SMContactRates.enlarged_secant"
+    challenge: "lean/verification/SMContactRatesChallenge.lean"
+    verifier_target: "sm-current-rates"
+  - declaration: "Nonadditivity.SMContactRates.stationary_taylor"
+    challenge: "lean/verification/SMContactRatesChallenge.lean"
+    verifier_target: "sm-current-rates"
+  - declaration: "Nonadditivity.SMContactRates.collision_loss"
+    challenge: "lean/verification/SMContactRatesChallenge.lean"
+    verifier_target: "sm-current-rates"
+  - declaration: "Nonadditivity.smRowAdmissibleSeparation_bits"
+    challenge: "lean/verification/SMSeparationBitsChallenge.lean"
+    verifier_target: "sm-separation-bits"
+  - declaration: "Nonadditivity.SMRows.word_information_bits"
+    challenge: "lean/verification/SMRowBitsChallenge.lean"
+    verifier_target: "sm-row-bits"
+  - declaration: "Nonadditivity.prlAdmissibleDilationSeparation"
+    challenge: "lean/verification/PRLAdmissibleChallenge.lean"
+    verifier_target: "prl-admissible"
+  - declaration: "Nonadditivity.prlMeasuredSeparation"
+    challenge: "lean/verification/PRLMeasuredChallenge.lean"
+    verifier_target: "prl-measured"
+  - declaration: "Nonadditivity.prlTypicalDilationSeparation"
+    challenge: "lean/verification/PRLTypicalChallenge.lean"
+    verifier_target: "prl-typical"
+  - declaration: "Nonadditivity.prlTypicalExtensiveGaps"
+    challenge: "lean/verification/PRLFormScalingChallenge.lean"
+    verifier_target: "prl-form-scaling"
+  - declaration: "Nonadditivity.prlDilationSeparation"
+    challenge: "lean/verification/PRLDilationChallenge.lean"
+    verifier_target: "prl"
+  - declaration: "Nonadditivity.prlExtensiveGaps"
+    challenge: "lean/verification/PRLScalingChallenge.lean"
+    verifier_target: "prl-scaling"
   - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
     challenge: "lean/verification/MainChallenge.lean"
     verifier_target: "main"
@@ -80,8 +243,10 @@ alignment:
 review:
   status: "agent-reviewed"
   notes: >-
-    Lean Comparator compared each endpoint with its frozen statement and
-    replayed the proof in Lean's default kernel. The receipts in
-    lean/verification/strict-receipts.json identify the accepted runs.
-    lean/verification/strict-transcripts.tar.gz contains their Comparator
-    configurations and logs.
+    Lean Comparator compared the eight release targets with its frozen statement and
+    replayed the exported proofs in Lean's default kernel and nanoda.
+    lean/verification/prl/sm-current/receipts.json records the current nine-target suite.
+    lean/verification/prl/sm-current/prl-release-receipts.json records the eight release targets on the same build.
+    The derived manuscript theorem is checked by Lake and FinalCheck.lean.
+    lean/verification/prl/admissible/receipts.json records the earlier cited verification.
+    lean/verification/strict-receipts.json archives the earlier release.

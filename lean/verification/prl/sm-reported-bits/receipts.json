@@ -1,0 +1,34 @@
+{
+  "suite": "sm-reported-bits",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.SMRows.momentCost_bits",
+    "Nonadditivity.SMRows.secantCost_bits",
+    "Nonadditivity.SMRows.equationNine_displayed"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "1d5f20a491719ef17309c7fdf981332022be35acdd603e9b0c1fe4e010a09bd4",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "09cad46736b204b1696ac55fe8fb3ff8061d475fb2e091e3d44bd8de7a429831",
+  "compiled_proof_library_sha256": "d3acc9e0036c41e99d9702e73bc2fb1d7926826c1192e6b450a28cec5ef80e5e",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "path": "PRL.tex",
+    "sha256": "5f1542f6fb23bf105a39775fa3bed8ff3c451b7eb49bada2c701b17f4f54489e"
+  },
+  "verified_utc": "2026-12-02T08:40:47.826208+00:00",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "verifier_command": "python3 verification/check.py sm-reported-bits --compiled --nanoda",
+  "frozen_challenges": {
+    "SMReportedBitsChallenge.lean": "49cc4a5909db94f84e1394e72486de7a3f1006cd84682afd3507f8153e46e230"
+  },
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256"
+}

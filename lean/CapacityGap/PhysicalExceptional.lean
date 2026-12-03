@@ -13,7 +13,7 @@ bounds the exceptional probability by that constant divided by the one-use dimen
 theorem count (hg : 1000≤g) (l : ℝ) (hl : 0.49≤l) (hl' : l≤0.51) (large : 10^8≤Real.log (p:ℝ)) :
     let L := Real.log (p:ℝ)
     let m := 2*g^2
-    joint l (15/L) (fun b c : Fin (n*m) → Bool => ((regularBlocks A b c)ᶜ.card:ℝ)) ≤
+    joint l (15/L) (fun b c : Fin (n*m) → Bool => ((regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ)) ≤
       (n:ℝ)*((1000000+10000*L^2)/(m:ℝ)) := by
   intro L m
   have hL : 0<L := by change 0<Real.log (p:ℝ); linarith
@@ -61,9 +61,9 @@ theorem count (hg : 1000≤g) (l : ℝ) (hl : 0.49≤l) (hl' : l≤0.51) (large 
       _ = _ := by field_simp [hL.ne',mp.ne']; ring
   have count := BlockAveraging.exceptional_count (n:=n) bad l t _ rate
   have eq (b c : Fin (n*m) → Bool) :
-      ((regularBlocks A b c)ᶜ.card:ℝ) = ∑ j : Fin n,bad (BlockAveraging.rows n m b j) (BlockAveraging.rows n m c j) := by
+      ((regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ) = ∑ j : Fin n,bad (BlockAveraging.rows n m b j) (BlockAveraging.rows n m c j) := by
     calc
-      _ = ∑ j,if j∈(regularBlocks A b c)ᶜ then (1:ℝ) else 0 := by rw [Finset.sum_boole,filter_mem_eq_inter,univ_inter]
+      _ = ∑ j,if j∈(regularBlocks A.recoveryFrame b c)ᶜ then (1:ℝ) else 0 := by rw [Finset.sum_boole,filter_mem_eq_inter,univ_inter]
       _ = _ := by
         apply sum_congr rfl
         intro j _
@@ -76,7 +76,7 @@ theorem fraction (hg : 1000≤g) (hn : 0<n) (l : ℝ) (hl : 0.49≤l) (hl' : l�
     (large : 10^8≤Real.log (p:ℝ)) :
     let L := Real.log (p:ℝ)
     let m := 2*g^2
-    joint l (15/L) (fun b c : Fin (n*m) → Bool => ((regularBlocks A b c)ᶜ.card:ℝ))/(n:ℝ) ≤
+    joint l (15/L) (fun b c : Fin (n*m) → Bool => ((regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ))/(n:ℝ) ≤
       (1000000+10000*L^2)/(m:ℝ) := by
   intro L m
   apply (div_le_iff₀ (Nat.cast_pos.mpr hn : 0<(n:ℝ))).mpr
@@ -100,7 +100,7 @@ theorem cofinal {p : ℕ} [Fact p.Prime] (k n : ℕ → ℕ) (A : ∀ i,LocalCha
     (hk : ∀ i,i+1≤k i) (hn : ∀ i,0<n i) (l : ℝ) (hl : 0.49≤l) (hl' : l≤0.51)
     (large : 10^8≤Real.log (p:ℝ)) :
     Tendsto (fun i => joint l (15/Real.log (p:ℝ)) (fun b c : Fin (n i*(2*(k i)^2)) → Bool =>
-      ((regularBlocks (A i) b c)ᶜ.card:ℝ))/(n i:ℝ)) atTop (𝓝 0) := by
+      ((regularBlocks (A i).recoveryFrame b c)ᶜ.card:ℝ))/(n i:ℝ)) atTop (𝓝 0) := by
   let L := Real.log (p:ℝ)
   let C := 1000000+10000*L^2
   have upper := (tendsto_const_div_atTop_nhds_zero_nat C).comp (cofinal_dimension k hk)

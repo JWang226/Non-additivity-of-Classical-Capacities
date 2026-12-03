@@ -1,5 +1,4 @@
-import CapacityGap.ColorGeometry
-import CapacityGap.LocalChart
+import CapacityGap.RecoveryFrame
 import CapacityGap.BlockCompletion
 
 /-! The completed and enlarged physical masks and the actual repeated-form Schur queries. -/
@@ -7,8 +6,7 @@ noncomputable section
 namespace Nonadditivity.SprinkledGeometry
 open Finset RandomForm PhysicalSprinkling BlockGeometry BlockCoordinates ColorGeometry LocalChart
 open scoped Classical Matrix
-variable {p g n : ℕ} [Fact p.Prime] (A : LocalChart.Chart p g)
-local notation "m" => (2*g^2)
+variable {p m n : ℕ} [Fact p.Prime] (A : RecoveryFrame p m)
 local notation "Mask" => Fin (n*m) → Bool
 
 def coreMask (b : Mask) : Mask := bits (LocalChart.complete A.C b)

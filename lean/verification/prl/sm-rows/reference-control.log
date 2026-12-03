@@ -1,0 +1,16 @@
+info: verification: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+⚠ [2/4] Built ReferenceSMRowQuery (5.3s)
+warning: ReferenceSMRowQuery.lean:12:8: declaration uses `sorry`
+⚠ [3/4] Built Challenge (5.1s)
+warning: Challenge.lean:3:8: declaration uses `sorry`
+Build completed successfully (4 jobs).
+Exporting #[Nonadditivity.Verification.smRowQuery, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Challenge
+Building Solution
+⚠ [2/4] Replayed ReferenceSMRowQuery
+warning: ReferenceSMRowQuery.lean:12:8: declaration uses `sorry`
+✔ [3/4] Built Solution (6.8s)
+Build completed successfully (4 jobs).
+Exporting #[Nonadditivity.Verification.smRowQuery, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+uncaught exception: Illegal axiom detected: 'sorryAx'

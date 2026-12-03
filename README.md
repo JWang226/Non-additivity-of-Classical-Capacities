@@ -1,6 +1,8 @@
-# Nonadditivity of the unassisted classical capacity of quantum channels
+# Classical capacity of quantum channels is extensively superadditive
 
-This repository contains the manuscript and a Lean 4 proof of its main theorem. There exist two finite-dimensional quantum channels whose joint channel has one-use Holevo information strictly greater than the sum of their individual classical capacities. Each individual capacity already allows coding over arbitrarily many channel uses. [Paper (PDF)](solution.pdf) · [Proof path](PROOF-PATH.md)
+This repository contains the Lean 4 formalization of Jinzhao Wang’s finite-dimensional channel construction. A Bell measurement on one joint use of the mask and dilation channels yields mutual information above the sum of their individual capacities. Each individual capacity already allows coding over arbitrarily many uses. [Formal–informal correspondence](PROOF-PATH.md#formal-informal-correspondence)
+
+The [fixed-pair theorem in bits](lean/CapacityGap/SMSeparationBits.lean) covers every pair of positive blocklengths. The current verification suite also checks the manuscript’s finite row-query inequality and the two bounds in (9) that force the strict gap. [Frozen statements and reproduction instructions](lean/verification/README.md#independent-row-queries-and-9)
 
 ## The theorem
 
@@ -10,16 +12,33 @@ $$
 C(T)+C(S) \lt \chi(T\otimes S) \le C(T\otimes S).
 $$
 
-Here $\chi$ is the one-use Holevo information in bits. Lean defines $C$ as the supremum of the normalized Holevo information over all positive tensor powers. The Holevo–Schumacher–Westmoreland coding theorem gives its operational interpretation. The critical quantifier occurs in the entropy proof, which chooses one finite displacement family and one positive margin **before** quantifying over all positive blocklengths and all input states. [Main statement](lean/verification/MainChallenge.lean) · [Uniform entropy statement](lean/verification/StrictShortfallChallenge.lean)
+Here $\chi$ is the one-use Holevo information in bits. Lean defines $C$ as the supremum of the normalized Holevo information over all positive tensor powers. The Holevo–Schumacher–Westmoreland coding theorem gives its operational interpretation. The sender can choose the two separate blocklengths independently, and each input can be entangled across all uses of its channel. The drawn form fixes both channels before either blocklength is chosen. [Fixed-pair challenge](lean/verification/PRLDilationChallenge.lean) · [All-even probability and rate challenge](lean/verification/PRLTypicalChallenge.lean)
 
-| Result | Lean declaration and proof | Comparator and nanoda |
+Fix a prime $p$ with $\ln p\ge 10^8$. At every sufficiently large even coordinate count $m$, every admissible form gives a successful pair, and a uniform alternating form is admissible with probability at least $1-p/(p^2-1)-o(1)$. The positive margin per coordinate depends only on $p$. The capacity gap and the one-use Holevo gap are each linear in the input and output qubit counts, $m\log_2 p$ and $m\log_2[2p(p-1)]$. For these same channels the Holevo gap equals the drop in minimum output entropy. The output count includes both classical records. [Rate proof](lean/CapacityGap/PRLTypical.lean) · [Gap and dimension proof](lean/CapacityGap/PRLScaling.lean)
+
+| Result | Lean declaration and proof | Frozen Comparator statement |
 | --- | --- | --- |
-| Strict entropy shortfall at every blocklength | [Nonadditivity.fixedMaskEntropyShortfall](lean/CapacityGap/FixedShortfall.lean) | [Accepted · transcript](lean/verification/nanoda/strict.log) |
-| Theorem 1, both capacity inequalities for the same pair | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Accepted · transcript](lean/verification/nanoda/main.log) |
+| Strict entropy shortfall at every blocklength | [Nonadditivity.fixedMaskEntropyShortfall](lean/CapacityGap/FixedShortfall.lean) | [Strict shortfall](lean/verification/StrictShortfallChallenge.lean) |
+| Theorem 1, both inequalities for the same pair | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Main theorem](lean/verification/MainChallenge.lean) |
+| Explicit channels, Bell benchmark and independent blocklengths | [Nonadditivity.prlDilationSeparation](lean/CapacityGap/PRLSeparation.lean) | [Physical pair](lean/verification/PRLDilationChallenge.lean) |
+| A specified Bell encoding and measurement beat both separate capacities combined | [Nonadditivity.prlMeasuredSeparation](lean/CapacityGap/PRLMeasured.lean) | [Exact measured information](lean/verification/PRLMeasuredChallenge.lean) |
+| Strict margin for every admissible form and probability of that same set | [Nonadditivity.prlAdmissibleDilationSeparation](lean/CapacityGap/PRLAdmissible.lean) | [Exact admissibility and rates](lean/verification/PRLAdmissibleChallenge.lean) |
+| SM Lemma S14 and the fixed-pair separation via (9) | [Independent row queries](lean/CapacityGap/SMRowQuery.lean) · [All-blocklength theorem](lean/CapacityGap/SMRowSeparation.lean) | [Row inequality in bits](lean/verification/SMCurrentRowChallenge.lean) · [Admissible-form rates](lean/verification/SMSeparationBitsChallenge.lean) |
+| Uniform random form, every large even size and all entangled block inputs | [Nonadditivity.prlTypicalDilationSeparation](lean/CapacityGap/PRLTypical.lean) | [Probability and rates](lean/verification/PRLTypicalChallenge.lean) |
+| Extensive capacity, Holevo and entropy gaps with both records counted | [Nonadditivity.prlExtensiveGaps](lean/CapacityGap/PRLScaling.lean) | [Register sizes and gaps](lean/verification/PRLScalingChallenge.lean) |
+| All three gaps for each successful draw at every large even size | [Nonadditivity.prlTypicalExtensiveGaps](lean/CapacityGap/PRLScalingTypical.lean) | [Form-specific gaps](lean/verification/PRLFormScalingChallenge.lean) |
 
 ## Verification
 
-Comparator matched each theorem to its frozen statement. **Lean 4.30.0 and nanoda 0.4.32 independently accepted both exported proofs.** Each proof uses exactly `propext`, `Classical.choice`, and `Quot.sound`. The receipts identify the tool revisions and the SHA-256 hashes of the frozen statements, compiled proof library, and logs. [Axiom check](lean/FinalCheck.lean) · [Comparator receipts](lean/verification/strict-receipts.json) · [Two-kernel receipts](lean/verification/nanoda/receipts.json)
+The `sm-current` suite compares nine statements, including the end-to-end theorem and the revised bounds in (9). Under the saturation hypothesis, the same register would have a limsup below 1.022 and a liminf above 1.696 bits per coordinate. A dependency check traces that contradiction and the sharpened row estimate through the proof of the fixed-pair theorem. [Verification receipt](lean/verification/prl/sm-current/receipts.json) · [Kernel transcript](lean/verification/prl/sm-current/comparator.log) · [Proof dependencies](lean/verification/prl/sm-current/proof-path.log)
+
+The original eight-target PRL suite covers the Bell readout, the probability of admissibility and the extensive gaps. The axiom allowlist contains `propext`, `Classical.choice`, and `Quot.sound`. [Eight-target replay on the current build](lean/verification/prl/sm-current/prl-release-receipts.json) · [Original certificate](lean/verification/prl/admissible/receipts.json) · [Axiom checks](lean/FinalCheck.lean)
+
+For the revised SM Lemma S9, Comparator, Lean and nanoda check the explicit spectral-bin width, convergence at vanishing defect, and the mean bin-match estimate for the eigenvalue pairs of the masked and restored states. [Lean proof](lean/CapacityGap/SMBinWidth.lean) · [Frozen challenge](lean/verification/SMBinWidthChallenge.lean) · [Receipt](lean/verification/prl/sm-bin-width/receipts.json)
+
+The earlier seven-target `sm-bits` run checks the independent-row inequality, the numerical contradiction and the fixed-pair theorem in the units of the Letter and SM. The same pair satisfies the entropy and rate bounds at every pair of positive blocklengths. [Bit-valued theorem](lean/CapacityGap/SMSeparationBits.lean) · [Two-kernel receipt](lean/verification/prl/sm-bits/receipts.json) · [Transcript](lean/verification/prl/sm-bits/comparator.log)
+
+An earlier five-target Comparator run checked the SM’s independent-row proof of the fixed-pair theorem, including Lemma S14 and the numerical contradiction in (9). The proof of the physical separation uses the row transcript and its conditional entropy. Lean and nanoda replay the exported proofs. [Row-proof receipt](lean/verification/prl/sm-rows/receipts.json) · [Kernel transcript](lean/verification/prl/sm-rows/comparator.log) · [Proof dependencies](lean/verification/prl/sm-rows/proof-path.log)
 
 ## Reproduce the checks
 
@@ -35,12 +54,11 @@ lake env lean FinalCheck.lean
 
 ### Comparator
 
-To compare both frozen statements and replay their proofs with Lean's kernel, run these commands in the same directory. On macOS the checker uses the included sandbox adapter. On Linux it requires the upstream Landrun executable on your path. [Linux setup and sandbox instructions](lean/verification/README.md#trusted-inputs-and-sandbox)
+To compare the frozen statements and replay their proofs with Lean's kernel, run these commands in the same directory. On macOS the checker uses the included sandbox adapter. On Linux it requires the upstream Landrun executable on your path. [Linux setup and sandbox instructions](lean/verification/README.md#trusted-inputs-and-sandbox)
 
 ```sh
 verification/setup-tools.sh
-python3 verification/check.py strict --compiled
-python3 verification/check.py main --compiled
+python3 verification/check.py prl-release --compiled
 ```
 
 ### Comparator with nanoda
@@ -52,14 +70,18 @@ git clone https://github.com/ammkrn/nanoda_lib.git .lake/verification/tools/nano
 git -C .lake/verification/tools/nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
 cargo build --release --locked --manifest-path .lake/verification/tools/nanoda/Cargo.toml
 export PATH="$PWD/.lake/verification/tools/nanoda/target/release:$PATH"
-python3 verification/check.py strict --compiled --nanoda
-python3 verification/check.py main --compiled --nanoda
+python3 verification/check.py prl-release --compiled --nanoda
+python3 verification/check.py sm-bits --compiled --nanoda
+python3 verification/check.py sm-bin-width --compiled --nanoda
+python3 verification/check.py sm-reported-bits --compiled --nanoda
+python3 verification/check.py sm-current --compiled --nanoda
+lake env lean verification/SMRowPath.lean
 ```
 
 With `--nanoda`, Comparator sends the exported proof and its dependencies to nanoda and replays them in Lean. A successful run prints both `Nanoda kernel accepts the solution` and `Lean default kernel accepts the solution`.
 
 ## Errata and deviations
 
-The comparison with the main manuscript records zero confirmed errata and four deviations covering the operational interpretation, chart sizes, proof constants, and choice of rows in the recovery argument. The numerical supplement has zero recorded errata and one scope deviation. Its explicit lower bound is a separate open Lean challenge. The verified capacity theorem establishes a strictly positive gap. [Comparison with the manuscripts](docs/ERRATA-AND-DEVIATIONS.md) · [Numerical supplement (PDF)](research/verification/quantitative_capacity_gap.pdf) · [Quantitative challenge](lean/verification/QuantitativeChallenge.lean)
+The quantitative theorem applies to every admissible form. The proof uses the Weyl moment at the channel weight, the Bernoulli mean of the radical dimension, and the stated Schur-complement list bound. The same form and both Kraus maps precede the choice of input or blocklength. The earlier manuscript's explicit numerical margin is a separate open challenge. [Admissibility specification](lean/CapacityGap/PRLAdmissibleClaim.lean) · [Proof and scope](docs/ERRATA-AND-DEVIATIONS.md)
 
-The manuscript sources, detailed formalization notes, and attribution are available alongside the proofs. The attribution file records dependency notices, AI assistance, and the license status of the original material. [Main TeX](solution.tex) · [Supplement TeX](research/verification/quantitative_capacity_gap.tex) · [Lean guide](lean/README.md) · [Attribution and citation](ATTRIBUTION.md)
+[Lean guide](lean/README.md) · [Attribution and citation](ATTRIBUTION.md)

@@ -1,0 +1,14 @@
+info: verification: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+⚠ [2/4] Built ReferenceSMRowSeparation (7.2s)
+warning: ReferenceSMRowSeparation.lean:145:8: declaration uses `sorry`
+⚠ [3/4] Built Challenge (5.9s)
+warning: Challenge.lean:2:8: declaration uses `sorry`
+Build completed successfully (4 jobs).
+Exporting #[Nonadditivity.Verification.smRowAdmissibleSeparation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Challenge
+Building Solution
+✔ [2/3] Built Solution (460ms)
+Build completed successfully (3 jobs).
+Exporting #[Nonadditivity.Verification.smRowAdmissibleSeparation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+uncaught exception: Challenge and solution theorem statement do not match: 'Nonadditivity.Verification.smRowAdmissibleSeparation'

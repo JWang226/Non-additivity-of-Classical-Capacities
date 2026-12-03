@@ -1,6 +1,6 @@
 # Sources and attribution
 
-The manuscript *Nonadditivity of the unassisted classical capacity of quantum channels* is the source for Theorem 1. Its acknowledgments describe the use of OpenAI Codex in the construction, proof, and writing. The Lean development accompanies this manuscript. To cite this version, identify the manuscript title, repository, and Git commit. [Manuscript](solution.pdf) · [TeX source and bibliography](solution.tex)
+The current formalization accompanies Jinzhao Wang's *Classical capacity of quantum channels is extensively superadditive*. The author credits GPT-6.2 Astra for assistance with the construction, proof, and writing. The verification receipts identify the source snapshots. [PRL verification receipts](lean/verification/prl/admissible/receipts.json)
 
 The release carries no license grant for the original manuscript, supplement, or proof code. Third-party materials retain their own notices and terms.
 

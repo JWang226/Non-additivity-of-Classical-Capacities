@@ -23,7 +23,7 @@ theorem bound (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L) (hg : 0<g)
     let r := 1/(g:ℝ)
     let X := T.block hg
     let old := (1-t)*X.mean Q.l (fun a => 1-((X.extra a).matrix*P a).trace.re)
-    let bad := joint Q.l t (fun b c : Fin (n*m) → Bool => ((SprinkledRecovery.regularBlocks A b c)ᶜ.card:ℝ))/(n:ℝ)
+    let bad := joint Q.l t (fun b c : Fin (n*m) → Bool => ((SprinkledRecovery.regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ))/(n:ℝ)
     ShortfallBudget.wordBound Q.l t Q.theta Q.L δ η r/3 ≤
       ShortfallBudget.memoryBound Q.l Q.theta Q.L (Real.log (1+Q.k*Q.u^2)) δ r +
       (((Real.log 2/3)*(200*SprinkledTrials.wordBound p))/(m:ℝ) +
@@ -39,11 +39,11 @@ theorem bound (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L) (hg : 0<g)
   let M := Fin N → Bool
   let z (b c : M) := state S T.state (joinMask (bits (C b)) c)
   let E := extend X P
-  let err (b c : M) (i : Fin N) := rejection A (z b c) (E b i) k
+  let err (b c : M) (i : Fin N) := rejection A.recoveryFrame (z b c) (E b i) k
   let o := old X P
   let atom := Real.log 2/3*(200*SprinkledTrials.wordBound p)
   let ao := (78:ℝ)/10/Q.L
-  let bad (b c : M) := ((SprinkledRecovery.regularBlocks A b c)ᶜ.card:ℝ)
+  let bad (b c : M) := ((SprinkledRecovery.regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ)
   have llo := Q.retention_lo
   have lhi := Q.retention_hi
   have lp : 0<Q.L := by linarith only [big]
@@ -67,20 +67,22 @@ theorem bound (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L) (hg : 0<g)
     field_simp [Kp.ne']
     exact h.symm
   have test := extended_tests X P k eff
-  have maskEstimate (b c : M) := estimate A hg T.state b c (E b) k Q.root ω kp hH hω
+  have maskEstimate (b c : M) := estimate A.recoveryFrame (by positivity) T.state b c (E b) k Q.root ω kp hH hω
     (Q.L_eq ▸ Q.log_root) Hk (test b)
   have fresh (a : QueryLaw.Row C) : bits (C a.1) a.2.2.val=false := by
     exact (Bool.or_eq_false_iff.mp a.2.2.property).1
   have good (a : QueryLaw.Row C) := test _ _ (fresh a)
   have error := QueryLaw.physical S T.state C Q.l t Q.theta ω k hl ht np hω ke E err o
     (fun a => ⟨(good a).1,(good a).2.1⟩) (fun a => by
-      refine ⟨?_,rejection_eq A (z _ _) (E _ _) kp⟩
+      refine ⟨?_,rejection_eq A.recoveryFrame (z _ _) (E _ _) kp⟩
       have e := ((maskEstimate a.1 a.2.1).1 a.2.2.val a.2.2.property).1
       exact (old_physical X P _ _).trans (congrArg (fun y : ℂ => 1-y.re) e.symm))
+  have count_eq : (A.recoveryFrame.wordCount : ℝ) = SprinkledTrials.wordBound p := by
+    simp [Chart.recoveryFrame, SprinkledTrials.wordBound]
   have point (b c : M) :
       (F (joinMask (bits (C b)) c)-F (bits (C b)))/3 ≤ (C b).card*Q.L-2*F (bits (C b))+
       ((n:ℝ)*atom+(n:ℝ)*(ao*(m:ℝ))*(ω+Real.log 2)+49*(∑ i,if joinMask (bits (C b)) c i then 0 else err b c i)+bad b c*((m:ℝ)*Q.L/3)) := by
-    simpa only [Q.L_eq,ao,SprinkledGeometry.coreMask,sites_bits] using (maskEstimate b c).2
+    simpa only [Q.L_eq,ao,SprinkledGeometry.coreMask,sites_bits,count_eq] using (maskEstimate b c).2
   have integrated := IntegratedRecovery.integrate C F Q.l t Q.L atom ao ω hl ht nn mp err bad point
   have fnear : (N:ℝ)*(Q.l*Q.theta-Real.log (1+Q.k*Q.u^2)/2-δ) ≤ mean F Q.l := by
     apply near.trans_eq

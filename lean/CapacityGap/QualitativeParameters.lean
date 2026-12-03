@@ -38,7 +38,13 @@ structure Bounds (p : ℕ) where
   retention_hi : l≤0.51
   rate : L/2≤theta
   log_root : Real.log root ≤ L/2
-  ceiling : Real.log (1+k*u^2)≤0.71
+  moment_weight : k*u^2 ≤ 1.02
+
+theorem Bounds.ceiling {p : ℕ} (Q : Bounds p) : Real.log (1+Q.k*Q.u^2) ≤ 0.71 := by
+  have pos : 0 < 1 + Q.k*Q.u^2 := by nlinarith [mul_nonneg Q.kpos.le (sq_nonneg Q.u)]
+  have bound := Real.log_le_log pos (show 1+Q.k*Q.u^2 ≤ 2*1.01 by linarith only [Q.moment_weight])
+  rw [Real.log_mul (by norm_num) (by norm_num)] at bound
+  linarith only [bound, Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<1.01), Real.log_two_lt_d9]
 
 theorem bounds (p : ℕ) (big : 10^8 ≤ Real.log (p:ℝ)) : Nonempty (Bounds p) := by
   let P : ℝ := p
@@ -97,11 +103,8 @@ theorem bounds (p : ℕ) (big : 10^8 ≤ Real.log (p:ℝ)) : Nonempty (Bounds p)
       dsimp [k]
       nlinarith only [lower,mul_nonneg (by linarith : 0≤h-1000) hpos.le,hlarge]
     exact (mul_le_mul_of_nonneg_left sq kpos.le).trans second
-  have Dpos : 0 < 1+k*u^2 := by positivity
-  have logD := Real.log_le_log Dpos (by linarith only [small] : 1+k*u^2 ≤ 2*1.01)
-  rw [Real.log_mul (by norm_num) (by norm_num)] at logD
-  have l1 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<1.01)
+
   refine ⟨⟨h,k,u,l,Real.log (P/h),Real.log P,rfl,rfl,rfl,rfl,rfl,rfl,kpos,hpos,hu,hu1,c,ratio,hl,
-    hhigh,θ,by linarith only [log],by linarith only [logD,l1,Real.log_two_lt_d9]⟩⟩
+    hhigh,θ,by linarith only [log],small⟩⟩
 
 end Nonadditivity.QualitativeParameters

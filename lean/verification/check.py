@@ -23,10 +23,40 @@ TOOL_REVISIONS = {
     ".lake/packages/Lean4Checker": "b7398199245524275543dec6113229c9bb4902e5",
 }
 SUITES = {
+    "sm-current-rates": ("SMContactRates", "CapacityGap.SMContactRates",
+                         ["Nonadditivity.SMContactRates." + name for name in
+                          ("retention_half", "secant_loss", "enlarged_secant", "stationary_taylor", "collision_loss")]),
+    "sm-current-core": ("SMCoreTest", None, ["Nonadditivity.MaskIntersection.completed_mask_test"]),
+    "sm-current-row": ("SMCurrentRow", None, ["Nonadditivity.SMRows.word_information_manuscript_bits"]),
+    "sm-current-nine": ("SMCurrentNine", "CapacityGap.SMReportedBits", ["Nonadditivity.SMRows.equationNine_current"]),
+    "sm-reported-bits": ("SMReportedBits", "CapacityGap.SMReportedBits",
+                         ["Nonadditivity.SMRows." + name for name in
+                          ("momentCost_bits", "secantCost_bits", "equationNine_displayed")]),
+    "sm-bin-width": ("SMBinWidth", "CapacityGap.SMBinWidth",
+                     ["Nonadditivity.SMBinWidth." + name for name in
+                      ("clipped_sq", "mean_match", "width_vanish", "spectral_mean_match")]),
+    "sm-separation-bits": ("SMSeparationBits", None, ["Nonadditivity.smRowAdmissibleSeparation_bits"]),
+    "sm-bit-estimates": ("SMBitEstimates", "CapacityGap.SMBitEstimates",
+                         ["Nonadditivity.SMRows.bitConstants", "Nonadditivity.SMRows.numericalLowerBound_bits",
+                          "Nonadditivity.SMRows.bitRateLimits"]),
+    "sm-row-bits": ("SMRowBits", None, ["Nonadditivity.SMRows.word_information_bits"]),
+    "sm-equation-nine": ("SMEquationNine", "CapacityGap.SMEquationNine", ["Nonadditivity.SMRows.equationNine_bits"]),
+    "sm-row-separation": ("SMRowSeparation", None, ["Nonadditivity.smRowAdmissibleSeparation"]),
+    "sm-row-query": ("SMRowQuery", None, ["Nonadditivity.SMRows.word_information"]),
+    "sm-row-limit": ("SMRowLimit", "CapacityGap.SMRowLimit", ["Nonadditivity.SMRows.numericalLowerBound",
+                                                          "Nonadditivity.SMRows.incompatibleRates"]),
     "recovery-information": ("TreeRecovery", None, ["Nonadditivity.Verification.recoveryInformation"]),
     "physical-chart": ("PhysicalChart", None, ["Nonadditivity.Verification.fixedPhysicalRadial"]),
     "contact-increment": ("ContactIncrement", None, ["Nonadditivity.Verification.contactDivergence"]),
     "strict": ("StrictShortfall", "CapacityGap", ["Nonadditivity.fixedMaskEntropyShortfall"]),
+    "prl": ("PRLDilation", "CapacityGap.PRLSeparation", ["Nonadditivity.prlDilationSeparation"]),
+    "prl-scaling": ("PRLScaling", "CapacityGap.PRLScaling", ["Nonadditivity.prlExtensiveGaps"]),
+    "prl-typical": ("PRLTypical", "CapacityGap.PRLTypical", ["Nonadditivity.prlTypicalDilationSeparation"]),
+    "prl-admissible": ("PRLAdmissible", "CapacityGap.PRLAdmissible",
+                       ["Nonadditivity.prlAdmissibleDilationSeparation"]),
+    "prl-form-scaling": ("PRLFormScaling", "CapacityGap.PRLScalingTypical",
+                         ["Nonadditivity.prlTypicalExtensiveGaps"]),
+    "prl-measured": ("PRLMeasured", "CapacityGap.PRLMeasured", ["Nonadditivity.prlMeasuredSeparation"]),
     "list-recovery": ("ListRecovery", None, ["Nonadditivity.Verification.listRecovery"]),
     "affinity": ("Affinity", None, ["Nonadditivity.Verification.effectAffinity"]),
     "domination": ("Domination", None, ["Nonadditivity.Verification.adjacentDomination"]),
@@ -133,11 +163,21 @@ def require_snapshot_modules(cache, suites):
                 pending.append(match.group(1))
 
 
+def write_manifest(path, base, files):
+    relative = sorted(item.relative_to(base).as_posix() for item in files)
+    lines = [f"{hashlib.sha256((base / name).read_bytes()).hexdigest()}  {name}\n" for name in relative]
+    data = "".join(lines).encode()
+    path.write_bytes(data)
+    return hashlib.sha256(data).hexdigest()
+
+
 def stage_project_sources(run, generated_modules, compiled):
     sources = sorted((ROOT / "CapacityGap").rglob("*.lean"))
     if (ROOT / "CapacityGap.lean").is_file():
         sources.append(ROOT / "CapacityGap.lean")
+    digests = {}
     if compiled:
+        digests["workspace_proof_source_sha256"] = write_manifest(run / "proof-sources.sha256", ROOT, sources)
         library = ROOT / ".lake/build/lib/lean"
         if not (library / "CapacityGap").is_dir():
             raise ValueError("Build the submitted project modules before using --compiled.")
@@ -145,11 +185,14 @@ def stage_project_sources(run, generated_modules, compiled):
         # Snapshot the submission, since a concurrent production build can
         # replace an olean. Only candidate modules enter this namespace.
         artifacts = [*library.glob("CapacityGap.olean*"), *(library / "CapacityGap").rglob("*.olean*")]
+        staged = []
         for item in artifacts:
             if item.is_file() and not item.name.endswith(".hash"):
                 dest = cache / item.relative_to(library)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(item, dest)
+                staged.append(dest)
+        digests["compiled_proof_library_sha256"] = write_manifest(run / "proof-library.sha256", cache, staged)
         sources = []
     for path in sources:
         relative = path.relative_to(ROOT)
@@ -158,6 +201,9 @@ def stage_project_sources(run, generated_modules, compiled):
         target = run / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
+    if not compiled:
+        digests["submitted_proof_source_sha256"] = write_manifest(
+            run / "proof-sources.sha256", run, [run / path.relative_to(ROOT) for path in sources])
     # Each project module has its own root; the remaining imports resolve only
     # through the trusted library caches prepared above.
     lakefile = 'name = "verification"\nversion = "0.1.0"\n'
@@ -167,6 +213,7 @@ def stage_project_sources(run, generated_modules, compiled):
     for root in modules:
         lakefile += f'\n[[lean_lib]]\nname = {json.dumps(root)}\n'
     (run / "lakefile.toml").write_text(lakefile)
+    return digests
 
 
 # For polymorphic matrix/code statements, import order can change which
@@ -174,6 +221,30 @@ def stage_project_sources(run, generated_modules, compiled):
 # elaborated type once, then require the production theorem at exactly that type.
 # The independent Reference body is unreachable from an accepted solution.
 TYPE_ADAPTERS = {
+    "sm-current-core": ("CapacityGap.SMCoreTest", "Nonadditivity.MaskIntersection.completed_mask_test",
+                        "Nonadditivity.Verification.completedMaskTest", "u"),
+    "sm-current-row": ("CapacityGap.SMRowQuery", "Nonadditivity.SMRows.word_information_manuscript_bits",
+                       "Nonadditivity.Verification.smCurrentRow", "u"),
+    "sm-separation-bits": ("CapacityGap.SMSeparationBits", "Nonadditivity.smRowAdmissibleSeparation_bits",
+                           "Nonadditivity.Verification.smRowAdmissibleSeparationBits", ""),
+    "sm-row-bits": ("CapacityGap.SMRowQuery", "Nonadditivity.SMRows.word_information_bits",
+                    "Nonadditivity.Verification.smRowQueryBits", "u"),
+    "sm-row-separation": ("CapacityGap.SMRowSeparation", "Nonadditivity.smRowAdmissibleSeparation",
+                          "Nonadditivity.Verification.smRowAdmissibleSeparation", ""),
+    "sm-row-query": ("CapacityGap.SMRowQuery", "Nonadditivity.SMRows.word_information",
+                     "Nonadditivity.Verification.smRowQuery", "u"),
+    "prl-measured": ("CapacityGap.PRLMeasured", "Nonadditivity.prlMeasuredSeparation",
+                     "Nonadditivity.Verification.prlMeasuredSeparation", ""),
+    "prl-form-scaling": ("CapacityGap.PRLScalingTypical", "Nonadditivity.prlTypicalExtensiveGaps",
+                         "Nonadditivity.Verification.prlTypicalExtensiveGaps", ""),
+    "prl": ("CapacityGap.PRLSeparation", "Nonadditivity.prlDilationSeparation",
+            "Nonadditivity.Verification.prlDilationSeparation", ""),
+    "prl-scaling": ("CapacityGap.PRLScaling", "Nonadditivity.prlExtensiveGaps",
+                    "Nonadditivity.Verification.prlExtensiveGaps", ""),
+    "prl-typical": ("CapacityGap.PRLTypical", "Nonadditivity.prlTypicalDilationSeparation",
+                    "Nonadditivity.Verification.prlTypicalDilationSeparation", ""),
+    "prl-admissible": ("CapacityGap.PRLAdmissible", "Nonadditivity.prlAdmissibleDilationSeparation",
+                       "Nonadditivity.Verification.prlAdmissibleDilationSeparation", ""),
     "recovery-information": ("CapacityGap.TreeRecovery", "Nonadditivity.TreeRecovery.ensemble_information",
                              "Nonadditivity.Verification.recoveryInformation", "u v w"),
     "physical-chart": ("CapacityGap.PhysicalChart", "Nonadditivity.CommonForm.fixed_physical_radial",
@@ -260,12 +331,18 @@ def type_adapter(run, reference_module, source, original_name, adapter):
     return challenge, solution, [target]
 
 
-GROUPS = {"strict-masks": ["collision", "mask-convex"], "strict-effects": ["domination", "affinity"], "moments": ["moment", "product-moment", "moment-bound"],
+GROUPS = {"sm-current": ["sm-current-rates", "sm-current-core", "sm-current-row", "sm-current-nine", "sm-separation-bits"],
+          "sm-bits": ["sm-row-bits", "sm-bit-estimates", "sm-equation-nine", "sm-row-separation", "sm-separation-bits"],
+          "sm-rows": ["sm-row-query", "sm-row-limit", "sm-equation-nine", "sm-row-separation"],
+          "strict-masks": ["collision", "mask-convex"], "strict-effects": ["domination", "affinity"], "moments": ["moment", "product-moment", "moment-bound"],
+          "prl-release": ["main", "strict", "prl", "prl-typical", "prl-admissible", "prl-scaling",
+                          "prl-form-scaling", "prl-measured"],
           "enumerators": ["enumerator", "isotropic"],
           "spectral": ["norm", "trace"], "capacity": ["blocking", "gap"], "random": ["phase", "array"],
           "channels": ["displacement", "flagged", "bell"], "tilting": ["tilt", "deficit"]}
-NEEDS_MODEL = {"recovery-information", "physical-chart", "contact-increment", "strict", "list-recovery", "affinity", "domination", "collision", "shift-packing", "twirl-entropy", "mask-convex", "uniform", "norm", "trace", "selection", "mask-entropy", "readout", "displacement", "gap", "main", "quantitative", "blocking", "operational", "moment", "moment-bound",
-               "product-moment", "flagged"}
+NEEDS_MODEL = {"sm-current-core", "sm-current-row", "sm-bin-width", "sm-separation-bits", "sm-row-bits", "sm-row-separation", "sm-row-query", "recovery-information", "physical-chart", "contact-increment", "strict", "list-recovery", "affinity", "domination", "collision", "shift-packing", "twirl-entropy", "mask-convex", "uniform", "norm", "trace", "selection", "mask-entropy", "readout", "displacement", "gap", "main", "quantitative", "blocking", "operational", "moment", "moment-bound",
+               "product-moment", "flagged", "prl", "prl-scaling", "prl-typical", "prl-admissible",
+               "prl-form-scaling", "prl-measured"}
 
 
 def stage_targets(run, suites):
@@ -323,7 +400,7 @@ def check(args):
     lib.mkdir(parents=True)
     stage_libraries(lib, NEEDS_MODEL.intersection(suites) or args.candidate)
     challenge, solution, names, generated = stage_targets(run, suites)
-    stage_project_sources(run, generated, args.compiled)
+    submission_digests = stage_project_sources(run, generated, args.compiled)
     if args.compiled:
         require_snapshot_modules(lib, suites)
     (run / "Challenge.lean").write_text(challenge)
@@ -367,7 +444,9 @@ def check(args):
     output = (run / "comparator.log").read_text()
     summary = {"suite": args.suite, "control": args.control, "compiled_submission": args.compiled,
                "comparator_revision": TOOL_REVISIONS["."], "compared_names": names,
-               "comparator_exit": status, "log_sha256": hashlib.sha256(output.encode()).hexdigest()}
+               "comparator_exit": status, "log_sha256": hashlib.sha256(output.encode()).hexdigest(),
+               "lean_kernel_accepted": "Lean default kernel accepts the solution" in output.splitlines(),
+               **submission_digests}
     if args.nanoda:
         summary["nanoda_accepted"] = "Nanoda kernel accepts the solution" in output.splitlines()
     (run / "result.json").write_text(json.dumps(summary, indent=2) + "\n")

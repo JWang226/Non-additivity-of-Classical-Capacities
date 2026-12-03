@@ -1,0 +1,58 @@
+{
+  "suite": "sm-bits",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.Verification.smRowQueryBits",
+    "Nonadditivity.SMRows.bitConstants",
+    "Nonadditivity.SMRows.numericalLowerBound_bits",
+    "Nonadditivity.SMRows.bitRateLimits",
+    "Nonadditivity.SMRows.equationNine_bits",
+    "Nonadditivity.Verification.smRowAdmissibleSeparation",
+    "Nonadditivity.Verification.smRowAdmissibleSeparationBits"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "5066b69134fdfae266011941f3a318e158c27ce4946e28eafc49d8adf15176df",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "3b10ed2dcb948e0468a76bffff6630f830097ff51ff843a847d06c176b8cf009",
+  "compiled_proof_library_sha256": "7b6896e4b6eb718703a35cf92b97b1ceb1786ff82b857befd4f225699e7c9669",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "path": "PRL.tex",
+    "sha256": "0b3fb087fe634567f0ca3e3ae3be2e22c36273f8634c73e132641a3eabb70c4f"
+  },
+  "verified_utc": "2026-12-02T04:32:26.371740+00:00",
+  "verifier_command": "python3 verification/check.py sm-bits --compiled --nanoda",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "frozen_challenges": {
+    "SMRowBitsChallenge.lean": "9f2eedba9e7754bca1a8514d5360c072999915896bb5e04035e797f3feda097d",
+    "SMBitEstimatesChallenge.lean": "da7c911bd47c150a48c8afbebc4850e404ab6f55ee225ecf7b10c23f5df31986",
+    "SMEquationNineChallenge.lean": "bdbed997fd3b5ac598843b629e2f23e0c46b74e2c4b7cafdeb0ca73713fd362b",
+    "SMRowSeparationChallenge.lean": "f8f675bc24432e069fae8399e51d30ecbe17bdeb2146aab59f6b13a1673b0184",
+    "SMSeparationBitsChallenge.lean": "d44c35f38efc712cca626f2417243baee546eea5dc20e2c741c0b1abf9b8fc49"
+  },
+  "verifier_sha256": "b5edebd1d94097f9e8468510b0bf096fca30641010a7dc71750f55b513fd68df",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "exporter_revision": "a3e35a584f59b390667db7269cd37fca8575e4bf",
+  "checker_revision": "b7398199245524275543dec6113229c9bb4902e5",
+  "proof_path": {
+    "root": "Nonadditivity.smRowAdmissibleSeparation_bits",
+    "checked_against": "staged production library from this run",
+    "script_sha256": "f23ae00928a1f08a73c73d50b9efbddc1575729dc5124ec9f0c54aed6c2a426a",
+    "log_sha256": "1223fdd82a8d927caa8689c9f7235b86dacaa5b5558d47e8537dde1999e002ca"
+  },
+  "reference_control": {
+    "target": "sm-separation-bits",
+    "comparator_exit": 1,
+    "log_sha256": "4a6d2f720ef235dc5ca0ec1642f87a9e05775213ff933ee3536fdd638ffb77cf"
+  }
+}

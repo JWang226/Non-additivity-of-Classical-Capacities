@@ -11,7 +11,7 @@ open scoped Classical Matrix MatrixOrder ComplexOrder
 def atom (p : ℕ) := (Real.log 2/3)*(200*SprinkledTrials.wordBound p)
 def bad {p g : ℕ} [Fact p.Prime] (A : Chart p g) (n : ℕ) (l t : ℝ) :=
   RegularMasks.joint l t (fun b c : Fin (n*(2*g^2)) → Bool =>
-    ((SprinkledRecovery.regularBlocks A b c)ᶜ.card:ℝ))/(n:ℝ)
+    ((SprinkledRecovery.regularBlocks A.recoveryFrame b c)ᶜ.card:ℝ))/(n:ℝ)
 
 /-- The exact normalized inequality to which the cofinal argument is applied. -/
 def Room {p g : ℕ} [Fact p.Prime] (A : Chart p g) (n : ℕ) (P : Bounds p) (δ ω old : ℝ) :=

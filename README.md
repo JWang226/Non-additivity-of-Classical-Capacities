@@ -4,11 +4,13 @@
 
 The full manuscript suite was rerun on December 4, 2026, at [proof commit `54be0dc`](https://github.com/JWang226/Non-additivity-of-Classical-Capacities/commit/54be0dc0b45f0da5f79af0d0aaecb7c20c10c030).
 
-| Check | Result |
-| --- | --- |
-| Comparator | **24/24** submitted statements matched their frozen counterparts. Exit code `0`. |
-| Lean 4.30.0 default kernel | Accepted the proofs for all 24 statements. |
-| nanoda kernel | Independently accepted the proofs for all 24 statements. |
+After the [one-time setup](#reproduce-the-checks), run these commands from `lean/`. The nanoda command runs all three checks in one invocation.
+
+| Check | Result | Reproduce locally |
+| --- | --- | --- |
+| Comparator | **24/24** submitted statements matched their frozen counterparts. Exit code `0`. | `python3 verification/check.py manuscript --compiled` |
+| Lean 4.30.0 default kernel | Accepted all 24. Look for `Lean default kernel accepts the solution`. | `python3 verification/check.py manuscript --compiled` |
+| nanoda kernel | Independently accepted all 24. Look for `Nanoda kernel accepts the solution`. | `python3 verification/check.py manuscript --compiled --nanoda` |
 
 The [rerun receipt](lean/verification/manuscript/replay-54be0dc/result.json) lists each declaration. The [transcript](lean/verification/manuscript/replay-54be0dc/comparator.log) records both kernel verdicts. The earlier [verification receipt](lean/verification/manuscript/receipts.json) also records the rejection of a changed theorem statement and a proof containing `sorry`.
 
@@ -22,9 +24,12 @@ The proof first establishes a uniform shortfall for every form in a high-probabi
 
 ## Reproduce the checks
 
-The project pins Lean 4.30.0, mathlib, Lean-QIT and a finite-channel model. From this repository, with Git, Python and elan installed, run
+To replay the recorded run, start from a fresh checkout of the proof commit. You need Git, Python 3 and elan for the Lean build, plus Cargo for nanoda.
 
 ```sh
+git clone https://github.com/JWang226/Non-additivity-of-Classical-Capacities.git
+cd Non-additivity-of-Classical-Capacities
+git checkout --detach 54be0dc0b45f0da5f79af0d0aaecb7c20c10c030
 cd lean
 python3 scripts/bootstrap_model.py
 lake exe cache get
@@ -32,10 +37,6 @@ lake build +CapacityGap
 lake env lean FinalCheck.lean
 ```
 
-After installing the pinned Comparator and nanoda tools as described in the [verification guide](lean/verification/README.md), run the full suite from `lean/`.
-
-```sh
-python3 verification/check.py manuscript --compiled --nanoda
-```
+In the same shell, follow the [verification tool setup](lean/verification/README.md#run-comparator-and-nanoda) to install the pinned binaries and add nanoda to your `PATH`. On Linux, install Landrun as well. The checker prints its run directory, where `result.json` lists the compared statements and kernel verdicts and `comparator.log` contains the transcript.
 
 [Frozen targets](lean/verification/check.py) · [Attribution](ATTRIBUTION.md)

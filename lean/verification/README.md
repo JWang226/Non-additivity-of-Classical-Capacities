@@ -6,7 +6,7 @@ Both kernels accepted all 24 declarations on the recorded source snapshot. The r
 
 ## Run Comparator and nanoda
 
-From `lean/`, first build the proof as described in the [project README](../../README.md#check-the-proof). Then run
+From `lean/`, first build the proof as described in the [project README](../../README.md#reproduce-the-checks). Then run
 
 ```sh
 verification/setup-tools.sh

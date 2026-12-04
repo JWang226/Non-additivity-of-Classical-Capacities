@@ -4,4 +4,4 @@ Import `CapacityGap` for the deterministic and probabilistic theorems and the on
 
 The proofs of the finite heterogeneous shortfall and the weighted row-query inequality explain how the same bound applies to an arbitrary entangled input over different good blocks. The one-shot theorem constructs a code for the physical Bell readout and bounds its error for each individual message. [Entropy shortfall](CapacityGap/CatalogueWideTrial.lean) · [Row-query estimate](CapacityGap/CatalogueWideRowQuery.lean) · [One-shot code](CapacityGap/CatalogueWideOneShot.lean)
 
-Build with `lake build +CapacityGap` and run `lake env lean FinalCheck.lean` from this directory. [Dependency setup](../README.md#check-the-proof) · [Manuscript correspondence](../PROOF-PATH.md) · [Comparator and nanoda](verification/README.md)
+Build with `lake build +CapacityGap` and run `lake env lean FinalCheck.lean` from this directory. [Dependency setup](../README.md#reproduce-the-checks) · [Manuscript correspondence](../PROOF-PATH.md) · [Comparator and nanoda](verification/README.md)

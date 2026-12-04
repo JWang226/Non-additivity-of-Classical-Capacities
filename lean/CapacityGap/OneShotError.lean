@@ -8,21 +8,18 @@ namespace Nonadditivity.OneShot
 open Finset OneShotParameters
 open scoped Classical
 
-theorem code_error_bound {p m : ℕ} [Fact p.Prime] (q : QualitativeParameters.Bounds p)
-    (big : 10^8 ≤ Real.log (p:ℝ)) :
+theorem code_error_of_margin {p m : ℕ} [Fact p.Prime] (q : QualitativeParameters.Bounds p)
+    {g : ℝ} (hg : 0 < g) (hW : 0 < QIT.log2 ((p:ℝ)/Nat.sqrt p))
+    (rate : g/2 ≤ q.l*QIT.log2 ((p:ℝ)/Nat.sqrt p)) :
     let W := QIT.log2 ((p:ℝ)/Nat.sqrt p)
-    let g := 1/(2*(p:ℝ)^12)
     let j := dimension p m q.l W g
     (∑ b : Fin m → Bool, BellReadout.maskMass q.l b *
       min 1 (((p^j-1 : ℕ):ℝ) * ((Nat.sqrt p:ℝ)/p)^(retained b))) ≤
       Real.exp (-(m:ℝ)*g^2/(8*W^2)) + (2:ℝ)^(-(m:ℝ)*g/4) := by
-  intro W g j
+  intro W j
   let a := g/(4*W)
   let small := (2:ℝ)^(-(m:ℝ)*g/4)
-  have hparam := catalogue_parameters q big
-  have hW : 0 < W := hparam.1
   have pp : (0:ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
-  have hg : 0 < g := by dsimp [g]; positivity
   have ha : 0 ≤ a := by dsimp [a]; positivity
   have lo : 0 ≤ q.l := by linarith only [q.retention_lo]
   have hi : q.l ≤ 1 := by linarith only [q.retention_hi]
@@ -45,7 +42,7 @@ theorem code_error_bound {p m : ℕ} [Fact p.Prime] (q : QualitativeParameters.B
       apply mul_le_mul_of_nonneg_left _ (mass0 b)
       exact (min_le_right _ _).trans (typical_collisions p (Nat.sqrt p) m (retained b)
         (Fact.out : p.Prime).two_le (Nat.sqrt_pos.mpr (Fact.out : p.Prime).pos)
-        q.l W g rfl hW hparam.2 (le_of_not_gt low))
+        q.l W g rfl hW rate (le_of_not_gt low))
   have bound := sum_le_sum (s := univ) (fun b _ => each b)
   rw [sum_add_distrib, ← sum_mul, total, one_mul] at bound
   apply bound.trans
@@ -56,8 +53,6 @@ theorem code_error_bound {p m : ℕ} [Fact p.Prime] (q : QualitativeParameters.B
   field_simp
   ring
 
-/-- A single strictly positive exponential rate works for all widths m.
-The real-power term is written in base two in the manuscript. -/
 theorem error_exponential {g W : ℝ} (hg : 0 < g) (hW : 0 < W) :
     ∃ c : ℝ, 0 < c ∧ ∀ m : ℕ,
       Real.exp (-(m:ℝ)*g^2/(8*W^2)) + (2:ℝ)^(-(m:ℝ)*g/4) ≤

@@ -1,5 +1,5 @@
 import CapacityGap.QueryMasks
-import CapacityGap.SprinkledGeometry
+import CapacityGap.BlockCompletion
 
 /-! Completed cores and Schur queries for a direct sum of different forms.
 In the Fourier label, a row of block j reads only the word of block j. -/

@@ -15,21 +15,13 @@ project:
 sources:
   - title: "Classical capacity of quantum channels is extensively superadditive"
     type: "original-proof"
-    id: "sha256:2c7bfb0e956903a298f348e3ad40cf665c6e5a923d988430fde545e0f9610c86"
-    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14, (S8), Theorem S16, Lemma S17, and Corollary 2 (SM S4.4)"
+    id: "sha256:ccee6985bdb8aa34ab8c1088f87551f2ff79d5b514c6a61be41b0b8ea1058c27"
+    location: "Theorem 1, Corollary 2, (9), SM sections S1, S2 and S4"
     relationship: "formalizes"
     note: >-
       Manuscript by Jinzhao Wang. The admissible-form theorem counts the forms
       satisfying its conditions. The catalogue theorem specifies a single pair at each eligible size.
       PROOF-PATH.md maps the numbered statements to declarations and records proof differences.
-  - title: "Nonadditivity of the unassisted classical capacity of quantum channels"
-    type: "original-proof"
-    id: "sha256:7f67d95e65d475ec47aabfe7b287013b0b3dc2e700de5a98ba829ceafbb6df92"
-    location: "Theorem 1 and its proof"
-    relationship: "formalizes"
-    note: >-
-      Earlier uniform-subset construction and origin of the two original frozen challenges.
-
 related_formalizations:
   - id: "https://github.com/JWang226/Holevo-Additivity-Gap"
     relationship: "builds-on"
@@ -43,174 +35,134 @@ classification:
 
 status:
   scope: >-
-    Actual mask and multiplier Kraus channels, independent positive blocklengths
-    and entangled inputs, a uniform alternating-form probability bound at all
-    sufficiently large even sizes, and extensive capacity, Holevo and minimum
-    output entropy gaps. The deterministic catalogue has an explicit cutoff and
-    a capacity gap of at least m/(2p^12) bits. A single joint use admits a code
-    with at least m/(4p^12) - log2(p) more bits than the separate capacities
-    and exponentially vanishing maximal error at fixed prime. The earlier numerical challenge
-    uses separate constants and remains open.
+    For ln(p) ≥ 336 the fixed catalogue has a gap of at least m/(2p)
+    in bits, including for a single joint use with exponentially vanishing
+    maximal error. The finite heterogeneous argument gives the SM margin m s_p/2.
+    Uniform weighted list recovery also gives the single-form probability and rate bounds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Nonadditivity.DeterministicCatalogue.revised_all_blocklengths"
-      file: "lean/CapacityGap/DeterministicRevisedSeparation.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths"
+      file: "lean/CapacityGap/CatalogueWideTheorem.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.revised_measured_gap"
-      file: "lean/CapacityGap/RevisedCatalogueGaps.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_letter"
+      file: "lean/CapacityGap/CatalogueWideTheorem.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.revised_three_gaps"
-      file: "lean/CapacityGap/RevisedCatalogueGaps.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_measured_gap"
+      file: "lean/CapacityGap/CatalogueWideGaps.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot"
-      file: "lean/CapacityGap/RevisedOneShot.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_three_gaps"
+      file: "lean/CapacityGap/CatalogueWideGaps.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"
-      file: "lean/CapacityGap/OneShotDecay.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_one_shot"
+      file: "lean/CapacityGap/CatalogueWideOneShot.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
-      file: "lean/CapacityGap/DeterministicEntropyGap.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot"
+      file: "lean/CapacityGap/CatalogueWideOneShot.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_measured_gap"
-      file: "lean/CapacityGap/DeterministicMeasuredSeparation.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto"
+      file: "lean/CapacityGap/OneShotWideDecay.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths"
-      file: "lean/CapacityGap/DeterministicSeparation.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.wide_width_range"
+      file: "lean/CapacityGap/CatalogueWideWidths.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
-      file: "lean/CapacityGap/SMRowQuery.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.wide_width_order"
+      file: "lean/CapacityGap/CatalogueWideWidths.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMRows.equationNine_current"
-      file: "lean/CapacityGap/SMReportedBits.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter"
+      file: "lean/CapacityGap/CatalogueWideWidths.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.MaskIntersection.completed_mask_test"
-      file: "lean/CapacityGap/SMCoreTest.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.wide_double_shortfall"
+      file: "lean/CapacityGap/CatalogueWideWidths.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMContactRates.retention_half"
-      file: "lean/CapacityGap/SMContactRates.lean"
+    - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_finite_probability"
+      file: "lean/CapacityGap/WideAdmissibleProbability.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMContactRates.secant_loss"
-      file: "lean/CapacityGap/SMContactRates.lean"
+    - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_probability"
+      file: "lean/CapacityGap/WideAdmissibleProbability.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMContactRates.enlarged_secant"
-      file: "lean/CapacityGap/SMContactRates.lean"
+    - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_form_rates"
+      file: "lean/CapacityGap/WideAdmissibleRates.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMContactRates.stationary_taylor"
-      file: "lean/CapacityGap/SMContactRates.lean"
+    - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits"
+      file: "lean/CapacityGap/WideAdmissibleRates.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMContactRates.collision_loss"
-      file: "lean/CapacityGap/SMContactRates.lean"
+    - declaration: "Nonadditivity.SMRows.wide_word_information_bits"
+      file: "lean/CapacityGap/CatalogueWideRowQuery.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.smRowAdmissibleSeparation_bits"
-      file: "lean/CapacityGap/SMSeparationBits.lean"
+    - declaration: "Nonadditivity.NonadditiveList.weighted_exceptional_fraction"
+      file: "lean/CapacityGap/CurrentWeightedProbability.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.smRowAdmissibleSeparation"
-      file: "lean/CapacityGap/SMRowSeparation.lean"
+    - declaration: "Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit"
+      file: "lean/CapacityGap/CatalogueWideTrial.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMBinWidth.spectral_mean_match"
-      file: "lean/CapacityGap/SMBinWidth.lean"
+    - declaration: "Nonadditivity.SMRows.manuscript_limits"
+      file: "lean/CapacityGap/ManuscriptLimits.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.SMRows.word_information"
-      file: "lean/CapacityGap/SMRowQuery.lean"
+    - declaration: "Nonadditivity.DeterministicEntropy.Physical.shift_on_queries"
+      file: "lean/CapacityGap/CatalogueSharpQueries.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveManuscriptSeparation"
-      file: "lean/CapacityGap/NonadditiveManuscript.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input"
+      file: "lean/CapacityGap/CatalogueSharpInputPenalty.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveAdmissibleDilationSeparation"
-      file: "lean/CapacityGap/NonadditiveAdmissible.lean"
+    - declaration: "Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost"
+      file: "lean/CapacityGap/CatalogueSharpInputPenalty.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveAdmissibleExtensiveGaps"
-      file: "lean/CapacityGap/NonadditiveAdmissible.lean"
+    - declaration: "Nonadditivity.SMFiniteShift.tilted_trace"
+      file: "lean/CapacityGap/SMFiniteShiftPenalty.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveMeasuredSeparation"
-      file: "lean/CapacityGap/NonadditiveMeasured.lean"
+    - declaration: "Nonadditivity.SMFiniteShift.effect_shift_penalty"
+      file: "lean/CapacityGap/SMFiniteShiftPenalty.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "Nonadditivity.Dilation.representation_readout"
-      file: "lean/CapacityGap/NonadditiveReadout.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveTypicalDilationSeparation"
-      file: "lean/CapacityGap/NonadditiveTypical.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveTypicalExtensiveGaps"
-      file: "lean/CapacityGap/NonadditiveScalingTypical.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveDilationSeparation"
-      file: "lean/CapacityGap/NonadditiveSeparation.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.nonadditiveExtensiveGaps"
-      file: "lean/CapacityGap/NonadditiveScaling.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
-      file: "lean/CapacityGap/CapacitySeparation.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-    - declaration: "Nonadditivity.fixedMaskEntropyShortfall"
-      file: "lean/CapacityGap/FixedShortfall.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
-
 automation:
   methods:
     - method: "agent"
@@ -219,106 +171,91 @@ automation:
 
 fidelity:
   divergences: >-
-    The admissible-form proof uses the manuscript's exact admissibility predicate.
-    The probability proof transfers the Weyl moment from square extensions
-    and separately counts forms failing each of the other conditions.
-    The recovery argument retains additional coordinates with probability
-    15/ln(p) in both proofs. The independent-row proof checks the manuscript’s auxiliary numerical estimates in bits.
-    Lean states the result in terms of regularized Holevo information.
-    Its interpretation as operational unassisted capacity uses the
-    Holevo–Schumacher–Westmoreland coding theorem outside this development.
+    Classical capacity is defined by regularized Holevo information. HSW
+    supplies its operational interpretation externally. The one-shot code
+    uses the actual Born law and per-message error. Rates in bits are obtained
+    from the library's natural-logarithm entropy. Lean obtains the asymptotic
+    single-form theorem by specializing the finite heterogeneous argument.
+    The computational complexity of constructing the catalogue and the
+    supplementary two-use examples are outside the checked theorem statements.
 
 alignment:
-  - declaration: "Nonadditivity.DeterministicCatalogue.revised_all_blocklengths"
-    challenge: "lean/verification/RevisedSeparationChallenge.lean"
-    verifier_target: "deterministic-revised-separation"
-  - declaration: "Nonadditivity.DeterministicCatalogue.revised_measured_gap"
-    challenge: "lean/verification/RevisedReadoutChallenge.lean"
-    verifier_target: "deterministic-revised-readout"
-  - declaration: "Nonadditivity.DeterministicCatalogue.revised_three_gaps"
-    challenge: "lean/verification/RevisedGapsChallenge.lean"
-    verifier_target: "deterministic-revised-gaps"
-  - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot"
-    challenge: "lean/verification/RevisedOneShotChallenge.lean"
-    verifier_target: "deterministic-one-shot"
-  - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"
-    challenge: "lean/verification/RevisedDecayChallenge.lean"
-    verifier_target: "deterministic-one-shot-decay"
-  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
-    challenge: "lean/verification/DeterministicGapsChallenge.lean"
-    verifier_target: "deterministic-gaps"
-  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_measured_gap"
-    challenge: "lean/verification/DeterministicReadoutChallenge.lean"
-    verifier_target: "deterministic-readout"
-  - declaration: "Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths"
-    challenge: "lean/verification/DeterministicSeparationChallenge.lean"
-    verifier_target: "deterministic-separation"
-  - declaration: "Nonadditivity.SMRows.word_information_manuscript_bits"
-    challenge: "lean/verification/SMCurrentRowChallenge.lean"
-    verifier_target: "sm-current-row"
-  - declaration: "Nonadditivity.SMRows.equationNine_current"
-    challenge: "lean/verification/SMCurrentNineChallenge.lean"
-    verifier_target: "sm-current-nine"
-  - declaration: "Nonadditivity.MaskIntersection.completed_mask_test"
-    challenge: "lean/verification/SMCoreTestChallenge.lean"
-    verifier_target: "sm-current-core"
-  - declaration: "Nonadditivity.SMContactRates.retention_half"
-    challenge: "lean/verification/SMContactRatesChallenge.lean"
-    verifier_target: "sm-current-rates"
-  - declaration: "Nonadditivity.SMContactRates.secant_loss"
-    challenge: "lean/verification/SMContactRatesChallenge.lean"
-    verifier_target: "sm-current-rates"
-  - declaration: "Nonadditivity.SMContactRates.enlarged_secant"
-    challenge: "lean/verification/SMContactRatesChallenge.lean"
-    verifier_target: "sm-current-rates"
-  - declaration: "Nonadditivity.SMContactRates.stationary_taylor"
-    challenge: "lean/verification/SMContactRatesChallenge.lean"
-    verifier_target: "sm-current-rates"
-  - declaration: "Nonadditivity.SMContactRates.collision_loss"
-    challenge: "lean/verification/SMContactRatesChallenge.lean"
-    verifier_target: "sm-current-rates"
-  - declaration: "Nonadditivity.smRowAdmissibleSeparation_bits"
-    challenge: "lean/verification/SMSeparationBitsChallenge.lean"
-    verifier_target: "sm-separation-bits"
-  - declaration: "Nonadditivity.SMRows.word_information_bits"
-    challenge: "lean/verification/SMRowBitsChallenge.lean"
-    verifier_target: "sm-row-bits"
-  - declaration: "Nonadditivity.nonadditiveAdmissibleDilationSeparation"
-    challenge: "lean/verification/NonadditiveAdmissibleChallenge.lean"
-    verifier_target: "nonadditive-admissible"
-  - declaration: "Nonadditivity.nonadditiveMeasuredSeparation"
-    challenge: "lean/verification/NonadditiveMeasuredChallenge.lean"
-    verifier_target: "nonadditive-measured"
-  - declaration: "Nonadditivity.nonadditiveTypicalDilationSeparation"
-    challenge: "lean/verification/NonadditiveTypicalChallenge.lean"
-    verifier_target: "nonadditive-typical"
-  - declaration: "Nonadditivity.nonadditiveTypicalExtensiveGaps"
-    challenge: "lean/verification/NonadditiveFormScalingChallenge.lean"
-    verifier_target: "nonadditive-form-scaling"
-  - declaration: "Nonadditivity.nonadditiveDilationSeparation"
-    challenge: "lean/verification/NonadditiveDilationChallenge.lean"
-    verifier_target: "nonadditive"
-  - declaration: "Nonadditivity.nonadditiveExtensiveGaps"
-    challenge: "lean/verification/NonadditiveScalingChallenge.lean"
-    verifier_target: "nonadditive-scaling"
-  - declaration: "Nonadditivity.unassistedClassicalCapacitySeparation"
-    challenge: "lean/verification/MainChallenge.lean"
-    verifier_target: "main"
-  - declaration: "Nonadditivity.fixedMaskEntropyShortfall"
-    challenge: "lean/verification/StrictShortfallChallenge.lean"
-    verifier_target: "strict"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths"
+    challenge: "lean/verification/CatalogueChallenge.lean"
+    verifier_target: "catalogue"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_letter"
+    challenge: "lean/verification/CatalogueChallenge.lean"
+    verifier_target: "catalogue"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_measured_gap"
+    challenge: "lean/verification/BellRateChallenge.lean"
+    verifier_target: "bell"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_three_gaps"
+    challenge: "lean/verification/AdditivityGapsChallenge.lean"
+    verifier_target: "gaps"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_one_shot"
+    challenge: "lean/verification/BellCodeChallenge.lean"
+    verifier_target: "code"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot"
+    challenge: "lean/verification/BellCodeChallenge.lean"
+    verifier_target: "code"
+  - declaration: "Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto"
+    challenge: "lean/verification/ErrorLimitChallenge.lean"
+    verifier_target: "decay"
+  - declaration: "Nonadditivity.DeterministicCatalogue.wide_width_range"
+    challenge: "lean/verification/CatalogueWidthChallenge.lean"
+    verifier_target: "width"
+  - declaration: "Nonadditivity.DeterministicCatalogue.wide_width_order"
+    challenge: "lean/verification/CatalogueWidthChallenge.lean"
+    verifier_target: "width"
+  - declaration: "Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter"
+    challenge: "lean/verification/CatalogueWidthChallenge.lean"
+    verifier_target: "width"
+  - declaration: "Nonadditivity.DeterministicCatalogue.wide_double_shortfall"
+    challenge: "lean/verification/CatalogueWidthChallenge.lean"
+    verifier_target: "width"
+  - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_finite_probability"
+    challenge: "lean/verification/AdmissibleFormsChallenge.lean"
+    verifier_target: "forms"
+  - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_probability"
+    challenge: "lean/verification/AdmissibleFormsChallenge.lean"
+    verifier_target: "forms"
+  - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_form_rates"
+    challenge: "lean/verification/AdmissibleRatesChallenge.lean"
+    verifier_target: "single-form"
+  - declaration: "Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits"
+    challenge: "lean/verification/AdmissibleRatesChallenge.lean"
+    verifier_target: "single-form"
+  - declaration: "Nonadditivity.SMRows.wide_word_information_bits"
+    challenge: "lean/verification/WeightedRowChallenge.lean"
+    verifier_target: "row-query"
+  - declaration: "Nonadditivity.NonadditiveList.weighted_exceptional_fraction"
+    challenge: "lean/verification/WeightedRecoveryChallenge.lean"
+    verifier_target: "weighted-recovery"
+  - declaration: "Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit"
+    challenge: "lean/verification/MaskShortfallChallenge.lean"
+    verifier_target: "shortfall"
+  - declaration: "Nonadditivity.SMRows.manuscript_limits"
+    challenge: "lean/verification/LimitsChallenge.lean"
+    verifier_target: "limits"
+  - declaration: "Nonadditivity.DeterministicEntropy.Physical.shift_on_queries"
+    challenge: "lean/verification/SharpQueriesChallenge.lean"
+    verifier_target: "query-shift"
+  - declaration: "Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input"
+    challenge: "lean/verification/SharpInputChallenge.lean"
+    verifier_target: "exceptional-input"
+  - declaration: "Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost"
+    challenge: "lean/verification/SharpInputChallenge.lean"
+    verifier_target: "exceptional-input"
+  - declaration: "Nonadditivity.SMFiniteShift.tilted_trace"
+    challenge: "lean/verification/SMFinitePenaltyChallenge.lean"
+    verifier_target: "singular-states"
+  - declaration: "Nonadditivity.SMFiniteShift.effect_shift_penalty"
+    challenge: "lean/verification/SMFinitePenaltyChallenge.lean"
+    verifier_target: "singular-states"
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Lean Comparator compared the eight release targets with its frozen statement and
-    replayed the exported proofs in Lean's default kernel and nanoda.
-    lean/verification/nonadditive/revised-catalogue/receipts.json covers the revised all-blocklength,
-    measured and three-gap statements, the operational code, and its fixed-prime error limit.
-    lean/verification/nonadditive/deterministic/receipts.json records the earlier all-blocklength theorem, the measured rate, and the three additivity gaps.
-    lean/verification/nonadditive/deterministic/blocks-receipts.json records four intermediate statements.
-    lean/verification/nonadditive/sm-current/receipts.json records the nine-target admissible-form suite.
-    lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json records the eight release targets on the same build.
-    The derived manuscript theorem is checked by Lake and FinalCheck.lean.
-    lean/verification/nonadditive/admissible/receipts.json records the earlier cited verification.
-    lean/verification/strict-receipts.json archives the earlier release.
+    The frozen manuscript suite compares the declarations in the alignment
+    table. Lean and nanoda accepted all 24 statements. The receipt, input hashes,
+    and negative controls are in lean/verification/manuscript/receipts.json.

@@ -1,4 +1,4 @@
-import CapacityGap.SMRowSeparation
+import CapacityGap.NonadditiveAdmissibleClaim
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 open Nonadditivity.Channels Nonadditivity.ActualConsequences Nonadditivity.RegularizedHolevo
@@ -99,21 +99,5 @@ theorem Dilation.FormRates.toBits {p m : ℕ} [Fact p.Prime] {τ : ℝ} {J : For
   · convert hbell using 1
     dsimp only [Real.logb]
     ring
-
-/-- With the prime fixed, the same positive margin works for every admissible
-form at all sufficiently large even dimensions. Each form supplies one pair
-whose rate bounds hold for all independently chosen blocklengths. -/
-theorem smRowAdmissibleSeparation_bits (p : ℕ) [Fact p.Prime] (big : 10^8 ≤ Real.log (p:ℝ)) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ tolerance : ℝ, 0 < tolerance → ∃ k₀ : ℕ, ∀ k ≥ k₀,
-      (1 - (p:ℝ)/((p:ℝ)^2-1) - tolerance ≤
-        ((Finset.univ.filter fun J : Forms p (2*k) => Admissible J (wordBound p)).card : ℝ) /
-          Fintype.card (Forms p (2*k))) ∧
-      ∀ J : Forms p (2*k), Admissible J (wordBound p) → Dilation.FormRatesBits p (2*k) δ J := by
-  obtain ⟨τ, pos, eventuallyGood⟩ := smRowAdmissibleSeparation p big
-  refine ⟨τ / Real.log 2, div_pos pos (Real.log_pos (by norm_num)), fun tolerance ht => ?_⟩
-  obtain ⟨k₀, good⟩ := eventuallyGood tolerance ht
-  refine ⟨k₀, fun k hk => ?_⟩
-  obtain ⟨probability, rates⟩ := good k hk
-  exact ⟨probability, fun J hJ => (rates J hJ).toBits⟩
 
 end Nonadditivity

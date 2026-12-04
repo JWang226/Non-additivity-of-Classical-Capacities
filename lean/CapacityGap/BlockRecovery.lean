@@ -1,4 +1,4 @@
-import CapacityGap.TreeRecovery
+import CapacityGap.TreeNodes
 
 /-! Summing actual cq conditional information for separate channel uses.
 The word coordinates can have different finite alphabets in different
@@ -40,23 +40,10 @@ theorem sum_questions (D : Finset X → ℝ) (leaf : ∀ s : Finset X, s.card≤
     dsimp only [h] at prev
     linarith only [prev,first]
 
-variable {K V d : Type*} [Fintype X] [Field K] [Fintype K] [DecidableEq K]
-    [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Fintype V] [DecidableEq V]
+variable {K V d : Type*} [Fintype V] [DecidableEq V]
     [Fintype d] [DecidableEq d] [Nonempty d]
 
-omit [DecidableEq X] [Fintype X] in
-/-- Cost of a block for which list recovery is unavailable. -/
-theorem exceptional (p : X → ℝ) (hp : ∀ x,0≤p x) (ρ : X → DensityMatrix d)
-    (s : Finset X) (f : X → V) (h : 0<mass p s) :
-    (∑ y, score p hp ρ (cell s f y)) - (Real.log (Fintype.card V)/3)*mass p s ≤ score p hp ρ s := by
-  have chain := score_chain p hp ρ s f h
-  have conc := EntropyMixtures.densityMatrix_mixture_entropy_concave (prob p s f) (prob_pos p hp s f)
-    (prob_sum p s f h) (fun y => posterior p hp ρ (cell s f y))
-  rw [average_children p hp ρ s f h] at conc
-  have card := shannon_le_log_card (prob p s f) (prob_pos p hp s f) (prob_sum p s f h)
-  linarith only [chain,mul_le_mul_of_nonneg_left conc h.le,mul_le_mul_of_nonneg_left card h.le]
-
-omit [DecidableEq X] [AddCommGroup V] [Fintype X] [Field K] [Fintype K] [DecidableEq K] [Module K V] [FiniteDimensional K V] in
+omit [DecidableEq X] in
 /-- At a block node, conditioning the original word states on block labels
 preserves each measured row's total Born error. -/
 theorem posterior_test_error (p : X → ℝ) (hp : ∀ x,0≤p x) (ρ : X → DensityMatrix d)
@@ -65,45 +52,5 @@ theorem posterior_test_error (p : X → ℝ) (hp : ∀ x,0≤p x) (ρ : X → De
         ∑ x ∈ s, p x*(1-((ρ x).matrix*E (g (f x))).trace.re) :=
   TreeNodes.weighted_error p hp ρ s f (fun v => E (g v)) h
 
-omit [DecidableEq X] [Fintype X] in
-theorem regular {q : ℕ} (hq : 0<q) (p : X → ℝ) (hp : ∀ x,0≤p x) (ρ : X → DensityMatrix d)
-    (s : Finset X) (f : X → V) (h : 0<mass p s) (g : Fin q → V →ₗ[K] K)
-    (E : Fin q → K → Matrix d d ℂ) (h₀ : ∀ i y,0≤E i y) (h₁ : ∀ i y,E i y≤1)
-    (L B H ω : ℝ) (hL : L=Real.log (Fintype.card K)) (hpos : 0<L) (hB : 0<B)
-    (hH : 1≤H) (hω : 0≤ω) (smallH : Real.log H≤L/2)
-    (pack : ∀ i, ∑ y, E i y≤(H*Real.exp ω) • (1 : Matrix d d ℂ))
-    (hc : ∀ Z : Fin q → Finset K, (∀ i, ((Z i).card:ℝ)≤Real.exp (7*L/8)) →
-      ((univ.filter (fun v : V => (9:ℝ)/100*q≤(univ.filter (fun i => g i v∈Z i)).card)).card:ℝ)≤B) :
-    let e := fun (i : Fin q) (x : X) => 1-((ρ x).matrix*E i (g i (f x))).trace.re
-    (∑ y, score p hp ρ (cell s f y)) -
-      (((Real.log 2/3)*(200*B)+(Module.finrank K V:ℝ)*(ω+Real.log 2))*mass p s +
-        (Module.finrank K V:ℝ)*(3*L/q)*(∑ i, ∑ x ∈ s, p x*e i x)) ≤ score p hp ρ s := by
-  let w := prob p s f
-  let child := fun v => posterior p hp ρ (cell s f v)
-  let l (i : Fin q) (v : V) := 1-((child v).matrix*E i (g i v)).trace.re
-  let e (i : Fin q) (x : X) := 1-((ρ x).matrix*E i (g i (f x))).trace.re
-  have info := TreeRecovery.ensemble_information hq w (prob_pos p hp s f) (prob_sum p s f h) child g E h₀ h₁
-    L B H ω hL hpos hB hH hω smallH pack hc
-  dsimp only at info
-  rw [show DensityMatrix.mixture w (prob_pos p hp s f) (prob_sum p s f h) child = posterior p hp ρ s from
-    average_children p hp ρ s f h] at info
-  have scaled := mul_le_mul_of_nonneg_left info h.le
-  have sumerr : mass p s*(∑ v, w v*(∑ i, l i v)) = ∑ i, ∑ x ∈ s, p x*e i x := by
-    simp_rw [Finset.mul_sum]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro i _
-    have same := posterior_test_error p hp ρ s f (g i) (E i) h
-    rw [Finset.mul_sum] at same
-    exact same
-  have chain := score_chain p hp ρ s f h
-  change score p hp ρ s - (∑ y, score p hp ρ (cell s f y)) =
-    mass p s*((posterior p hp ρ s).vonNeumann-(∑ v, w v*(child v).vonNeumann)-shannon w/3) at chain
-  dsimp only
-  change (∑ y, score p hp ρ (cell s f y)) - (_*mass p s+_*(_ : ℝ)*(∑ i, ∑ x ∈ s, p x*e i x)) ≤ _
-  rw [← sumerr]
-  change mass p s * (-((Real.log 2/3)*(200*B)) - (Module.finrank K V:ℝ) *
-    (ω+Real.log 2+(3*L/q)*(∑ v, w v*∑ i,l i v))) ≤ _ at scaled
-  linarith only [chain,scaled]
 
 end Nonadditivity.BlockRecovery

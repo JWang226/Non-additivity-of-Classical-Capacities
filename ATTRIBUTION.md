@@ -1,6 +1,6 @@
 # Sources and attribution
 
-The current formalization accompanies Jinzhao Wang's *Classical capacity of quantum channels is extensively superadditive*. The author credits GPT-6.2 Astra for assistance with the construction, proof, and writing. The verification receipts identify the source snapshots. [Nonadditive verification receipts](lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json)
+The current formalization accompanies Jinzhao Wang's *Classical capacity of quantum channels is extensively superadditive*. The author credits GPT-6.2 Astra for assistance with the construction, proof, and writing. The proof guide identifies the manuscript and its corresponding Lean declarations. [Formal–informal correspondence](PROOF-PATH.md)
 
 The release carries no license grant for the original manuscript, supplement, or proof code. Third-party materials retain their own notices and terms.
 

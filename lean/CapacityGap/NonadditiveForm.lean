@@ -1,62 +1,10 @@
-import CapacityGap.FixedShortfall
-
-/-! Uniformity in the choice of the finite chart and the random-form estimates. -/
+import CapacityGap.ChartCore
+import CapacityGap.CoreCompletion
 
 noncomputable section
 namespace Nonadditivity.NonadditiveForm
-
-open Filter Topology LocalChart QualitativeParameters Finset
+open Finset
 open scoped Classical
-
-private theorem shortfall_mono {p g : ℕ} [Fact p.Prime] {A : Chart p g}
-    {l B ε δ : ℝ} (le : δ ≤ ε) (good : A.shortfall l B ε) :
-    A.shortfall l B δ := by
-  intro n ρ
-  exact (good n ρ).trans (mul_le_mul_of_nonneg_left (sub_le_sub_left le _) (Nat.cast_nonneg _))
-
-/-- One margin works for every sufficiently large square chart satisfying
-the three physical estimates, even if the chart, input and blocklength
-are all chosen adversarially. -/
-theorem uniform_shortfall (p : ℕ) [Fact p.Prime] (big : 10^8 ≤ Real.log (p : ℝ))
-    (Q : Bounds p) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ j : ℕ in atTop, ∀ A : Chart p (j+1),
-      A.shortfall Q.l (Q.l * Q.theta - Real.log (1 + Q.k*Q.u^2)/2) ε := by
-  classical
-  let B := Q.l * Q.theta - Real.log (1 + Q.k*Q.u^2)/2
-  by_contra failure
-  have bad (n k : ℕ) : ∃ j ≥ k, ∃ A : Chart p (j+1),
-      ¬ A.shortfall Q.l B (1 / ((n : ℝ) + 1)) := by
-    by_contra! avoid
-    exact failure ⟨_, by positivity, eventually_atTop.2 ⟨k, avoid⟩⟩
-  choose pick ge witness using bad
-  let j : ℕ → ℕ := Nat.rec (pick 0 0) (fun n prev => pick (n+1) (prev+1))
-  have mono : StrictMono j := strictMono_nat_of_lt_succ fun i =>
-    Nat.lt_of_lt_of_le (Nat.lt_succ_self (j i)) (ge (i+1) (j i+1))
-  have choice (i : ℕ) : ∃ A : Chart p (j i+1),
-      ¬ A.shortfall Q.l B (1 / ((i : ℝ) + 1)) := by
-    cases i with
-    | zero => exact witness 0 0
-    | succ i => exact witness (i+1) (j i+1)
-  choose A hA using choice
-  let chart (k : ℕ) : Chart p (k+1) :=
-    @dite (Chart p (k+1)) (∃ i : ℕ, j i = k) (Classical.propDecidable _)
-      (fun hit => cast (congrArg (fun b : ℕ => Chart p (b+1)) hit.choose_spec) (A hit.choose))
-      (fun _ => Classical.choice (select p (k+1) (Nat.succ_pos _) (by linarith only [big])))
-  have at_index (i : ℕ) : chart (j i) = A i := by
-    have hit : ∃ k, j k = j i := ⟨i, rfl⟩
-    have same (k : ℕ) (eq : j k = j i) :
-        cast (congrArg (fun b : ℕ => Chart p (b+1)) eq) (A k) = A i := by
-      obtain rfl := mono.injective eq
-      rfl
-    simp only [chart, dif_pos hit]
-    exact same hit.choose hit.choose_spec
-  have large : 10^8 ≤ Q.L := Q.L_eq ▸ big
-  obtain ⟨ε, positive, tail⟩ :=
-    ShortfallLimit.uniform Q large (FixedShortfall.physical Q large) chart
-  have small := tendsto_one_div_add_atTop_nhds_zero_nat.eventually_lt_const positive
-  obtain ⟨i, good, error⟩ := ((mono.tendsto_atTop.eventually tail).and small).exists
-  rw [at_index] at good
-  exact hA i (shortfall_mono error.le good)
 
 /-- Counting only nonzero radical vectors gives the manuscript's singular
 fraction \(p/(p^2-1)\) in every positive even dimension. -/

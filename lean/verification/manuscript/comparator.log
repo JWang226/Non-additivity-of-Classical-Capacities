@@ -1,0 +1,69 @@
+info: verification: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Building Challenge
+⚠ [1/12] Built ChallengeErrorLimit (39s)
+warning: ChallengeErrorLimit.lean:9:8: declaration uses `sorry`
+⚠ [2/12] Built ChallengeCatalogueWidth (39s)
+warning: ChallengeCatalogueWidth.lean:6:8: declaration uses `sorry`
+warning: ChallengeCatalogueWidth.lean:10:8: declaration uses `sorry`
+warning: ChallengeCatalogueWidth.lean:14:8: declaration uses `sorry`
+warning: ChallengeCatalogueWidth.lean:18:8: declaration uses `sorry`
+⚠ [4/18] Built ChallengeCatalogue (39s)
+warning: ChallengeCatalogue.lean:11:8: declaration uses `sorry`
+warning: ChallengeCatalogue.lean:30:8: declaration uses `sorry`
+⚠ [5/18] Built ChallengeBellRate (39s)
+warning: ChallengeBellRate.lean:13:8: declaration uses `sorry`
+⚠ [6/18] Built ChallengeAdditivityGaps (39s)
+warning: ChallengeAdditivityGaps.lean:13:8: declaration uses `sorry`
+⚠ [7/18] Built ChallengeBellCode (39s)
+warning: ChallengeBellCode.lean:12:8: declaration uses `sorry`
+warning: ChallengeBellCode.lean:33:8: declaration uses `sorry`
+⚠ [8/18] Built ChallengeAdmissibleForms (39s)
+warning: ChallengeAdmissibleForms.lean:8:8: declaration uses `sorry`
+warning: ChallengeAdmissibleForms.lean:14:8: declaration uses `sorry`
+⚠ [9/18] Built ChallengeAdmissibleRates (39s)
+warning: ChallengeAdmissibleRates.lean:9:8: declaration uses `sorry`
+warning: ChallengeAdmissibleRates.lean:14:8: declaration uses `sorry`
+⚠ [10/18] Built ChallengeLimits (14s)
+warning: ChallengeLimits.lean:11:8: declaration uses `sorry`
+⚠ [11/18] Built ChallengeWeightedRow (14s)
+warning: ChallengeWeightedRow.lean:10:8: declaration uses `sorry`
+⚠ [12/18] Built ChallengeWeightedRecovery (14s)
+warning: ChallengeWeightedRecovery.lean:7:8: declaration uses `sorry`
+⚠ [13/18] Built ChallengeSMFinitePenalty (14s)
+warning: ChallengeSMFinitePenalty.lean:11:8: declaration uses `sorry`
+warning: ChallengeSMFinitePenalty.lean:18:8: declaration uses `sorry`
+⚠ [14/18] Built ChallengeMaskShortfall (14s)
+warning: ChallengeMaskShortfall.lean:13:8: declaration uses `sorry`
+⚠ [15/18] Built ChallengeSharpQueries (14s)
+warning: ChallengeSharpQueries.lean:9:8: declaration uses `sorry`
+⚠ [16/18] Built ChallengeSharpInput (14s)
+warning: ChallengeSharpInput.lean:8:8: declaration uses `sorry`
+warning: ChallengeSharpInput.lean:15:8: declaration uses `sorry`
+✔ [17/18] Built Challenge (5.5s)
+Build completed successfully (18 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths, Nonadditivity.DeterministicCatalogue.catalogue_letter, Nonadditivity.DeterministicCatalogue.catalogue_measured_gap, Nonadditivity.DeterministicCatalogue.catalogue_three_gaps, Nonadditivity.DeterministicCatalogue.catalogue_one_shot, Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot, Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto, Nonadditivity.DeterministicCatalogue.wide_width_range, Nonadditivity.DeterministicCatalogue.wide_width_order, Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter, Nonadditivity.DeterministicCatalogue.wide_double_shortfall, Nonadditivity.NonadditiveAdmissibility.wide_finite_probability, Nonadditivity.NonadditiveAdmissibility.wide_probability, Nonadditivity.NonadditiveAdmissibility.wide_form_rates, Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits, Nonadditivity.SMRows.wide_word_information_bits, Nonadditivity.NonadditiveList.weighted_exceptional_fraction, Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit, Nonadditivity.SMRows.manuscript_limits, Nonadditivity.DeterministicEntropy.Physical.shift_on_queries, Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input, Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost, Nonadditivity.SMFiniteShift.tilted_trace, Nonadditivity.SMFiniteShift.effect_shift_penalty, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Challenge
+Building Solution
+✔ [1/11] Built SolutionCatalogueWidth (11s)
+✔ [2/12] Built SolutionCatalogue (11s)
+✔ [3/15] Built SolutionAdmissibleForms (11s)
+✔ [4/15] Built SolutionAdmissibleRates (11s)
+✔ [6/18] Built SolutionBellRate (11s)
+✔ [7/18] Built SolutionAdditivityGaps (12s)
+✔ [8/18] Built SolutionBellCode (12s)
+✔ [9/18] Built SolutionErrorLimit (12s)
+✔ [10/18] Built SolutionLimits (4.9s)
+✔ [11/18] Built SolutionMaskShortfall (7.5s)
+✔ [12/18] Built SolutionWeightedRecovery (7.7s)
+✔ [13/18] Built SolutionWeightedRow (8.0s)
+✔ [14/18] Built SolutionSharpQueries (7.7s)
+✔ [15/18] Built SolutionSharpInput (7.0s)
+✔ [16/18] Built SolutionSMFinitePenalty (7.0s)
+✔ [17/18] Built Solution (4.1s)
+Build completed successfully (18 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths, Nonadditivity.DeterministicCatalogue.catalogue_letter, Nonadditivity.DeterministicCatalogue.catalogue_measured_gap, Nonadditivity.DeterministicCatalogue.catalogue_three_gaps, Nonadditivity.DeterministicCatalogue.catalogue_one_shot, Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot, Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto, Nonadditivity.DeterministicCatalogue.wide_width_range, Nonadditivity.DeterministicCatalogue.wide_width_order, Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter, Nonadditivity.DeterministicCatalogue.wide_double_shortfall, Nonadditivity.NonadditiveAdmissibility.wide_finite_probability, Nonadditivity.NonadditiveAdmissibility.wide_probability, Nonadditivity.NonadditiveAdmissibility.wide_form_rates, Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits, Nonadditivity.SMRows.wide_word_information_bits, Nonadditivity.NonadditiveList.weighted_exceptional_fraction, Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit, Nonadditivity.SMRows.manuscript_limits, Nonadditivity.DeterministicEntropy.Physical.shift_on_queries, Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input, Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost, Nonadditivity.SMFiniteShift.tilted_trace, Nonadditivity.SMFiniteShift.effect_shift_penalty, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

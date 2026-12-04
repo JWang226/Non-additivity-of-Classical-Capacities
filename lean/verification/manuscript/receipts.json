@@ -1,0 +1,68 @@
+{
+  "suite": "manuscript",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths",
+    "Nonadditivity.DeterministicCatalogue.catalogue_letter",
+    "Nonadditivity.DeterministicCatalogue.catalogue_measured_gap",
+    "Nonadditivity.DeterministicCatalogue.catalogue_three_gaps",
+    "Nonadditivity.DeterministicCatalogue.catalogue_one_shot",
+    "Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot",
+    "Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto",
+    "Nonadditivity.DeterministicCatalogue.wide_width_range",
+    "Nonadditivity.DeterministicCatalogue.wide_width_order",
+    "Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter",
+    "Nonadditivity.DeterministicCatalogue.wide_double_shortfall",
+    "Nonadditivity.NonadditiveAdmissibility.wide_finite_probability",
+    "Nonadditivity.NonadditiveAdmissibility.wide_probability",
+    "Nonadditivity.NonadditiveAdmissibility.wide_form_rates",
+    "Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits",
+    "Nonadditivity.SMRows.wide_word_information_bits",
+    "Nonadditivity.NonadditiveList.weighted_exceptional_fraction",
+    "Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit",
+    "Nonadditivity.SMRows.manuscript_limits",
+    "Nonadditivity.DeterministicEntropy.Physical.shift_on_queries",
+    "Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input",
+    "Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost",
+    "Nonadditivity.SMFiniteShift.tilted_trace",
+    "Nonadditivity.SMFiniteShift.effect_shift_penalty"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "793eb7f7f3ebdcd83bebb26c94076e186c0351493557e88c49fb845bd93d7f53",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "d49ae6bc2e9b8ececd4fe37f0fcfe9ab99e3fa5abad80d9708b339e0d5a0827b",
+  "compiled_proof_library_sha256": "ebbdd1448d63fa152b81913ddd70b8311c7846c5a79ce5fb74aab878991496e1",
+  "nanoda_accepted": true,
+  "manuscript": {
+    "file": "nonadditive.tex",
+    "sha256": "ccee6985bdb8aa34ab8c1088f87551f2ff79d5b514c6a61be41b0b8ea1058c27"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "checked_utc": "2026-12-04T08:59:58+00:00",
+  "verification_inputs": {
+    "check.py": "f00162308e2c15f5b9524f52918f54816a83b21de7f62710a40c5a25f298a1c3",
+    "frozen.sha256": "b352fcb0ab5de111dcb89aefd75ab938a26ff7b4dc0cf12998709bfdead36766",
+    "manuscript-model.sha256": "3e3e6198fd1dc447fe69d5de3ccf4d32777894ae1e82bf26d5de5a1942df1046",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "package-pins.json": "8e9d32a3804662a277e90c1b5d23a36ef9584bbf5a97ca157977e6270f877673",
+    "macos-landrun": "64c70e15a249faacdf91c00eccfc261f8886d4d5745607a3275bfc4e2bc0b38c"
+  },
+  "negative_controls": {
+    "weak": {
+      "target": "Nonadditivity.SMRows.manuscript_limits",
+      "rejection": "Challenge and solution theorem statement do not match",
+      "comparator_exit": 1,
+      "log_sha256": "fe50eb9c18e64ffe553c0199e1d2aa4a27719b4865433f321fb86088bf33d215"
+    },
+    "sorry": {
+      "target": "Nonadditivity.SMRows.manuscript_limits",
+      "rejection": "Illegal axiom detected: 'sorryAx'",
+      "comparator_exit": 1,
+      "log_sha256": "b6946d029f2b5b08ede8d7fd7325d1227c87db1b747c1d99404bfd99daf09c32"
+    }
+  }
+}

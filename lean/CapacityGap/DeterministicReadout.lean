@@ -1,4 +1,4 @@
-import CapacityGap.DeterministicCatalogueKept
+import CapacityGap.DeterministicCatalogueChannels
 import CapacityGap.NonadditiveReadout
 
 /-! The product Bell encoding and orthonormal readout for the scheduled channels.

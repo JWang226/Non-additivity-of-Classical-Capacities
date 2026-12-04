@@ -1,141 +1,97 @@
 import CapacityGap
 
-/-- info: 'Nonadditivity.fixedMaskEntropyShortfall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.fixedMaskEntropyShortfall
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths
 
-/-- info: 'Nonadditivity.unassistedClassicalCapacitySeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.unassistedClassicalCapacitySeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_letter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_letter
 
-/-- info: 'Nonadditivity.nonadditiveDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveDilationSeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_measured_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_measured_gap
 
-/-- info: 'Nonadditivity.nonadditiveTypicalDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveTypicalDilationSeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_three_gaps
 
-/-- info: 'Nonadditivity.nonadditiveExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveExtensiveGaps
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_one_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_one_shot
 
-/-- info: 'Nonadditivity.nonadditiveTypicalExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveTypicalExtensiveGaps
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot
 
-/-- info: 'Nonadditivity.Dilation.representation_readout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.Dilation.representation_readout
+/-- info: 'Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto
 
-/-- info: 'Nonadditivity.nonadditiveMeasuredSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveMeasuredSeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.wide_width_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.wide_width_range
 
-/-- info: 'Nonadditivity.nonadditiveAdmissibleDilationSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveAdmissibleDilationSeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.wide_width_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.wide_width_order
 
-/-- info: 'Nonadditivity.nonadditiveAdmissibleExtensiveGaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveAdmissibleExtensiveGaps
+/-- info: 'Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter
 
-/-- info: 'Nonadditivity.nonadditiveManuscriptSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.nonadditiveManuscriptSeparation
+/-- info: 'Nonadditivity.DeterministicCatalogue.wide_double_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.wide_double_shortfall
 
-/-- info: 'Nonadditivity.SMRows.word_information' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMRows.word_information
+/-- info: 'Nonadditivity.NonadditiveAdmissibility.wide_finite_probability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.NonadditiveAdmissibility.wide_finite_probability
 
-/-- info: 'Nonadditivity.smRowAdmissibleSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.smRowAdmissibleSeparation
+/-- info: 'Nonadditivity.NonadditiveAdmissibility.wide_probability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.NonadditiveAdmissibility.wide_probability
 
-/-- info: 'Nonadditivity.Affinity.jensen_affinity_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.Affinity.jensen_affinity_bits
+/-- info: 'Nonadditivity.NonadditiveAdmissibility.wide_form_rates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.NonadditiveAdmissibility.wide_form_rates
 
-/-- info: 'Nonadditivity.SMPhysicalRows.fourier_record_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMPhysicalRows.fourier_record_bits
+/-- info: 'Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits
 
-/-- info: 'Nonadditivity.SMRows.word_information_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMRows.word_information_bits
+/-- info: 'Nonadditivity.SMRows.wide_word_information_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.SMRows.wide_word_information_bits
 
-/-- info: 'Nonadditivity.smRowAdmissibleSeparation_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.smRowAdmissibleSeparation_bits
+/-- info: 'Nonadditivity.NonadditiveList.weighted_exceptional_fraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.NonadditiveList.weighted_exceptional_fraction
 
-/-- info: 'Nonadditivity.SMContactRates.retention_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMContactRates.retention_half
+/-- info: 'Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit
 
-/-- info: 'Nonadditivity.SMContactRates.secant_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMContactRates.secant_loss
+/-- info: 'Nonadditivity.SMRows.manuscript_limits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.SMRows.manuscript_limits
 
-/-- info: 'Nonadditivity.SMContactRates.enlarged_secant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMContactRates.enlarged_secant
+/-- info: 'Nonadditivity.DeterministicEntropy.Physical.shift_on_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicEntropy.Physical.shift_on_queries
 
-/-- info: 'Nonadditivity.SMContactRates.stationary_taylor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMContactRates.stationary_taylor
+/-- info: 'Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input
 
-/-- info: 'Nonadditivity.SMContactRates.collision_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMContactRates.collision_loss
+/-- info: 'Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost
 
-/-- info: 'Nonadditivity.MaskIntersection.completed_mask_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.MaskIntersection.completed_mask_test
+/-- info: 'Nonadditivity.SMFiniteShift.tilted_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.SMFiniteShift.tilted_trace
 
-/-- info: 'Nonadditivity.SMRows.word_information_manuscript_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMRows.word_information_manuscript_bits
-
-/-- info: 'Nonadditivity.SMRows.equationNine_current' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.SMRows.equationNine_current
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.explicit_all_blocklengths
-
-set_option pp.width 200 in
-/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_measured_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.explicit_measured_gap
-
-set_option pp.width 200 in
-/-- info: 'Nonadditivity.DeterministicCatalogue.explicit_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.explicit_three_gaps
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.revised_all_blocklengths' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.revised_all_blocklengths
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.revised_measured_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.revised_measured_gap
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.revised_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.revised_three_gaps
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.revised_one_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.revised_one_shot
-
-/-- info: 'Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto
+/-- info: 'Nonadditivity.SMFiniteShift.effect_shift_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonadditivity.SMFiniteShift.effect_shift_penalty

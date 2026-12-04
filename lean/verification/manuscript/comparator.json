@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nonadditivity.DeterministicCatalogue.catalogue_all_blocklengths",
+    "Nonadditivity.DeterministicCatalogue.catalogue_letter",
+    "Nonadditivity.DeterministicCatalogue.catalogue_measured_gap",
+    "Nonadditivity.DeterministicCatalogue.catalogue_three_gaps",
+    "Nonadditivity.DeterministicCatalogue.catalogue_one_shot",
+    "Nonadditivity.DeterministicCatalogue.catalogue_letter_one_shot",
+    "Nonadditivity.DeterministicCatalogue.catalogue_one_shot_error_tendsto",
+    "Nonadditivity.DeterministicCatalogue.wide_width_range",
+    "Nonadditivity.DeterministicCatalogue.wide_width_order",
+    "Nonadditivity.DeterministicCatalogue.wide_threshold_le_letter",
+    "Nonadditivity.DeterministicCatalogue.wide_double_shortfall",
+    "Nonadditivity.NonadditiveAdmissibility.wide_finite_probability",
+    "Nonadditivity.NonadditiveAdmissibility.wide_probability",
+    "Nonadditivity.NonadditiveAdmissibility.wide_form_rates",
+    "Nonadditivity.NonadditiveAdmissibility.wide_admissible_separation_bits",
+    "Nonadditivity.SMRows.wide_word_information_bits",
+    "Nonadditivity.NonadditiveList.weighted_exceptional_fraction",
+    "Nonadditivity.DeterministicEntropy.Physical.wide_mask_deficit",
+    "Nonadditivity.SMRows.manuscript_limits",
+    "Nonadditivity.DeterministicEntropy.Physical.shift_on_queries",
+    "Nonadditivity.DeterministicCatalogue.ordered_rate_le_good_input",
+    "Nonadditivity.DeterministicCatalogue.ordered_pair_input_cost",
+    "Nonadditivity.SMFiniteShift.tilted_trace",
+    "Nonadditivity.SMFiniteShift.effect_shift_penalty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

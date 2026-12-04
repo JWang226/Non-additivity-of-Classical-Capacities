@@ -1,5 +1,6 @@
 import CapacityGap.DeterministicEntropyGeometry
-import CapacityGap.SMPhysicalRowsRecord
+import CapacityGap.PhysicalQueries
+import CapacityGap.RecoveryFrame
 
 /-! The Fourier record on a list of physical forms, with its own completion
 and Schur commutation matrix in each local block. -/

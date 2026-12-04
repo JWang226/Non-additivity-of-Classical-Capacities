@@ -1,4 +1,4 @@
-import CapacityGap.DeterministicSeparation
+import CapacityGap.DeterministicChannelsPartition
 import CapacityGap.NonadditiveEntropy
 
 /-! The one-use minimum-output-entropy loss for the ordered catalogue pair,
@@ -101,31 +101,5 @@ theorem product_entropy_gap (xs : List (WeylBlock p)) (two : (2 : ZMod p) ≠ 0)
   let A := productCovariance _ (fun a : WeylBlock p => maskCovariance a two l lo hi) xs
   let B := productCovariance _ (fun a : WeylBlock p => dilationCovariance a two) xs
   exact minimumEntropy_gap A.cov B.cov
-
-/-- The explicit scheduled pair has all three additivity gaps in bits, with the
-same dimension-dependent lower bound. -/
-theorem explicit_three_gaps (p H : ℕ) [Fact p.Prime]
-    (big : 10^8 ≤ Real.log (p : ℝ)) (size : thresholdSize p ≤ 2*H) :
-    let q := Classical.choice (QualitativeParameters.bounds p big)
-    let two : (2 : ZMod p) ≠ 0 := NonadditiveForm.two_ne_zero (by linarith only [big])
-    let xs := orderedBlocks p H
-    let P := maskProduct xs two q.l (by linarith only [q.retention_lo])
-      (by linarith only [q.retention_hi])
-    let Q := dilationProduct xs two
-    let m : ℝ := (2*H : ℕ)
-    let J := tensorChannel P Q
-    let loss := minimumEntropyBits P.channel + minimumEntropyBits Q.channel -
-      minimumEntropyBits J.channel
-    let gap := m/(4*(p : ℝ)^128)
-    J.chi - P.chi - Q.chi = loss ∧
-      gap ≤ J.regularizedHolevo - P.regularizedHolevo - Q.regularizedHolevo ∧
-      gap ≤ J.chi - P.chi - Q.chi ∧ gap ≤ loss := by
-  intro q two xs P Q m J loss gap
-  have h := (explicit_all_blocklengths p H big size).2.2
-  have margin : P.regularizedHolevo + Q.regularizedHolevo + gap ≤ J.chi := h.1.trans h.2
-  have eq : J.chi - P.chi - Q.chi = loss := product_entropy_gap xs two q.l _ _
-  have hol : gap ≤ J.chi - P.chi - Q.chi := by
-    linarith only [margin, P.chi_le_regularizedHolevo, Q.chi_le_regularizedHolevo]
-  exact ⟨eq, by linarith only [margin, J.chi_le_regularizedHolevo], hol, hol.trans eq.le⟩
 
 end Nonadditivity.DeterministicCatalogue

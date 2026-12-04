@@ -6,18 +6,23 @@ Both kernels accepted all 24 declarations on the recorded source snapshot. The r
 
 ## Run Comparator and nanoda
 
-From `lean/`, first build the proof as described in the [project README](../../README.md#reproduce-the-checks). Then run
+From `lean/`, prepare the model and dependency cache as described in the [project README](../../README.md#reproduce-the-checks). Run `./verify.sh` for bare Lean. To compare the frozen statements, install Comparator and run
 
 ```sh
 verification/setup-tools.sh
+./verify.sh --comparator
+```
+
+To include independent kernel replay, build nanoda and run
+
+```sh
 git clone https://github.com/ammkrn/nanoda_lib.git .lake/verification/tools/nanoda
 git -C .lake/verification/tools/nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
 cargo build --release --locked --manifest-path .lake/verification/tools/nanoda/Cargo.toml
-export PATH="$PWD/.lake/verification/tools/nanoda/target/release:$PATH"
-python3 verification/check.py manuscript --compiled --nanoda
+./verify.sh --nanoda
 ```
 
-The run directory printed by the checker contains its configuration, the comparator transcript, the proof-source and compiled-library manifests, and the verdicts. A successful run requires acceptance by both kernels. Comparator permits `propext`, `Classical.choice`, and `Quot.sound`. The `sorry` declarations in the frozen reference files specify the targets. Every submitted proof must pass the axiom check.
+The run directory printed by the checker contains its configuration, the comparator transcript, the proof-source and compiled-library manifests, and the verdicts. With `--nanoda`, a successful run requires acceptance by both kernels. Comparator permits `propext`, `Classical.choice`, and `Quot.sound`. The `sorry` declarations in the frozen reference files specify the targets. Every submitted proof must pass the axiom check.
 
 To exercise the two rejection paths, run
 

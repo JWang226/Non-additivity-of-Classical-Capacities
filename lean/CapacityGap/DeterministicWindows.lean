@@ -45,17 +45,13 @@ variable {I d : Type*} [Fintype I] [Fintype d] [DecidableEq d]
 
 /-- Expected absolute mismatch of the two physical spectra, in natural log
 coordinates as required by the finite-window Kraus lemma. -/
-theorem absolute_loss {p : ℕ} (hp : 2 ≤ p)
+theorem absolute_loss_of_sq {u : ℝ} (u0 : 0 < u) (u1 : u ≤ 1)
     (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hn : ∑ i, w i ≤ 1)
     (a b : I → DensityMatrix d) {K : ℝ} (hK : 0 < K)
     (dom : ∀ i, ∃ M : ℝ, (a i).matrix ≤ M • (b i).matrix)
     (small : ∑ i, w i * (Real.exp (-Real.log K/2) * Real.sqrt (collision (a i) (b i)) - 1 -
-      (relativeEntropy (a i) (b i)-Real.log K)/2) ≤ ((p:ℝ)^62)⁻¹) :
-    ∑ i, w i * FineWindow.logRatioLoss (a i) (b i) K ≤ 201*((p:ℝ)^31)⁻¹ := by
-  have pp : (2:ℝ) ≤ p := by exact_mod_cast hp
-  let u := ((p:ℝ)^31)⁻¹
-  have u0 : 0 < u := by dsimp [u]; positivity
-  have u1 : u ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith : (1:ℝ) ≤ p))
+      (relativeEntropy (a i) (b i)-Real.log K)/2) ≤ u^2) :
+    ∑ i, w i * FineWindow.logRatioLoss (a i) (b i) K ≤ 201*u := by
   let loss (i : I) := Real.exp (-Real.log K/2)*Real.sqrt (collision (a i) (b i))-1 -
     (relativeEntropy (a i) (b i)-Real.log K)/2
   have each (i : I) : FineWindow.logRatioLoss (a i) (b i) K ≤ u + (200/u)*loss i := by
@@ -87,14 +83,26 @@ theorem absolute_loss {p : ℕ} (hp : 2 ≤ p)
   have avg := sum_le_sum (s:=univ) fun i _ => mul_le_mul_of_nonneg_left (each i) (hw i)
   simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
     mul_left_comm (w _) (200/u), ← Finset.mul_sum] at avg
-  have factor : ((p:ℝ)^62)⁻¹ = u^2 := by dsimp [u]; rw [inv_pow,← pow_mul]
   change (∑ i, w i * loss i) ≤ _ at small
-  rw [factor] at small
   have K' := mul_le_mul_of_nonneg_left small (by positivity : 0 ≤ 200/u)
   have scale : (200/u)*u^2 = 200*u := by field_simp
   rw [scale] at K'
   change _ ≤ 201*u
   linarith only [avg,K',mul_le_mul_of_nonneg_right hn u0.le]
+
+theorem absolute_loss {p : ℕ} (hp : 2 ≤ p)
+    (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hn : ∑ i, w i ≤ 1)
+    (a b : I → DensityMatrix d) {K : ℝ} (hK : 0 < K)
+    (dom : ∀ i, ∃ M : ℝ, (a i).matrix ≤ M • (b i).matrix)
+    (small : ∑ i, w i * (Real.exp (-Real.log K/2) * Real.sqrt (collision (a i) (b i)) - 1 -
+      (relativeEntropy (a i) (b i)-Real.log K)/2) ≤ ((p:ℝ)^62)⁻¹) :
+    ∑ i, w i * FineWindow.logRatioLoss (a i) (b i) K ≤ 201*((p:ℝ)^31)⁻¹ := by
+  have pp : (2:ℝ) ≤ p := by exact_mod_cast hp
+  let u := ((p:ℝ)^31)⁻¹
+  have u0 : 0 < u := by dsimp [u]; positivity
+  have u1 : u ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith : (1:ℝ) ≤ p))
+  apply absolute_loss_of_sq u0 u1 w hw hn a b hK dom
+  simpa only [u, inv_pow, ← pow_mul] using small
 
 /-- Physical binned effects for every restored-coordinate state. The cap on
 the masked expectation and the rejection estimate both concern the same tags.

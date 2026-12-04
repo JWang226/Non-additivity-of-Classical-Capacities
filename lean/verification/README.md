@@ -37,6 +37,12 @@ python3 verification/check.py deterministic-blocks --compiled --nanoda
 
 The first suite compares three frozen statements for the same ordered pair. They bound all independent blocklengths, give the mutual information of the Bell measurement, and bound the capacity, Holevo and minimum-output-entropy gaps. The suite pins the local definitions used by all three statements. Its only mathematical hypotheses on the parameters are primality, the lower bound on $\ln p$, and the stated size cutoff. The second suite compares four intermediate statements covering the bad-form frequency, heterogeneous Weyl moment, averaged row contradiction, and exceptional-output estimate. The vendored model uses HSW regularization. [Frozen end-to-end statement](DeterministicSeparationChallenge.lean) · [End-to-end receipt](nonadditive/deterministic/receipts.json) · [Intermediate receipt](nonadditive/deterministic/blocks-receipts.json)
 
+### Revised catalogue and one-shot code
+
+Run `python3 verification/check.py revised-catalogue --compiled --nanoda` from `lean/` after `lake build +CapacityGap`. Five frozen declarations cover the revised all-blocklength margin and cutoff, the measured Bell rate, the three additivity gaps, the one-use code with its message-by-message Born error bound, and the limit as the even channel size grows. [Operational challenge](RevisedOneShotChallenge.lean) · [Fixed-prime limit](RevisedDecayChallenge.lean) · [Five-target receipt](nonadditive/revised-catalogue/receipts.json)
+
+The historical-margin control submits the proof of the earlier all-blocklength theorem under the revised target name. Comparator must reject the statement mismatch. To reproduce the control, run `python3 verification/check.py deterministic-revised-separation --compiled --nanoda --candidate verification/nonadditive/revised-catalogue/ArchivedMarginControl.lean`. The expected exit status is 1. [Control transcript](nonadditive/revised-catalogue/archived-margin-control.log)
+
 ## Independent kernel replay with nanoda
 
 Run `python3 verification/check.py nonadditive-release --compiled --nanoda` after building the public package and the pinned checkers. The release group checks eight frozen targets against one compiled proof library. Individual targets can be selected by name. [Archived Nonadditive receipts](nonadditive/admissible/receipts.json) · [Archived combined transcript](nonadditive/admissible/nonadditive-release.log) · [Reference rejection](nonadditive/admissible/reference-control.log) · [Earlier seven-target receipt](nonadditive/receipts.json)

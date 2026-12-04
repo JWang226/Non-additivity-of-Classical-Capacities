@@ -15,8 +15,8 @@ project:
 sources:
   - title: "Classical capacity of quantum channels is extensively superadditive"
     type: "original-proof"
-    id: "sha256:4f283cd3c7612a75a129331e0fc86ccbe2bbbefd90193bfeb28052afc569a8bc"
-    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14, (S8), and Theorem S16"
+    id: "sha256:2c7bfb0e956903a298f348e3ad40cf665c6e5a923d988430fde545e0f9610c86"
+    location: "Theorem 1, Proposition S2, (9)–(10), Supplemental Theorem S6, the finite contact estimates in Lemmas S7 and S9, the bin-width estimate and core transfer in S9, Lemma S14, (S8), Theorem S16, Lemma S17, and Corollary 2 (SM S4.4)"
     relationship: "formalizes"
     note: >-
       Manuscript by Jinzhao Wang. The admissible-form theorem counts the forms
@@ -47,12 +47,39 @@ status:
     and entangled inputs, a uniform alternating-form probability bound at all
     sufficiently large even sizes, and extensive capacity, Holevo and minimum
     output entropy gaps. The deterministic catalogue has an explicit cutoff and
-    a capacity gap of at least m/(4p^128) bits. The earlier numerical challenge
+    a capacity gap of at least m/(2p^12) bits. A single joint use admits a code
+    with at least m/(4p^12) - log2(p) more bits than the separate capacities
+    and exponentially vanishing maximal error at fixed prime. The earlier numerical challenge
     uses separate constants and remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "Nonadditivity.DeterministicCatalogue.revised_all_blocklengths"
+      file: "lean/CapacityGap/DeterministicRevisedSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.revised_measured_gap"
+      file: "lean/CapacityGap/RevisedCatalogueGaps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.revised_three_gaps"
+      file: "lean/CapacityGap/RevisedCatalogueGaps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot"
+      file: "lean/CapacityGap/RevisedOneShot.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"
+      file: "lean/CapacityGap/OneShotDecay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
     - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
       file: "lean/CapacityGap/DeterministicEntropyGap.lean"
       sorry_count: 0
@@ -202,6 +229,21 @@ fidelity:
     Holevo–Schumacher–Westmoreland coding theorem outside this development.
 
 alignment:
+  - declaration: "Nonadditivity.DeterministicCatalogue.revised_all_blocklengths"
+    challenge: "lean/verification/RevisedSeparationChallenge.lean"
+    verifier_target: "deterministic-revised-separation"
+  - declaration: "Nonadditivity.DeterministicCatalogue.revised_measured_gap"
+    challenge: "lean/verification/RevisedReadoutChallenge.lean"
+    verifier_target: "deterministic-revised-readout"
+  - declaration: "Nonadditivity.DeterministicCatalogue.revised_three_gaps"
+    challenge: "lean/verification/RevisedGapsChallenge.lean"
+    verifier_target: "deterministic-revised-gaps"
+  - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot"
+    challenge: "lean/verification/RevisedOneShotChallenge.lean"
+    verifier_target: "deterministic-one-shot"
+  - declaration: "Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"
+    challenge: "lean/verification/RevisedDecayChallenge.lean"
+    verifier_target: "deterministic-one-shot-decay"
   - declaration: "Nonadditivity.DeterministicCatalogue.explicit_three_gaps"
     challenge: "lean/verification/DeterministicGapsChallenge.lean"
     verifier_target: "deterministic-gaps"
@@ -271,7 +313,9 @@ review:
   notes: >-
     Lean Comparator compared the eight release targets with its frozen statement and
     replayed the exported proofs in Lean's default kernel and nanoda.
-    lean/verification/nonadditive/deterministic/receipts.json records the all-blocklength theorem, the measured rate, and the three additivity gaps.
+    lean/verification/nonadditive/revised-catalogue/receipts.json covers the revised all-blocklength,
+    measured and three-gap statements, the operational code, and its fixed-prime error limit.
+    lean/verification/nonadditive/deterministic/receipts.json records the earlier all-blocklength theorem, the measured rate, and the three additivity gaps.
     lean/verification/nonadditive/deterministic/blocks-receipts.json records four intermediate statements.
     lean/verification/nonadditive/sm-current/receipts.json records the nine-target admissible-form suite.
     lean/verification/nonadditive/sm-current/nonadditive-release-receipts.json records the eight release targets on the same build.

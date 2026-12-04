@@ -19,9 +19,9 @@ near saturation, with positive definiteness needed only for this intermediate
 construction. The resulting normalized entropy bounds and errors are uniform
 in the number of blocks. -/
 theorem packed_record (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L)
-    (hm : 0<m) (hn : 0<n) (large : p^4096 ≤ m)
+    (hm : 0<m) (hn : 0<n) (large : p^128 ≤ m)
     (ρ : Entropy.DensityMatrix d) (full : ρ.matrix.PosDef) (δ η : ℝ)
-    (slack : η+δ ≤ 2*((p:ℝ)^128)⁻¹)
+    (slack : η+δ ≤ 2*((p:ℝ)^12)⁻¹)
     (size : ∀ j, mean (NonadditiveMeanCore.added (A j).C) Q.l ≤ Real.sqrt m)
     (rad : (∑ v, Q.u^(univ.filter (fun i => v i≠0)).card *
         Complex.normSq (ρ.matrix * Y.W v).trace) ≤
@@ -33,19 +33,19 @@ theorem packed_record (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L)
     ∃ R : Assignment A, R.Packed Q.root ∧ ∀ z, 0<z → z<Q.l →
       wordBound Q.l t Q.theta Q.L δ η r z ≤ R.wordRate Q.l t ∧
       R.infoRate Q.l t ≤ ShortfallBudget.memoryBound Q.l Q.theta Q.L (Real.log (1+Q.k*Q.u^2)) δ r ∧
-      R.errorRate Q.l t ≤ rejectionBound Q.theta (centerBound Q.l t Q.theta Q.L δ η r z) (2*((p:ℝ)^15)⁻¹) := by
+      R.errorRate Q.l t ≤ rejectionBound Q.theta (centerBound Q.l t Q.theta Q.L δ η r z) (2*(DeterministicContact.spectralScale p ^ 24)⁻¹) := by
   intro t r
   let S := system A h₂ Y hd
   let C := completion A
   let X := LocalChart.input S (Nat.mul_pos hn hm) ρ full C (contains A)
   have pp : (0:ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
-  have large' : (p:ℝ)^4096 ≤ m := by exact_mod_cast large
+  have large' : (p:ℝ)^128 ≤ m := by exact_mod_cast large
   have npos : (0:ℝ)<n := Nat.cast_pos.mpr hn
   have mpos : (0:ℝ)<m := Nat.cast_pos.mpr hm
-  have hroot : (p:ℝ)^2048 ≤ Real.sqrt m := by
+  have hroot : (p:ℝ)^64 ≤ Real.sqrt m := by
     apply Real.le_sqrt_of_sq_le
     simpa only [← pow_mul] using large'
-  have hcomp : X.completionRate Q.l ≤ ((p:ℝ)^2048)⁻¹ := by
+  have hcomp : X.completionRate Q.l ≤ ((p:ℝ)^64)⁻¹ := by
     have med : mean (NonadditiveMeanCore.added C) Q.l ≤ (n:ℝ)*Real.sqrt m := by
       rw [show C=completion A from rfl, completion_mean]
       simpa using sum_le_sum (s:=univ) (fun j _ => size j)
@@ -57,9 +57,9 @@ theorem packed_record (Q : QualitativeParameters.Bounds p) (big : 10^8≤Q.L)
         field_simp [npos.ne',mpos.ne',(Real.sqrt_pos.mpr mpos).ne']
         nlinarith only [Real.sq_sqrt mpos.le]
       _ ≤ _ := inv_anti₀ (by positivity) hroot
-  have dim : (X.m:ℝ)⁻¹ ≤ ((p:ℝ)^4096)⁻¹ := by
+  have dim : (X.m:ℝ)⁻¹ ≤ ((p:ℝ)^128)⁻¹ := by
     apply inv_anti₀ (by positivity)
-    change (p:ℝ)^4096 ≤ ((n*m:ℕ):ℝ)
+    change (p:ℝ)^128 ≤ ((n*m:ℕ):ℝ)
     exact_mod_cast large.trans (Nat.le_mul_of_pos_left _ hn)
   have sat : X.saturated Q.k Q.u Q.l (1+Q.k*Q.u) δ := by
     change _ ≤ ∑ b, Tilt.maskMass Q.l b * (Real.log (Fintype.card d) -

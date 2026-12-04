@@ -2,7 +2,9 @@
 
 This repository contains the Lean 4 formalization of Jinzhao Wang’s finite-dimensional channel construction. A Bell measurement on one joint use of the mask and dilation channels yields mutual information above the sum of their individual capacities. Each individual capacity already allows coding over arbitrarily many uses. [Formal–informal correspondence](PROOF-PATH.md#formal-informal-correspondence)
 
-The deterministic construction enumerates all nonsingular alternating forms of a smaller size, repeats the complete list along the diagonal, and pads the remaining coordinates in pairs. For each fixed prime $p$ with $\ln p\ge 10^8$ and every sufficiently large even $m$, one use of the resulting pair has a Bell rate at least $m/(4p^{128})$ bits above the sum of the two separately regularized capacities. Supplemental Theorem S16 gives a finite threshold for $m$. [All-blocklength theorem](lean/CapacityGap/DeterministicSeparation.lean) · [Measured Bell rate](lean/CapacityGap/DeterministicMeasuredSeparation.lean) · [Frozen statement](lean/verification/DeterministicSeparationChallenge.lean) · [Lean and nanoda receipt](lean/verification/nonadditive/deterministic/receipts.json)
+The deterministic construction repeats a catalogue of small nonsingular alternating forms. Fix a prime $p$ with $\ln p\ge10^8$, and write $H_b$ for the number of coordinates in one complete catalogue of width $b$. At every even size $m\ge H_{p^{128}+1}^2$, the Bell rate exceeds the sum of the separately regularized capacities by at least $m/(2p^{12})$ bits. The same pair works for any two positive blocklengths. [Theorem S16](lean/CapacityGap/DeterministicRevisedSeparation.lean) · [Measured Bell rate and three gaps](lean/CapacityGap/RevisedCatalogueGaps.lean)
+
+Corollary 2 gives a code for one use of that pair. Its message size in bits exceeds the sum of the two separate capacities by at least $m/(4p^{12})-\log_2 p$. A single encoder and decoder work for every message, with maximal error decreasing exponentially as $m$ grows at fixed $p$. [Operational theorem](lean/CapacityGap/RevisedOneShot.lean) · [Error exponent](lean/CapacityGap/OneShotError.lean) · [Fixed-prime limit](lean/CapacityGap/OneShotDecay.lean) · [Comparator and nanoda receipt](lean/verification/nonadditive/revised-catalogue/receipts.json)
 
 The [fixed-pair theorem in bits](lean/CapacityGap/SMSeparationBits.lean) covers every pair of positive blocklengths. The admissible-form verification suite also checks the manuscript’s finite row-query inequality and the two bounds in (9) that force the strict gap. [Frozen statements and reproduction instructions](lean/verification/README.md#independent-row-queries-and-9)
 
@@ -20,10 +22,11 @@ Fix a prime $p$ with $\ln p\ge 10^8$. At every sufficiently large even coordinat
 
 | Result | Lean declaration and proof | Frozen Comparator statement |
 | --- | --- | --- |
-| Explicit capacity, one-use Holevo, and minimum-output-entropy gaps | [Three gaps for the same catalogue](lean/CapacityGap/DeterministicEntropyGap.lean) | [Three-gap bound](lean/verification/DeterministicGapsChallenge.lean) |
-| Theorem S16, deterministic pair at each eligible size and its measured gap | [All blocklengths](lean/CapacityGap/DeterministicSeparation.lean) · [Bell measurement](lean/CapacityGap/DeterministicMeasuredSeparation.lean) | [Rates and dimensions](lean/verification/DeterministicSeparationChallenge.lean) · [Measured gap](lean/verification/DeterministicReadoutChallenge.lean) |
+| Explicit capacity, one-use Holevo, and minimum-output-entropy gaps | [Three gaps for the same catalogue](lean/CapacityGap/RevisedCatalogueGaps.lean) | [Three-gap bound](lean/verification/RevisedGapsChallenge.lean) |
+| Theorem S16 with gap $m/(2p^{12})$, including the measured Bell rate | [All blocklengths](lean/CapacityGap/DeterministicRevisedSeparation.lean) · [Bell measurement](lean/CapacityGap/RevisedCatalogueGaps.lean) | [Rates and dimensions](lean/verification/RevisedSeparationChallenge.lean) · [Measured gap](lean/verification/RevisedReadoutChallenge.lean) |
+| Corollary 2, one joint use and vanishing maximal error | [One-shot code](lean/CapacityGap/RevisedOneShot.lean) · [Limit](lean/CapacityGap/OneShotDecay.lean) | [Code and error](lean/verification/RevisedOneShotChallenge.lean) · [Fixed-prime limit](lean/verification/RevisedDecayChallenge.lean) |
 | Strict entropy shortfall at every blocklength | [Nonadditivity.fixedMaskEntropyShortfall](lean/CapacityGap/FixedShortfall.lean) | [Strict shortfall](lean/verification/StrictShortfallChallenge.lean) |
-| Theorem 1, both inequalities for the same pair | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Main theorem](lean/verification/MainChallenge.lean) |
+| Qualitative fixed-pair separation underlying Theorem 1 | [Nonadditivity.unassistedClassicalCapacitySeparation](lean/CapacityGap/CapacitySeparation.lean) | [Main theorem](lean/verification/MainChallenge.lean) |
 | Explicit channels, Bell benchmark and independent blocklengths | [Nonadditivity.nonadditiveDilationSeparation](lean/CapacityGap/NonadditiveSeparation.lean) | [Physical pair](lean/verification/NonadditiveDilationChallenge.lean) |
 | A specified Bell encoding and measurement beat both separate capacities combined | [Nonadditivity.nonadditiveMeasuredSeparation](lean/CapacityGap/NonadditiveMeasured.lean) | [Exact measured information](lean/verification/NonadditiveMeasuredChallenge.lean) |
 | Strict margin for every admissible form and probability of that same set | [Nonadditivity.nonadditiveAdmissibleDilationSeparation](lean/CapacityGap/NonadditiveAdmissible.lean) | [Exact admissibility and rates](lean/verification/NonadditiveAdmissibleChallenge.lean) |
@@ -62,7 +65,7 @@ To compare the frozen statements and replay their proofs with Lean's kernel, run
 
 ```sh
 verification/setup-tools.sh
-python3 verification/check.py deterministic-catalogue --compiled
+python3 verification/check.py revised-catalogue --compiled
 python3 verification/check.py nonadditive-release --compiled
 ```
 
@@ -75,7 +78,7 @@ git clone https://github.com/ammkrn/nanoda_lib.git .lake/verification/tools/nano
 git -C .lake/verification/tools/nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
 cargo build --release --locked --manifest-path .lake/verification/tools/nanoda/Cargo.toml
 export PATH="$PWD/.lake/verification/tools/nanoda/target/release:$PATH"
-python3 verification/check.py deterministic-catalogue --compiled --nanoda
+python3 verification/check.py revised-catalogue --compiled --nanoda
 python3 verification/check.py deterministic-blocks --compiled --nanoda
 python3 verification/check.py nonadditive-release --compiled --nanoda
 python3 verification/check.py sm-bits --compiled --nanoda

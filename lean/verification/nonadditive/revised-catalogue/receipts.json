@@ -1,0 +1,51 @@
+{
+  "suite": "revised-catalogue",
+  "control": null,
+  "compiled_submission": true,
+  "comparator_revision": "1cfc5d8ad183bf65efe7accd0efc175b6b8f25b6",
+  "compared_names": [
+    "Nonadditivity.DeterministicCatalogue.revised_all_blocklengths",
+    "Nonadditivity.DeterministicCatalogue.revised_measured_gap",
+    "Nonadditivity.DeterministicCatalogue.revised_three_gaps",
+    "Nonadditivity.DeterministicCatalogue.revised_one_shot",
+    "Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"
+  ],
+  "comparator_exit": 0,
+  "log_sha256": "51d5b2348fbbf55759dc0d5212e6e77688b9c9c6e28b8d189dbee9c92840ff16",
+  "lean_kernel_accepted": true,
+  "workspace_proof_source_sha256": "f9f065ad6ff24ad330fd4a17c03de2454a5aeabb78e738d60aed8f4b6852a69d",
+  "compiled_proof_library_sha256": "5c2caeaf74c7796790455c27f998d0d37754e8065320676a7169295274284a05",
+  "nanoda_accepted": true,
+  "checked_at_utc": "2026-12-04T05:42:00.696549+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "nanoda_revision": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_binary_sha256": "b5a306cabc7657f2810c7b1f7ce67186e77870da87364f78927d5fc79977e86d",
+  "axiom_allowlist": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "input_sha256": {
+    "check.py": "7d555faf2aed025ae00e23e4152227f05a0bd08fef8f4c58207be1571542305c",
+    "frozen.sha256": "bd95c0093d9f1c1867a2272aaa90f269f5185e959bd52f976acd35e49528b0b4",
+    "model.sha256": "be8831713dfa9fda4d15d69013c0a6b9a2eb384051e0a574b5cea3fead7ebcc9",
+    "deterministic-model.sha256": "7bfb876b761a90deff8d84fb4bc6f8490abcf13b36fdadd4a72ee2b82f9f888d",
+    "package-pins.json": "8e9d32a3804662a277e90c1b5d23a36ef9584bbf5a97ca157977e6270f877673",
+    "macos-landrun": "64c70e15a249faacdf91c00eccfc261f8886d4d5745607a3275bfc4e2bc0b38c"
+  },
+  "manuscript": {
+    "file": "nonadditive.tex",
+    "sha256": "2c7bfb0e956903a298f348e3ad40cf665c6e5a923d988430fde545e0f9610c86"
+  },
+  "source_manifest": "proof-sources.sha256",
+  "compiled_manifest": "proof-library.sha256",
+  "transcript": "comparator.log",
+  "negative_control": {
+    "candidate": "ArchivedMarginControl.lean",
+    "candidate_sha256": "be8c36cf66fd63a7743204277f9981aca3d6de209810cda54c7a97796c6f05a2",
+    "transcript": "archived-margin-control.log",
+    "log_sha256": "a8b0898f23a75fa508e460d6e547e06da928683a22cfe5410e881bca12d121c0",
+    "comparator_exit": 1,
+    "rejection": "Challenge and solution theorem statement do not match"
+  }
+}

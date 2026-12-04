@@ -115,3 +115,27 @@ set_option pp.width 200 in
 /-- info: 'Nonadditivity.DeterministicCatalogue.explicit_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nonadditivity.DeterministicCatalogue.explicit_three_gaps
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.revised_all_blocklengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.revised_all_blocklengths
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.revised_measured_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.revised_measured_gap
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.revised_three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.revised_three_gaps
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.revised_one_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.revised_one_shot
+
+/-- info: 'Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto

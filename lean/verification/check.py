@@ -23,6 +23,16 @@ TOOL_REVISIONS = {
     ".lake/packages/Lean4Checker": "b7398199245524275543dec6113229c9bb4902e5",
 }
 SUITES = {
+    "deterministic-one-shot-decay": ("RevisedDecay", "CapacityGap.OneShotDecay",
+        ["Nonadditivity.DeterministicCatalogue.revised_one_shot_error_tendsto"]),
+    "deterministic-revised-separation": ("RevisedSeparation", "CapacityGap.DeterministicRevisedSeparation",
+        ["Nonadditivity.DeterministicCatalogue.revised_all_blocklengths"]),
+    "deterministic-revised-readout": ("RevisedReadout", "CapacityGap.RevisedCatalogueGaps",
+        ["Nonadditivity.DeterministicCatalogue.revised_measured_gap"]),
+    "deterministic-revised-gaps": ("RevisedGaps", "CapacityGap.RevisedCatalogueGaps",
+        ["Nonadditivity.DeterministicCatalogue.revised_three_gaps"]),
+    "deterministic-one-shot": ("RevisedOneShot", "CapacityGap.RevisedOneShot",
+        ["Nonadditivity.DeterministicCatalogue.revised_one_shot"]),
     "deterministic-gaps": ("DeterministicGaps", "CapacityGap.DeterministicEntropyGap",
                            ["Nonadditivity.DeterministicCatalogue.explicit_three_gaps"]),
     "deterministic-readout": ("DeterministicReadout", "CapacityGap.DeterministicMeasuredSeparation",
@@ -345,7 +355,9 @@ def type_adapter(run, reference_module, source, original_name, adapter):
     return challenge, solution, [target]
 
 
-GROUPS = {"deterministic-catalogue": ["deterministic-separation", "deterministic-readout", "deterministic-gaps"],
+GROUPS = {"revised-catalogue": ["deterministic-revised-separation", "deterministic-revised-readout",
+                                 "deterministic-revised-gaps", "deterministic-one-shot", "deterministic-one-shot-decay"],
+          "deterministic-catalogue": ["deterministic-separation", "deterministic-readout", "deterministic-gaps"],
           "deterministic-blocks": ["deterministic-frequency", "deterministic-moment",
                                    "deterministic-rows", "deterministic-capacities"],
           "sm-current": ["sm-current-rates", "sm-current-core", "sm-current-row", "sm-current-nine", "sm-separation-bits"],
@@ -357,7 +369,8 @@ GROUPS = {"deterministic-catalogue": ["deterministic-separation", "deterministic
           "enumerators": ["enumerator", "isotropic"],
           "spectral": ["norm", "trace"], "capacity": ["blocking", "gap"], "random": ["phase", "array"],
           "channels": ["displacement", "flagged", "bell"], "tilting": ["tilt", "deficit"]}
-NEEDS_MODEL = {"deterministic-frequency", "deterministic-moment", "deterministic-rows", "deterministic-capacities",
+NEEDS_MODEL = {"deterministic-one-shot-decay", "deterministic-revised-separation", "deterministic-revised-readout",
+               "deterministic-revised-gaps", "deterministic-one-shot", "deterministic-frequency", "deterministic-moment", "deterministic-rows", "deterministic-capacities",
                "deterministic-separation", "deterministic-readout", "deterministic-gaps", "sm-current-core", "sm-current-row", "sm-bin-width", "sm-separation-bits", "sm-row-bits", "sm-row-separation", "sm-row-query", "recovery-information", "physical-chart", "contact-increment", "strict", "list-recovery", "affinity", "domination", "collision", "shift-packing", "twirl-entropy", "mask-convex", "uniform", "norm", "trace", "selection", "mask-entropy", "readout", "displacement", "gap", "main", "quantitative", "blocking", "operational", "moment", "moment-bound",
                "product-moment", "flagged", "nonadditive", "nonadditive-scaling", "nonadditive-typical", "nonadditive-admissible",
                "nonadditive-form-scaling", "nonadditive-measured"}
